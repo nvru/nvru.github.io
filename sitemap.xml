@@ -3,7 +3,58 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nvru.github.io/tags/active-directory/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/adcs/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/backup-operator/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/bloodhound/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/ctf/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/easy/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/esc13/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/gmsa/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/hsm/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/hsm/kitsune/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/password-safe/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/privilege-escalation/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/smb/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/walkthrough/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/windows/</loc>
+    <lastmod>2026-11-26T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/apache/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
@@ -11,16 +62,7 @@
     <loc>https://nvru.github.io/walkthrough/hmv/baby/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://nvru.github.io/tags/bloodhound/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/ctf/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://nvru.github.io/tags/cve/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/easy/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/file-upload/</loc>
@@ -33,9 +75,6 @@
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/walkthrough/hmv/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/walkthrough/hsm/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/iis/</loc>
@@ -53,13 +92,7 @@
     <loc>https://nvru.github.io/tags/mssql/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://nvru.github.io/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://nvru.github.io/tags/php-filemanager/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/privilege-escalation/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/reverse-shell/</loc>
@@ -72,18 +105,6 @@
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/sudo/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/walkthrough/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/walkthrough/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/windows/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/xp-cmdshell/</loc>
@@ -207,9 +228,6 @@
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/shadow/</loc>
-    <lastmod>2026-11-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/smb/</loc>
     <lastmod>2026-11-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/suid/</loc>

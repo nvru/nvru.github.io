@@ -6,13 +6,145 @@
     <description>Recent content in Tags on Null Blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
-    <lastBuildDate>Sat, 21 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Active-Directory</title>
       <link>https://nvru.github.io/tags/active-directory/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/active-directory/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Adcs</title>
+      <link>https://nvru.github.io/tags/adcs/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/adcs/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Backup-Operator</title>
+      <link>https://nvru.github.io/tags/backup-operator/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/backup-operator/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Bloodhound</title>
+      <link>https://nvru.github.io/tags/bloodhound/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/bloodhound/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Ctf</title>
+      <link>https://nvru.github.io/tags/ctf/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/ctf/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Easy</title>
+      <link>https://nvru.github.io/tags/easy/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/easy/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Esc13</title>
+      <link>https://nvru.github.io/tags/esc13/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/esc13/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Gmsa</title>
+      <link>https://nvru.github.io/tags/gmsa/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/gmsa/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Password-Safe</title>
+      <link>https://nvru.github.io/tags/password-safe/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/password-safe/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Privilege-Escalation</title>
+      <link>https://nvru.github.io/tags/privilege-escalation/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Smb</title>
+      <link>https://nvru.github.io/tags/smb/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/smb/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Walkthrough</title>
+      <link>https://nvru.github.io/tags/walkthrough/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/walkthrough/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Windows</title>
+      <link>https://nvru.github.io/tags/windows/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/windows/</guid>
       
       <description></description>
       
@@ -30,44 +162,11 @@
     </item>
     
     <item>
-      <title>Bloodhound</title>
-      <link>https://nvru.github.io/tags/bloodhound/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/bloodhound/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Ctf</title>
-      <link>https://nvru.github.io/tags/ctf/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/ctf/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Cve</title>
       <link>https://nvru.github.io/tags/cve/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/cve/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Easy</title>
-      <link>https://nvru.github.io/tags/easy/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/easy/</guid>
       
       <description></description>
       
@@ -162,17 +261,6 @@
     </item>
     
     <item>
-      <title>Privilege-Escalation</title>
-      <link>https://nvru.github.io/tags/privilege-escalation/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Reverse-Shell</title>
       <link>https://nvru.github.io/tags/reverse-shell/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
@@ -211,28 +299,6 @@
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/sudo/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Walkthrough</title>
-      <link>https://nvru.github.io/tags/walkthrough/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/walkthrough/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Windows</title>
-      <link>https://nvru.github.io/tags/windows/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/windows/</guid>
       
       <description></description>
       
@@ -585,17 +651,6 @@
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/shadow/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Smb</title>
-      <link>https://nvru.github.io/tags/smb/</link>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/smb/</guid>
       
       <description></description>
       
