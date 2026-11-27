@@ -6,7 +6,150 @@
     <description>Recent content in Tags on Null Blog</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-US</language>
-    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Ctf</title>
+      <link>https://nvru.github.io/tags/ctf/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/ctf/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>File-Upload</title>
+      <link>https://nvru.github.io/tags/file-upload/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/file-upload/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Ftp</title>
+      <link>https://nvru.github.io/tags/ftp/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/ftp/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Hard</title>
+      <link>https://nvru.github.io/tags/hard/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/hard/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Linux</title>
+      <link>https://nvru.github.io/tags/linux/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/linux/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Nginx</title>
+      <link>https://nvru.github.io/tags/nginx/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/nginx/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Password-Bruteforce</title>
+      <link>https://nvru.github.io/tags/password-bruteforce/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/password-bruteforce/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Privilege-Escalation</title>
+      <link>https://nvru.github.io/tags/privilege-escalation/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Reverse-Shell</title>
+      <link>https://nvru.github.io/tags/reverse-shell/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/reverse-shell/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Sftp</title>
+      <link>https://nvru.github.io/tags/sftp/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/sftp/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Shared-Library-Hijacking</title>
+      <link>https://nvru.github.io/tags/shared-library-hijacking/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/shared-library-hijacking/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Suid</title>
+      <link>https://nvru.github.io/tags/suid/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/suid/</guid>
+      
+      <description></description>
+      
+    </item>
+    
+    <item>
+      <title>Walkthrough</title>
+      <link>https://nvru.github.io/tags/walkthrough/</link>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://nvru.github.io/tags/walkthrough/</guid>
+      
+      <description></description>
+      
+    </item>
+    
     <item>
       <title>Active-Directory</title>
       <link>https://nvru.github.io/tags/active-directory/</link>
@@ -46,17 +189,6 @@
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/bloodhound/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Ctf</title>
-      <link>https://nvru.github.io/tags/ctf/</link>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/ctf/</guid>
       
       <description></description>
       
@@ -107,33 +239,11 @@
     </item>
     
     <item>
-      <title>Privilege-Escalation</title>
-      <link>https://nvru.github.io/tags/privilege-escalation/</link>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Smb</title>
       <link>https://nvru.github.io/tags/smb/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/smb/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Walkthrough</title>
-      <link>https://nvru.github.io/tags/walkthrough/</link>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/walkthrough/</guid>
       
       <description></description>
       
@@ -173,17 +283,6 @@
     </item>
     
     <item>
-      <title>File-Upload</title>
-      <link>https://nvru.github.io/tags/file-upload/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/file-upload/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Godpotato</title>
       <link>https://nvru.github.io/tags/godpotato/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
@@ -200,17 +299,6 @@
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/iis/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Linux</title>
-      <link>https://nvru.github.io/tags/linux/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/linux/</guid>
       
       <description></description>
       
@@ -255,17 +343,6 @@
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/php-filemanager/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Reverse-Shell</title>
-      <link>https://nvru.github.io/tags/reverse-shell/</link>
-      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/reverse-shell/</guid>
       
       <description></description>
       
@@ -525,33 +602,11 @@
     </item>
     
     <item>
-      <title>Ftp</title>
-      <link>https://nvru.github.io/tags/ftp/</link>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/ftp/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Gdb</title>
       <link>https://nvru.github.io/tags/gdb/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/gdb/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Hard</title>
-      <link>https://nvru.github.io/tags/hard/</link>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/hard/</guid>
       
       <description></description>
       
@@ -657,17 +712,6 @@
     </item>
     
     <item>
-      <title>Suid</title>
-      <link>https://nvru.github.io/tags/suid/</link>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/suid/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
       <title>Vulnyx</title>
       <link>https://nvru.github.io/tags/vulnyx/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
@@ -761,28 +805,6 @@
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
       
       <guid>https://nvru.github.io/tags/no-root-squash/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Nginx</title>
-      <link>https://nvru.github.io/tags/nginx/</link>
-      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/nginx/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Password-Bruteforce</title>
-      <link>https://nvru.github.io/tags/password-bruteforce/</link>
-      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/password-bruteforce/</guid>
       
       <description></description>
       
