@@ -1,43 +1,129 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Misconfiguration on Null Blog</title>
     <link>https://nvru.github.io/tags/misconfiguration/</link>
     <description>Recent content in Misconfiguration on Null Blog</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-US</language>
-    <lastBuildDate>Mon, 13 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/misconfiguration/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 13 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nvru.github.io/tags/misconfiguration/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Printer - Walkthrough</title>
       <link>https://nvru.github.io/walkthrough/hmv/printer/</link>
       <pubDate>Mon, 13 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/walkthrough/hmv/printer/</guid>
-      
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Attacker IP:&lt;/strong&gt; &lt;code&gt;10.10.10.2&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Target Machine IP:&lt;/strong&gt; &lt;code&gt;10.10.10.22&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The objective was to enumerate the target, identify exposed services, gain initial access through an exposed NFS share, and escalate privileges by abusing an insecure log archiving script.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://nvru.github.io/images/hmv/printer/vm.png&#34; alt=&#34;Machine information&#34;&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;enumeration&#34;&gt;Enumeration&lt;/h2&gt;
-&lt;h3 id=&#34;port-scanning&#34;&gt;Port Scanning&lt;/h3&gt;
-&lt;h4 id=&#34;rustscan&#34;&gt;RustScan&lt;/h4&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;rustscan -a 10.10.10.22 -- -sC -sV -A -oA nmap/rust
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id=&#34;results&#34;&gt;Results&lt;/h4&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;PORT      STATE SERVICE  VERSION
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;22/tcp    open  ssh      OpenSSH 8.4p1 Debian
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;111/tcp   open  rpcbind
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;2049/tcp  open  nfs_acl
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;38975/tcp open  nlockmgr
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;39487/tcp open  mountd
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;48189/tcp open  mountd
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;52073/tcp open  mountd
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The scan showed SSH was available on port &lt;strong&gt;22&lt;/strong&gt; and an exposed &lt;strong&gt;NFS&lt;/strong&gt; service on &lt;strong&gt;2049&lt;/strong&gt;, making NFS the most interesting attack surface.&lt;/p&gt;</description>
-      
+      <description>Walkthrough for the Printer machine.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
+<li><strong>Target Machine IP:</strong> <code>10.10.10.22</code></li>
+</ul>
+<p>The objective was to enumerate the target, identify exposed services, gain initial access through an exposed NFS share, and escalate privileges by abusing an insecure log archiving script.</p>
+<p><img alt="Machine information" loading="lazy" src="/images/hmv/printer/vm.png"></p>
+<hr>
+<h2 id="enumeration">Enumeration</h2>
+<h3 id="port-scanning">Port Scanning</h3>
+<h4 id="rustscan">RustScan</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.22 -- -sC -sV -A -oA nmap/rust
+</span></span></code></pre></div><h4 id="results">Results</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT      STATE SERVICE  VERSION
+</span></span><span style="display:flex;"><span>22/tcp    open  ssh      OpenSSH 8.4p1 Debian
+</span></span><span style="display:flex;"><span>111/tcp   open  rpcbind
+</span></span><span style="display:flex;"><span>2049/tcp  open  nfs_acl
+</span></span><span style="display:flex;"><span>38975/tcp open  nlockmgr
+</span></span><span style="display:flex;"><span>39487/tcp open  mountd
+</span></span><span style="display:flex;"><span>48189/tcp open  mountd
+</span></span><span style="display:flex;"><span>52073/tcp open  mountd
+</span></span></code></pre></div><p>The scan showed SSH was available on port <strong>22</strong> and an exposed <strong>NFS</strong> service on <strong>2049</strong>, making NFS the most interesting attack surface.</p>
+<hr>
+<h3 id="network-file-system-nfs">Network File System (NFS)</h3>
+<p>I first checked whether any NFS exports were available.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo showmount -e 10.10.10.22
+</span></span></code></pre></div><p>The output showed that <strong>Lisa&rsquo;s home directory</strong> was exported.</p>
+<p><img alt="Mounted shares" loading="lazy" src="/images/hmv/printer/mount_lisa.png"></p>
+<p>I created a local mount point and mounted the share.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo mkdir /mnt/printer
+</span></span><span style="display:flex;"><span>sudo mount -t nfs 10.10.10.22:/home/lisa /mnt/printer
+</span></span></code></pre></div><p>Although the share was mounted successfully, I couldn&rsquo;t modify any files because my local UID didn&rsquo;t match Lisa&rsquo;s.</p>
+<p>The owner UID was <strong>1098</strong>.</p>
+<p><img alt="Lisa UID" loading="lazy" src="/images/hmv/printer/lisa_id.png"></p>
+<p>To match the UID, I created a local user.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo useradd -u <span style="color:#ae81ff">1098</span> lisa
+</span></span></code></pre></div><p><img alt="Create Lisa user" loading="lazy" src="/images/hmv/printer/make_lisa.png"></p>
+<p>After switching to that user, I gained write access to the mounted home directory.</p>
+<hr>
+<h3 id="ssh-access">SSH Access</h3>
+<p>Since SSH was available, I added my public key to Lisa&rsquo;s <code>authorized_keys</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat ~/.ssh/id_rsa.pub &gt; /mnt/printer/.ssh/authorized_keys
+</span></span></code></pre></div><p>I also ensured the permissions were restrictive enough for OpenSSH.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chmod <span style="color:#ae81ff">600</span> /mnt/printer/.ssh/authorized_keys
+</span></span></code></pre></div><p>SSH login as <strong>lisa</strong> was then successful.</p>
+<p><img alt="SSH as Lisa" loading="lazy" src="/images/hmv/printer/ssh_lisa.png"></p>
+<hr>
+<h2 id="initial-access">Initial Access</h2>
+<p>SSH access was obtained as the <strong>lisa</strong> user by abusing the writable NFS export.</p>
+<hr>
+<h2 id="privilege-escalation">Privilege Escalation</h2>
+<h3 id="lisa--root">lisa → root</h3>
+<p>The first thing I checked was sudo permissions.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo -l
+</span></span></code></pre></div><p>Unfortunately, sudo requested Lisa&rsquo;s password, which I didn&rsquo;t have.</p>
+<p><img alt="Sudo permissions" loading="lazy" src="/images/hmv/printer/sudo_lisa.png"></p>
+<p>I continued with manual enumeration.</p>
+<p>Checking the system revealed only the <code>root</code> and <code>lisa</code> users.</p>
+<p><img alt="Users" loading="lazy" src="/images/hmv/printer/users.png"></p>
+<p>While inspecting <code>/opt</code>, I found a directory named <code>logs</code>.</p>
+<p><img alt="Logs directory" loading="lazy" src="/images/hmv/printer/opt_logs.png"></p>
+<p>Inside it was a script named <strong>nsecure</strong>.</p>
+<p><img alt="nsecure script" loading="lazy" src="/images/hmv/printer/nsecure.png"></p>
+<p>Reviewing the script showed that it watched <code>/var/log/syslog</code> for the string:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>fatal error !
+</span></span></code></pre></div><p>Whenever that string appeared, it archived every log file from <code>/opt</code> and <code>/var/log</code> into <code>journal.zip</code>.</p>
+<p>Because I couldn&rsquo;t write directly to <code>/var/log/syslog</code>, I used the <code>logger</code> command, which writes to syslog without requiring elevated privileges.</p>
+<p>I also noticed that every user had write permission on <code>/opt</code>.</p>
+<p><img alt="Permissions on /opt" loading="lazy" src="/images/hmv/printer/opt_perm.png"></p>
+<p>I created a symbolic link pointing to the root SSH private key.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s /root/.ssh/id_rsa /opt/root_log
+</span></span></code></pre></div><p>Then triggered the backup script.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>logger <span style="color:#e6db74">&#34;fatal error !&#34;</span>
+</span></span></code></pre></div><p>After waiting a few moments, the archive was generated.</p>
+<p><img alt="Archive created" loading="lazy" src="/images/hmv/printer/voala.png"></p>
+<p>After copying <code>journal.zip</code> to my machine, I discovered it was password protected.</p>
+<p><img alt="Password required" loading="lazy" src="/images/hmv/printer/need_passwd.png"></p>
+<p>After copying journal.zip to my machine, it required a password. Rather than brute-forcing it immediately, I continued enumerating the machine in hopes of finding the password</p>
+<hr>
+<h3 id="printer-files">Printer Files</h3>
+<p>While reviewing the <code>nsecure</code> script, I noticed it referenced the <code>/var/spool/cups</code> directory. I checked its contents and found three unfamiliar files.</p>
+<p><img alt="Bash Vars" loading="lazy" src="/images/hmv/printer/check_dir.png"></p>
+<p>Listing the directory showed the following files.</p>
+<p><img alt="Printer files" loading="lazy" src="/images/hmv/printer/3.png"></p>
+<p>Using the <code>file</code> command revealed they were HP Printer Language (PCL) documents.</p>
+<p><img alt="File type" loading="lazy" src="/images/hmv/printer/file_type.png"></p>
+<p>After converting the PCL files to PDF, I inspected their contents.</p>
+<p>The first document was simply a shopping list.</p>
+<p><img alt="Shopping list" loading="lazy" src="/images/hmv/printer/shopping.png"></p>
+<p>The second document contained a message for Lisa that included the password:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>1154p455!1
+</span></span></code></pre></div><p><img alt="Lisa password" loading="lazy" src="/images/hmv/printer/lisa_passwd.png"></p>
+<p>The password successfully unlocked the ZIP archive.</p>
+<p><img alt="ZIP extracted" loading="lazy" src="/images/hmv/printer/unzip_suc.png"></p>
+<p>Inside was the root SSH private key.</p>
+<p>Logging in with the recovered key provided a root shell.</p>
+<p><img alt="Root shell" loading="lazy" src="/images/hmv/printer/ssh_root.png"></p>
+<hr>
+<h2 id="cleanup">Cleanup</h2>
+<p>Remove the temporary user created to match Lisa&rsquo;s UID.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo userdel -r lisa
+</span></span></code></pre></div><hr>
+<h2 id="credentials">Credentials</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>lisa:1154p455!1
+</span></span></code></pre></div><hr>
+<h2 id="flags">Flags</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user: f590b7e83e4c8cd11d06849f9c1a8f6d
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>root: ba72c777ca3351ac5a837e0cd8efa0ed
+</span></span></code></pre></div>]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

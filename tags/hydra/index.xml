@@ -1,40 +1,136 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Hydra on Null Blog</title>
     <link>https://nvru.github.io/tags/hydra/</link>
     <description>Recent content in Hydra on Null Blog</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-US</language>
-    <lastBuildDate>Mon, 02 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/hydra/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Mon, 02 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nvru.github.io/tags/hydra/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Lower4 - Walkthrough</title>
       <link>https://nvru.github.io/walkthrough/vulnyx/lower4/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/walkthrough/vulnyx/lower4/</guid>
-      
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Platform&lt;/strong&gt;: &lt;code&gt;Vulnyx&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Difficulty&lt;/strong&gt;: &lt;code&gt;Low&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;OS&lt;/strong&gt;: &lt;code&gt;Linux&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Attacker IP:&lt;/strong&gt; &lt;code&gt;10.10.10.2&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Target Machine IP:&lt;/strong&gt; &lt;code&gt;10.10.10.7&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The objective was to enumerate the target, discover a valid username through the Ident service, obtain SSH access by recovering the user&amp;rsquo;s password, and escalate privileges by abusing an unrestricted sudo permission on &lt;code&gt;multitail&lt;/code&gt;.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;port-scanning&#34;&gt;Port Scanning&lt;/h2&gt;
-&lt;h3 id=&#34;rustscan&#34;&gt;RustScan&lt;/h3&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;rustscan -a 10.10.10.7 -b &lt;span style=&#34;color:#ae81ff&#34;&gt;500&lt;/span&gt; -- -sC -sV -A -oN nmap/init
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;results&#34;&gt;Results&lt;/h3&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;PORT    STATE SERVICE REASON  VERSION
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;22/tcp  open  ssh     syn-ack OpenSSH 8.4p1 Debian 5+deb11u1
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;80/tcp  open  http    syn-ack Apache httpd 2.4.56 (Debian)
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;113/tcp open  ident?  syn-ack
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Three services were exposed:&lt;/p&gt;</description>
-      
+      <description>Walkthrough for the VulNyx Lower4 machine.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Platform</strong>: <code>Vulnyx</code></li>
+<li><strong>Difficulty</strong>: <code>Low</code></li>
+<li><strong>OS</strong>: <code>Linux</code></li>
+<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
+<li><strong>Target Machine IP:</strong> <code>10.10.10.7</code></li>
+</ul>
+<p>The objective was to enumerate the target, discover a valid username through the Ident service, obtain SSH access by recovering the user&rsquo;s password, and escalate privileges by abusing an unrestricted sudo permission on <code>multitail</code>.</p>
+<hr>
+<h2 id="port-scanning">Port Scanning</h2>
+<h3 id="rustscan">RustScan</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.7 -b <span style="color:#ae81ff">500</span> -- -sC -sV -A -oN nmap/init
+</span></span></code></pre></div><h3 id="results">Results</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT    STATE SERVICE REASON  VERSION
+</span></span><span style="display:flex;"><span>22/tcp  open  ssh     syn-ack OpenSSH 8.4p1 Debian 5+deb11u1
+</span></span><span style="display:flex;"><span>80/tcp  open  http    syn-ack Apache httpd 2.4.56 (Debian)
+</span></span><span style="display:flex;"><span>113/tcp open  ident?  syn-ack
+</span></span></code></pre></div><p>Three services were exposed:</p>
+<ul>
+<li>SSH on port 22</li>
+<li>HTTP (Apache) on port 80</li>
+<li>Ident on port 113</li>
+</ul>
+<p>The Ident service was particularly interesting because the Nmap output revealed a possible username: <code>lucifer</code>.</p>
+<p>I decided to investigate this further.</p>
+<hr>
+<h2 id="enumeration">Enumeration</h2>
+<h3 id="http-enumeration">HTTP Enumeration</h3>
+<p>I started by visiting the website:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>http://10.10.10.7
+</span></span></code></pre></div><p>The website displayed the default Debian Apache landing page.</p>
+<p><img alt="Default Apache landing page" loading="lazy" src="/images/vulnyx/lower4/http.png"></p>
+<p>I also checked for a <code>robots.txt</code> file, but nothing useful was found.</p>
+<p>Next, I ran Nikto to look for common web server misconfigurations and vulnerabilities.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>nikto -h http://10.10.10.7
+</span></span></code></pre></div><p>Unfortunately, nothing interesting was discovered through HTTP enumeration.</p>
+<p>Since the Ident service had revealed a potential username, I moved on to investigating it.</p>
+<h3 id="ident-enumeration">Ident Enumeration</h3>
+<p>During the initial Nmap scan, the Ident service revealed the username:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>lucifer
+</span></span></code></pre></div><p>This gave me a potential username to test against the SSH service.</p>
+<h3 id="ssh-password-discovery">SSH Password Discovery</h3>
+<p>With a valid username identified, I attempted to recover its password using Hydra and the RockYou wordlist.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>hydra -l lucifer -P /usr/share/seclist/Passwords/Leaked-Databases/rockyou.txt ssh://10.10.10.7
+</span></span></code></pre></div><p>The attempt successfully recovered the SSH credentials for <code>lucifer</code>.</p>
+<p><img alt="Pwn Lucifer" loading="lazy" src="/images/vulnyx/lower4/pwn_lucifer.png"></p>
+<hr>
+<h2 id="initial-access">Initial Access</h2>
+<h3 id="ssh-login">SSH Login</h3>
+<p>After obtaining the credentials, I connected to the target through SSH.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ssh lucifer@10.10.10.7
+</span></span></code></pre></div><p>The login was successful, giving me an interactive shell as <code>lucifer</code>.</p>
+<p><img alt="Successful SSH login as lucifer" loading="lazy" src="/images/vulnyx/lower4/ssh_luci.png"></p>
+<hr>
+<h2 id="privilege-escalation">Privilege Escalation</h2>
+<h3 id="checking-sudo-permissions">Checking Sudo Permissions</h3>
+<p>After obtaining access, I started by checking the user&rsquo;s sudo permissions.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo -l
+</span></span></code></pre></div><p>The output revealed an interesting permission: <code>lucifer</code> could execute <code>/usr/bin/multitail</code> as root without providing a password.</p>
+<p><img alt="Sudo permissions for lucifer" loading="lazy" src="/images/vulnyx/lower4/sudo_luci.png"></p>
+<p>This immediately caught my attention because <code>multitail</code> is a utility used to monitor and display multiple log files in a terminal.</p>
+<h3 id="enumerating-multitail">Enumerating Multitail</h3>
+<p>I checked the available options and help menu to understand how the program could be used.</p>
+<p>One interesting option was <code>-i</code>, which allows the program to read a specified file.</p>
+<p>For example, I could use it to view <code>/etc/shadow</code> with root privileges:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo /usr/bin/multitail -i /etc/shadow
+</span></span></code></pre></div><p><img alt="Viewing /etc/shadow through multitail" loading="lazy" src="/images/vulnyx/lower4/shadow.png"></p>
+<p>This confirmed that the unrestricted sudo permission allowed access to files that were normally restricted to the root user.</p>
+<h3 id="reading-the-root-ssh-private-key">Reading the Root SSH Private Key</h3>
+<p>Instead of attempting to crack the root password hash, I decided to check whether the root SSH private key could also be accessed through <code>multitail</code>.</p>
+<p>I used the following command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo /usr/bin/multitail -i /root/.ssh/id_rsa
+</span></span></code></pre></div><p>The command displayed the contents of the root SSH private key.</p>
+<p><img alt="Reading the root SSH private key" loading="lazy" src="/images/vulnyx/lower4/ssh_key_ssh.png"></p>
+<p>Since I now had access to the private key, I could use it to authenticate as root through SSH.</p>
+<h3 id="root-access">Root Access</h3>
+<p>I saved the recovered private key locally and used it to connect to the target as root.</p>
+<p>After fixing the key permissions, I connected using:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chmod <span style="color:#ae81ff">600</span> id_rsa
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ssh -i id_rsa root@10.10.10.7
+</span></span></code></pre></div><p>The authentication was successful, providing full root access to the machine.</p>
+<p><img alt="Root access obtained" loading="lazy" src="/images/vulnyx/lower4/root.png"></p>
+<hr>
+<h2 id="privilege-escalation-summary">Privilege Escalation Summary</h2>
+<p>The privilege escalation path was straightforward:</p>
+<ol>
+<li>Enumerate the exposed SSH, HTTP, and Ident services.</li>
+<li>Discover the <code>lucifer</code> username through Ident enumeration.</li>
+<li>Recover the user&rsquo;s SSH password using Hydra.</li>
+<li>Gain initial access through SSH.</li>
+<li>Enumerate sudo permissions using <code>sudo -l</code>.</li>
+<li>Discover that <code>lucifer</code> could execute <code>multitail</code> as root without a password.</li>
+<li>Abuse the unrestricted file-reading functionality to access <code>/root/.ssh/id_rsa</code>.</li>
+<li>Use the recovered private key to authenticate as root.</li>
+</ol>
+<p>The main vulnerability was an overly permissive sudo rule that allowed an unprivileged user to execute <code>multitail</code> as root and access sensitive files.</p>
+<hr>
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ul>
+<li>Ident services can disclose useful information about local usernames.</li>
+<li>Always investigate usernames discovered during service enumeration.</li>
+<li>Check sudo permissions immediately after obtaining initial access.</li>
+<li>Utilities that can read arbitrary files may introduce serious security risks when allowed through unrestricted sudo rules.</li>
+<li>Never allow unprivileged users to execute file-reading utilities as root without appropriate restrictions.</li>
+</ul>
+<p>This machine was a good example of how information disclosure combined with an overly permissive sudo configuration can lead to complete system compromise.</p>
+<h2 id="credentials">Credentials</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>User: lucifer
+</span></span><span style="display:flex;"><span>Password: 78945123
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Root access: Obtained through the recovered root SSH private key.
+</span></span></code></pre></div><h2 id="flags">Flags</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user:8e99e9f5a7d2d7a067314e34d9fd957f
+</span></span><span style="display:flex;"><span>root:c07db370f9e16dcde97d554b38c9c08e
+</span></span></code></pre></div>]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

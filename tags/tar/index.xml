@@ -1,37 +1,131 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tar on Null Blog</title>
     <link>https://nvru.github.io/tags/tar/</link>
     <description>Recent content in Tar on Null Blog</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-US</language>
-    <lastBuildDate>Tue, 21 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/tar/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 21 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nvru.github.io/tags/tar/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Hostname - Walkthrough</title>
       <link>https://nvru.github.io/walkthrough/hmv/hostname/</link>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/walkthrough/hmv/hostname/</guid>
-      
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Attacker IP:&lt;/strong&gt; &lt;code&gt;10.10.10.2&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Target Machine IP:&lt;/strong&gt; &lt;code&gt;10.10.10.33&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;The objective was to enumerate the target, identify exposed services, gain initial access through information disclosed in the web application, and escalate privileges by abusing a vulnerable tar backup cron job.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://nvru.github.io/images/hmv/hostname/vm.png&#34; alt=&#34;Machine information&#34;&gt;&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;port-scanning&#34;&gt;Port Scanning&lt;/h2&gt;
-&lt;h3 id=&#34;rustscan&#34;&gt;RustScan&lt;/h3&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;rustscan -a 10.10.10.33 -- -sC -sV -A -oA nmap/rust
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;results&#34;&gt;Results&lt;/h3&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;PORT   STATE SERVICE VERSION
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;22/tcp open  ssh     OpenSSH 8.4p1 Debian 5
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;80/tcp open  http    nginx 1.18.0
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The scan revealed two services:&lt;/p&gt;</description>
-      
+      <description>Walkthrough for the Hostname machine.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
+<li><strong>Target Machine IP:</strong> <code>10.10.10.33</code></li>
+</ul>
+<p>The objective was to enumerate the target, identify exposed services, gain initial access through information disclosed in the web application, and escalate privileges by abusing a vulnerable tar backup cron job.</p>
+<p><img alt="Machine information" loading="lazy" src="/images/hmv/hostname/vm.png"></p>
+<hr>
+<h2 id="port-scanning">Port Scanning</h2>
+<h3 id="rustscan">RustScan</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.33 -- -sC -sV -A -oA nmap/rust
+</span></span></code></pre></div><h3 id="results">Results</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT   STATE SERVICE VERSION
+</span></span><span style="display:flex;"><span>22/tcp open  ssh     OpenSSH 8.4p1 Debian 5
+</span></span><span style="display:flex;"><span>80/tcp open  http    nginx 1.18.0
+</span></span></code></pre></div><p>The scan revealed two services:</p>
+<ul>
+<li>SSH on port <code>22</code></li>
+<li>HTTP (nginx) on port <code>80</code></li>
+</ul>
+<p>The web application was the obvious starting point.</p>
+<hr>
+<h2 id="enumeration">Enumeration</h2>
+<h3 id="web-enumeration">Web Enumeration</h3>
+<p>Browsing the website presented a simple page asking for a secret.</p>
+<p><img alt="HTTP page" loading="lazy" src="/images/hmv/hostname/http.png"></p>
+<p>Inspecting the page source revealed two interesting pieces of information:</p>
+<p><img alt="Page source" loading="lazy" src="/images/hmv/hostname/http_src.png"></p>
+<ul>
+<li>Username: <code>po</code></li>
+<li>Base64 string:</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>S3VuZ19GdV9QNG5kYQ==
+</span></span></code></pre></div><p><img alt="Source code" loading="lazy" src="/images/hmv/hostname/http_src.png"></p>
+<p>Decoding the Base64 string produced:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Kung_Fu_P4nda
+</span></span></code></pre></div><p><img alt="Decoded value" loading="lazy" src="/images/hmv/hostname/decode.png"></p>
+<p>Since SSH was exposed, I first attempted to authenticate using these values, but the login failed.</p>
+<p><img alt="Failed SSH login" loading="lazy" src="/images/hmv/hostname/no_ssh.png"></p>
+<hr>
+<h3 id="hidden-parameter">Hidden Parameter</h3>
+<p>After reviewing the source code again, I discovered a hidden parameter named <code>secret</code>.</p>
+<p><img alt="Hidden parameter" loading="lazy" src="/images/hmv/hostname/secret_param.png"></p>
+<p>Sending a POST request with the recovered values produced the following JavaScript alert:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -s http://10.10.10.33/ <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>    -d <span style="color:#e6db74">&#34;secret=Kung_Fu_P4nda&amp;username=po&#34;</span>
+</span></span></code></pre></div><p>Response:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>&lt;<span style="color:#f92672">script</span> <span style="color:#a6e22e">type</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;text/javascript&#34;</span>&gt;
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">alert</span>(<span style="color:#e6db74">&#34;!ts-bl4nk&#34;</span>);
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">script</span>&gt;
+</span></span></code></pre></div><p><img alt="Alert response" loading="lazy" src="/images/hmv/hostname/alert.png"></p>
+<p>The alert revealed another password:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>!ts-bl4nk
+</span></span></code></pre></div><hr>
+<h2 id="initial-access">Initial Access</h2>
+<p>SSH access was obtained using:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Username: po
+</span></span><span style="display:flex;"><span>Password: !ts-bl4nk
+</span></span></code></pre></div><p>Using these credentials, I successfully authenticated over SSH.</p>
+<p><img alt="SSH login" loading="lazy" src="/images/hmv/hostname/ssh_po.png"></p>
+<hr>
+<h2 id="privilege-escalation">Privilege Escalation</h2>
+<h3 id="po--oogway">po → oogway</h3>
+<p>The first check was the user&rsquo;s sudo permissions.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo -l
+</span></span></code></pre></div><p><img alt="sudo permissions" loading="lazy" src="/images/hmv/hostname/sudo_perm_po.png"></p>
+<p>The user had no direct sudo permissions.</p>
+<p>While enumerating the system, I checked <code>/etc/sudoers.d/</code> and noticed that the current user could read the configuration files.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ls -l /etc/sudoers.d
+</span></span><span style="display:flex;"><span>cat /etc/sudoers.d/po
+</span></span></code></pre></div><p><img alt="sudoers file" loading="lazy" src="/images/hmv/hostname/sudoers.png"></p>
+<p>The configuration allowed the user <code>po</code> to execute Bash as <code>oogway</code>, provided the hostname was <code>HackMyVm</code>.</p>
+<p>The following command successfully spawned a shell as <code>oogway</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo -h HackMyVm -u oogway /bin/bash
+</span></span></code></pre></div><p><img alt="oogway shell" loading="lazy" src="/images/hmv/hostname/su_oogway.png"></p>
+<hr>
+<h3 id="oogway--root">oogway → root</h3>
+<p>As <code>oogway</code>, I checked sudo permissions again, but the account required a password that was not known.</p>
+<p><img alt="sudo permissions" loading="lazy" src="/images/hmv/hostname/sudo_perm_oogway.png"></p>
+<p>During enumeration, I discovered the directory <code>/opt/secret</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ls -la /opt/secret
+</span></span></code></pre></div><p>The directory was empty, but the user had read, write, and execute permissions.</p>
+<p><img alt="Secret directory" loading="lazy" src="/images/hmv/hostname/opt_sec.png"></p>
+<p>This suggested it might be used by an automated process.</p>
+<p>Checking the system cron jobs confirmed that a cron task executed every second and archived the contents of <code>/opt/secret</code> using <code>tar</code> with a wildcard (<code>*</code>).</p>
+<p><img alt="Cron job" loading="lazy" src="/images/hmv/hostname/crontab.png"></p>
+<p>Since the backup used a wildcard, it was vulnerable to the classic GNU tar wildcard injection technique.</p>
+<p>Reference:</p>
+<ul>
+<li><a href="https://dev.to/devon_argent_f9a11303298a/day-12-auditing-linux-privilege-escalation-vectors-gm3">https://dev.to/devon_argent_f9a11303298a/day-12-auditing-linux-privilege-escalation-vectors-gm3</a></li>
+</ul>
+<p>I placed the required payload files inside <code>/opt/secret</code> to exploit the wildcard injection. When the cron job executed, it copied <code>/bin/bash</code> to <code>/tmp/shell</code> and set the SUID bit on the copied binary.</p>
+<p><img alt="Tar exploitation" loading="lazy" src="/images/hmv/hostname/exp_tar.png"></p>
+<p>After the cron job ran, the SUID binary was successfully created.</p>
+<p><img alt="SUID bash created" loading="lazy" src="/images/hmv/hostname/it_worked.png"></p>
+<p>Executing the SUID binary with the <code>-p</code> option spawned a root shell.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>/tmp/shell -p
+</span></span></code></pre></div><p><img alt="Root " loading="lazy" src="/images/hmv/hostname/shell_p.png"></p>
+<hr>
+<h2 id="credentials">Credentials</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Web:
+</span></span><span style="display:flex;"><span>secret=Kung_Fu_P4nda
+</span></span><span style="display:flex;"><span>username=po
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>SSH:
+</span></span><span style="display:flex;"><span>po:!ts-bl4nk
+</span></span></code></pre></div><hr>
+<h2 id="flags">Flags</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user:081ecc5e6dd6ba0d150fc4bc0e62ec50
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>root:d5806296126a30ceebeaa172ff9c9151
+</span></span></code></pre></div>]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

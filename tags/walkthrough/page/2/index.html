@@ -1,1428 +1,416 @@
 <!DOCTYPE html>
-<html lang="en-US" dir="ltr">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-  <!--
-Made with Book Theme
-https://github.com/alex-shpak/hugo-book
--->
+<html lang="en" dir="auto" data-theme="dark">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2e3440">
-<meta name="color-scheme" content="light dark"><meta property="og:url" content="http://localhost:1313/tags/walkthrough/">
-	<meta property="og:site_name" content="Null Blog">
-	<meta property="og:title" content="Walkthrough">
-	<meta property="og:locale" content="en_US">
-	<meta property="og:type" content="website">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Walkthrough | Null Blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="CTF writeups, hacking notes, and walkthroughs.">
+<meta name="author" content="null void root u">
+<link rel="canonical" href="https://nvru.github.io/tags/walkthrough/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css" integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://nvru.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://nvru.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://nvru.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://nvru.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://nvru.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://nvru.github.io/tags/walkthrough/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://nvru.github.io/tags/walkthrough/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
 
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "light") {
+        document.querySelector("html").dataset.theme = 'light';
+    }
 
-	<meta itemprop="name" content="Walkthrough">
-	<meta itemprop="datePublished" content="2026-07-25T00:00:00+00:00">
-	<meta itemprop="dateModified" content="2026-07-25T00:00:00+00:00">
+</script><meta property="og:url" content="https://nvru.github.io/tags/walkthrough/">
+  <meta property="og:site_name" content="Null Blog">
+  <meta property="og:title" content="Walkthrough">
+  <meta property="og:description" content="CTF writeups, hacking notes, and walkthroughs.">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="website">
 
-<title>Walkthrough • Null Blog</title>
-<link rel="icon" href="/favicon.png" >
-<link rel="manifest" href="/manifest.json">
-<link rel="canonical" href="http://localhost:1313/tags/walkthrough/">
-<link rel="stylesheet" href="/book.min.b71fe3c1d3675e52d80430d63a71819e12d05dee934e099a700bacfd4c49a7be.css" integrity="sha256-tx/jwdNnXlLYBDDWOnGBnhLQXe6TTgmacAus/UxJp74=" crossorigin="anonymous">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Walkthrough">
+  <meta name="twitter:description" content="CTF writeups, hacking notes, and walkthroughs.">
 
-
-  <script defer type="module" src="/en.search.min.b7041304dda60ada1ce0024c515f334fca6e3aca1b2a15a123da53bdda16b71e.js" integrity="sha256-twQTBN2mCtoc4AJMUV8zT8puOsobKhWhI9pTvdoWtx4=" crossorigin="anonymous"></script>
-<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/tags/walkthrough/index.xml" title="Walkthrough" />
-
-  
 </head>
-<body dir="ltr" class="book-kind-term book-type-tags">
-  <input type="checkbox" class="hidden toggle" id="menu-control" />
-  <input type="checkbox" class="hidden toggle" id="toc-control" />
-  <main class="container flex">
-    
-<aside class="book-menu">
-  <div class="book-menu-content">
-    
-  <nav>
-<h2 class="book-brand">
-  <a class="flex align-center" href="/"><img src="/logo.png" alt="Logo" /><span>Null Blog</span>
-  </a>
-</h2>
-
-
-<div class="book-search hidden">
-  <input id="book-search-input" type="text" 
-    placeholder="Search"
-    aria-label="Search"
-    maxlength="64" />
-  <div class="book-search-spinner hidden"></div>
-  <ul id="book-search-results"></ul>
-</div>
-<script>document.querySelector(".book-search").classList.remove("hidden")</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://nvru.github.io/" accesskey="h" title="Null Blog (Alt + H)">Null Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://nvru.github.io/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/walkthrough/" title="Walkthroughs">
+                    <span>Walkthroughs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/nix/" title="Nix">
+                    <span>Nix</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/windows/" title="Windows">
+                    <span>Windows</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/techniques/" title="Techniques">
+                    <span>Techniques</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/tools/" title="Tools">
+                    <span>Tools</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/tags/">Tags</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
 </nav>
+  <h1>
+    Walkthrough
+    <a href="/tags/walkthrough/index.xml" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+  </h1>
+</header>
 
-
-
-
-  <script>(function(){var e=document.querySelector("aside .book-menu-content");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
-
-
-
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower7 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: VulNyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.11 The objective was to enumerate the target, obtain initial access through FTP and a Node.js file upload, and escalate privileges to root using the shadow group.
+Port Scanning RustScan I started with RustScan to identify the exposed ports and running services.
+rustscan -a 10.10.10.11 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack vsftpd 2.0.8 or later 3000/tcp open http syn-ack Node.js (Express middleware) |_http-title: Site doesn&#39;t have a title (text/html; charset=utf-8). | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS Only two services were exposed:
+...</p>
   </div>
-</aside>
- 
+  <footer class="entry-footer">
 
-    <div class="book-page">
-      <header class="book-header hidden">
+<span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower7 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower7/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower3 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.6 The objective was to enumerate the target, discover an exposed NFS share, gain initial access by uploading a PHP reverse shell through the mounted web directory, and escalate privileges by abusing the no_root_squash NFS misconfiguration.
+Port Scanning RustScan rustscan -a 10.10.10.6 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 8.4p1 Debian 5&#43;deb11u1 80/tcp open http syn-ack Apache httpd 2.4.56 (Debian) 111/tcp open rpcbind syn-ack 2-4 (RPC #100000) 2049/tcp open nfs syn-ack 3-4 (RPC #100003) 36691/tcp open mountd syn-ack 1-3 (RPC #100005) 38605/tcp open nlockmgr syn-ack 1-4 (RPC #100021) 42855/tcp open mountd syn-ack 1-3 (RPC #100005) 47283/tcp open mountd syn-ack 1-3 (RPC #100005) Several services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-02T00:00:00+00:00'>November 2, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower3 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower3/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower4 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.7 The objective was to enumerate the target, discover a valid username through the Ident service, obtain SSH access by recovering the user’s password, and escalate privileges by abusing an unrestricted sudo permission on multitail.
+Port Scanning RustScan rustscan -a 10.10.10.7 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 8.4p1 Debian 5&#43;deb11u1 80/tcp open http syn-ack Apache httpd 2.4.56 (Debian) 113/tcp open ident? syn-ack Three services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-02T00:00:00+00:00'>November 2, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower4 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower4/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower5 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.8 The objective was to enumerate the target, discover a Local File Inclusion (LFI) vulnerability, exploit Apache log poisoning to gain initial access, and escalate privileges through misconfigured sudo permissions and a password stored in the pass password manager.
+Port Scanning RustScan rustscan -a 10.10.10.8 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2&#43;deb12u5 80/tcp open http syn-ack Apache httpd 2.4.62 (Debian) Two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-02T00:00:00+00:00'>November 2, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower5 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower5/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower2 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.4 The objective was to enumerate the target, discover exposed services, gain initial access through Telnet using a recovered password, and escalate privileges by abusing membership in the shadow group, which allowed modification of /etc/shadow.
+Port Scanning RustScan rustscan -a 10.10.10.4 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2&#43;deb12u4 (protocol 2.0) | ssh-hostkey: | 256 a9:a8:52:f3:cd:ec:0d:5b:5f:f3:af:5b:3c:db:76:b6 (ECDSA) | ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTI1NgAAAAEAAABBBIzUvGOaZF4gJoYBGR4NrMZOj32x98uVDUQ0dY0RENRdIyokD8RvJG8g9g71aoh/20m4mcEEdSyp&#43;eE9ABu1kwk= | 256 73:f5:8e:44:0c:b9:0a:e0:e7:31:0c:04:ac:7e:ff:fd (ED25519) |_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrNZ9AQg&#43;cgX4w0wabsDTAVeo9/VWThsF5efc2OzsFo 23/tcp open telnet syn-ack Netkit telnet-ssl telnetd 80/tcp open http syn-ack nginx 1.22.1 | http-methods: |_ Supported Methods: GET HEAD |_http-server-header: nginx/1.22.1 |_http-title: Site doesn&#39;t have a title (text/html). Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Three services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-01T00:00:00+00:00'>November 1, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower2 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower2/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Echo - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 192.168.122.1 Target Machine IP: 192.168.122.51 Difficulty: Easy The objective was to enumerate the target, identify exposed services, gain initial access through a command injection vulnerability in a ping utility, and escalate privileges by abusing sudo access to a report utility whose Python script was writable by a non-privileged group.
+Port Scanning RustScan rustscan -a 192.168.122.51 -- -sV -sC -A -oA nmap/rust-init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.2p1 Ubuntu 2ubuntu3.6 (Ubuntu Linux; protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.66 ((Ubuntu)) | http-robots.txt: 2 disallowed entries |_/backups/ /config.php |_http-title: Echo Diagnostics | Network Appliance | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-server-header: Apache/2.4.66 (Ubuntu) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-10-31T00:00:00+00:00'>October 31, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Echo - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/echo/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower1 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.3 The objective was to enumerate the target, identify exposed services, gain initial access through a virtual host discovered during enumeration and a targeted password brute-force, and escalate privileges by abusing a world-writable /etc/group file.
+Port Scanning RustScan rustscan -a 10.10.10.3 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2&#43;deb12u3 (protocol 2.0) | ssh-hostkey: | 256 a9:a8:52:f3:cd:ec:0d:5b:5f:f3:af:5b:3c:db:76:b6 (ECDSA) | ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIzUvGOaZF4gJoYBGR4NrMZOj32x98uVDUQ0dY0RENRdIyokD8RvJG8g9g71aoh/20m4mcEEdSyp&#43;eE9ABu1kwk= | 256 73:f5:8e:44:0c:b9:0a:e0:e7:31:0c:04:ac:7e:ff:fd (ED25519) |_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrNZ9AQg&#43;cgX4w0wabsDTAVeo9/VWThsF5efc2OzsFo 80/tcp open http syn-ack Apache httpd 2.4.62 ((Debian)) | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-title: Did not follow redirect to http://www.unique.nyx |_http-server-header: Apache/2.4.62 (Debian) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-10-31T00:00:00+00:00'>October 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower1 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower1/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Invernadero - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux (Alpine) Attacker IP: 10.10.10.2 Target IP: 10.10.10.10 The objective was to enumerate the exposed services, identify an initial access vector, gain a foothold on the target, and escalate privileges to obtain a root shell.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.10 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.3 (protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.68 ((Unix)) |_http-title: It works! Apache httpd |_http-server-header: Apache/2.4.68 (Unix) | http-methods: | Supported Methods: GET POST OPTIONS HEAD TRACE |_ Potentially risky methods: TRACE 8080/tcp open http syn-ack Werkzeug httpd 3.1.8 (Python 3.9.25) | http-methods: |_ Supported Methods: HEAD GET OPTIONS |_http-server-header: Werkzeug/3.1.8 Python/3.9.25 |_http-title: Did not follow redirect to /login Three services were exposed: SSH (22), Apache (80), and a Flask application on port 8080.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-09-22T00:00:00+00:00'>September 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Invernadero - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/invernadero/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Away - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Medium OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.8 The objective was to enumerate the exposed services, obtain an initial foothold through exposed SSH keys, abuse a misconfigured sudo rule to compromise another user, and leverage Linux capabilities to recover the root SSH private key and gain full system access.
+Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS echo &#34;10.10.10.8 away.hmv&#34; | sudo tee -a /etc/hosts Port Scanning RustScan (TCP) rustscan -a 10.10.10.8 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5 80/tcp open http nginx 1.18.0 The scan identified two open services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Away - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/away/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Fianso - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Hard OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.9 The objective was to enumerate the exposed services, exploit a Server-Side Template Injection (SSTI) vulnerability to gain remote code execution, obtain an initial shell as the application user, and abuse a misconfigured sudo configuration to escalate privileges to root.
+Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS Setup echo &#34;10.10.10.9 fianso.hmv&#34; | sudo tee -a /etc/hosts Port Scanning RustScan rustscan -a 10.10.10.9 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u1 8000/tcp open http WEBrick 1.6.1 (Ruby 2.7.4) The scan identified two open services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Fianso - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/fianso/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="https://nvru.github.io/tags/walkthrough/">
+      «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://nvru.github.io/tags/walkthrough/page/3/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://nvru.github.io/">Null Blog</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
         
-  <div class="flex align-center justify-between">
-  <label for="menu-control">
-    <img src="/icons/menu.svg" class="book-icon" alt="Menu" />
-  </label>
-
-  <h3>Walkthrough</h3>
-
-  <label for="toc-control">
-    
-    <img src="/icons/toc.svg" class="book-icon" alt="Table of Contents" />
-    
-  </label>
-</div>
-
-
-  
-  <aside class="hidden">
-    
-  <nav>
-  <ul>
-  
-    
-    <li class="book-section-flat">
-      <a>Categories</a>
-      <ul>
-      
-      </ul>
-    </li>
-    
-  
-    
-    <li class="book-section-flat">
-      <a>Tags</a>
-      <ul>
-      
-        <li class="flex align-center">
-          <a href="/tags/ctf/">Ctf</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cve-2026-23550/">Cve-2026-23550</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/docker/">Docker</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/linux/">Linux</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/walkthrough/">Walkthrough</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/wordpress/">Wordpress</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/http/">Http</a>
-          <span>5</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/initial-access/">Initial-Access</a>
-          <span>3</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/ssh/">Ssh</a>
-          <span>17</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/symlink/">Symlink</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/file-observation/">File-Observation</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/golang/">Golang</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/base64/">Base64</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/easy/">Easy</a>
-          <span>5</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/nginx/">Nginx</a>
-          <span>4</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/python-library-hijacking/">Python-Library-Hijacking</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/sudo/">Sudo</a>
-          <span>9</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/xxe/">Xxe</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/capabilities/">Capabilities</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cronjob/">Cronjob</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/mosquitto/">Mosquitto</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/mqtt/">Mqtt</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/source-code-disclosure/">Source-Code-Disclosure</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/tar/">Tar</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/credentials/">Credentials</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/password-bruteforce/">Password-Bruteforce</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/password-reuse/">Password-Reuse</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/php-reverse-shell/">Php-Reverse-Shell</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/suid/">Suid</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/wpscan/">Wpscan</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/apache/">Apache</a>
-          <span>9</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/command-injection/">Command-Injection</a>
-          <span>3</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/express-fileupload/">Express-Fileupload</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/medium/">Medium</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/nodejs/">Nodejs</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/lfi/">Lfi</a>
-          <span>5</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/anonymous-ftp/">Anonymous-Ftp</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/ftp/">Ftp</a>
-          <span>3</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/systemctl/">Systemctl</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/file-upload/">File-Upload</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/vim/">Vim</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cron/">Cron</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/path-hijacking/">Path-Hijacking</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/ssh-bruteforce/">Ssh-Bruteforce</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cups/">Cups</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/php-filter-chain/">Php-Filter-Chain</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/hard/">Hard</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/misconfiguration/">Misconfiguration</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/nfs/">Nfs</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/sql-injection/">Sql-Injection</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/credential-disclosure/">Credential-Disclosure</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/icmp/">Icmp</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/traffic-analysis/">Traffic-Analysis</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/reverse-shell/">Reverse-Shell</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/systemd/">Systemd</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/bash/">Bash</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/snmp/">Snmp</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/snmp-enumeration/">Snmp-Enumeration</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/wfuzz/">Wfuzz</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/xml/">Xml</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/procfs/">Procfs</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/steganography/">Steganography</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/web/">Web</a>
-          <span>4</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/dirtyfrag/">Dirtyfrag</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/network/">Network</a>
-          <span>1</span>
-        </li>
-      
-      </ul>
-    </li>
-    
-  
-  </ul>
-</nav>
-
-
-  </aside>
-  
- 
-      </header>
-
-      
-      
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/p4l4nc4/">p4l4nc4 (Palanca) - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 18, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/apache/">Apache</a>, 
-      <a href="/tags/lfi/">Lfi</a>, 
-      <a href="/tags/ssh/">Ssh</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.27</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion (LFI) vulnerability, and escalate privileges by abusing insecure permissions on <code>/etc/passwd</code>.</p>
-<p><img src="/images/hmv/p4l4nc4/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h2>
-<h3 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.27 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h3 id="results">Results<a class="anchor" href="#results">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT   STATE SERVICE VERSION
-</span></span><span style="display:flex;"><span>22/tcp open  ssh     OpenSSH 9.2p1 Debian 2+deb12u3
-</span></span><span style="display:flex;"><span>80/tcp open  http    Apache httpd 2.4.62 ((Debian))</span></span></code></pre></div><p>Only SSH and an Apache web server were exposed, making the web service the obvious starting point.</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/economists/">Economists - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 17, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/ftp/">Ftp</a>, 
-      <a href="/tags/ssh/">Ssh</a>, 
-      <a href="/tags/apache/">Apache</a>, 
-      <a href="/tags/anonymous-ftp/">Anonymous-Ftp</a>, 
-      <a href="/tags/password-bruteforce/">Password-Bruteforce</a>, 
-      <a href="/tags/sudo/">Sudo</a>, 
-      <a href="/tags/systemctl/">Systemctl</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h1 id="overview">Overview<a class="anchor" href="#overview">#</a></h1>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.26</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access by brute-forcing SSH credentials obtained during enumeration, and escalate privileges by abusing a misconfigured <code>sudo</code> rule allowing execution of <code>systemctl</code>.</p>
-<p><img src="/images/hmv/economists/vm.png" alt="Machine information" /></p>
-<hr>
-<h1 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h1>
-<h2 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.26 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h2 id="results">Results<a class="anchor" href="#results">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT   STATE SERVICE VERSION
-</span></span><span style="display:flex;"><span>21/tcp open  ftp     vsftpd 3.0.3
-</span></span><span style="display:flex;"><span>| ftp-anon: Anonymous FTP login allowed (FTP code 230)
-</span></span><span style="display:flex;"><span>| -rw-rw-r--    Brochure-1.pdf
-</span></span><span style="display:flex;"><span>| -rw-rw-r--    Brochure-2.pdf
-</span></span><span style="display:flex;"><span>| -rw-rw-r--    Financial-infographics-poster.pdf
-</span></span><span style="display:flex;"><span>| -rw-rw-r--    Gameboard-poster.pdf
-</span></span><span style="display:flex;"><span>| -rw-rw-r--    Growth-timeline.pdf
-</span></span><span style="display:flex;"><span>| -rw-rw-r--    Population-poster.pdf
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu
-</span></span><span style="display:flex;"><span>80/tcp open  http    Apache httpd 2.4.41</span></span></code></pre></div><p>The target exposed three services:</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/friendly/">Friendly - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 16, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/ftp/">Ftp</a>, 
-      <a href="/tags/apache/">Apache</a>, 
-      <a href="/tags/anonymous-ftp/">Anonymous-Ftp</a>, 
-      <a href="/tags/file-upload/">File-Upload</a>, 
-      <a href="/tags/sudo/">Sudo</a>, 
-      <a href="/tags/vim/">Vim</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>, 
-      <a href="/tags/easy/">Easy</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.25</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through an anonymous FTP file upload, and escalate privileges by abusing a misconfigured sudo rule that allowed execution of Vim as root.</p>
-<p><img src="/images/hmv/friendly/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h2>
-<h3 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.25 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h3 id="results">Results<a class="anchor" href="#results">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT   STATE SERVICE REASON  VERSION
-</span></span><span style="display:flex;"><span>21/tcp open  ftp     syn-ack ProFTPD
-</span></span><span style="display:flex;"><span>| ftp-anon: Anonymous FTP login allowed (FTP code 230)
-</span></span><span style="display:flex;"><span>|_-rw-r--r--   1 root     root        10725 Feb 23  2023 index.html
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>80/tcp open  http    syn-ack Apache httpd 2.4.54 ((Debian))
-</span></span><span style="display:flex;"><span>|_http-server-header: Apache/2.4.54 (Debian)
-</span></span><span style="display:flex;"><span>| http-methods:
-</span></span><span style="display:flex;"><span>|_  Supported Methods: GET POST OPTIONS HEAD
-</span></span><span style="display:flex;"><span>|_http-title: Apache2 Debian Default Page: It works</span></span></code></pre></div><p>Only two services were exposed: FTP on port <strong>21</strong> and Apache HTTP on port <strong>80</strong>. Since anonymous FTP access was enabled, it became the primary focus of enumeration.</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/hannah/">Hannah - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 15, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/nginx/">Nginx</a>, 
-      <a href="/tags/cron/">Cron</a>, 
-      <a href="/tags/path-hijacking/">Path-Hijacking</a>, 
-      <a href="/tags/ssh-bruteforce/">Ssh-Bruteforce</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h1 id="overview">Overview<a class="anchor" href="#overview">#</a></h1>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.24</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through SSH credential brute forcing, and escalate privileges by abusing an insecure <code>PATH</code> configuration in a root cron job.</p>
-<p><img src="/images/hmv/hannah/vm.png" alt="Machine information" /></p>
-<hr>
-<h1 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h1>
-<h2 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.24 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h2 id="results">Results<a class="anchor" href="#results">#</a></h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT    STATE SERVICE VERSION
-</span></span><span style="display:flex;"><span>22/tcp  open  ssh     OpenSSH 8.4p1 Debian 5+deb11u1
-</span></span><span style="display:flex;"><span>80/tcp  open  http    nginx 1.18.0
-</span></span><span style="display:flex;"><span>113/tcp open  ident</span></span></code></pre></div><p>Only three ports were exposed:</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/printer2/">Printer2 - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 14, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/apache/">Apache</a>, 
-      <a href="/tags/cups/">Cups</a>, 
-      <a href="/tags/lfi/">Lfi</a>, 
-      <a href="/tags/php-filter-chain/">Php-Filter-Chain</a>, 
-      <a href="/tags/command-injection/">Command-Injection</a>, 
-      <a href="/tags/ssh/">Ssh</a>, 
-      <a href="/tags/sudo/">Sudo</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.23</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion (LFI) vulnerability combined with a PHP filter chain, and escalate privileges by abusing a backdoored CUPS filter together with an insecure sudo configuration.</p>
-<p><img src="/images/hmv/printer2/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="enumeration">Enumeration<a class="anchor" href="#enumeration">#</a></h2>
-<h3 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h3>
-<h4 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.23 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h4 id="results">Results<a class="anchor" href="#results">#</a></h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT    STATE SERVICE VERSION
-</span></span><span style="display:flex;"><span>22/tcp  open  ssh     OpenSSH 8.4p1 Debian 5+deb11u1
-</span></span><span style="display:flex;"><span>80/tcp  open  http    Apache httpd 2.4.56 ((Debian))
-</span></span><span style="display:flex;"><span>631/tcp open  ipp     CUPS 2.3</span></span></code></pre></div><p>Only three services were exposed:</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/printer/">Printer - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 13, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/nfs/">Nfs</a>, 
-      <a href="/tags/misconfiguration/">Misconfiguration</a>, 
-      <a href="/tags/ssh/">Ssh</a>, 
-      <a href="/tags/symlink/">Symlink</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>, 
-      <a href="/tags/hard/">Hard</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.22</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through an exposed NFS share, and escalate privileges by abusing an insecure log archiving script.</p>
-<p><img src="/images/hmv/printer/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="enumeration">Enumeration<a class="anchor" href="#enumeration">#</a></h2>
-<h3 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h3>
-<h4 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.22 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h4 id="results">Results<a class="anchor" href="#results">#</a></h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT      STATE SERVICE  VERSION
-</span></span><span style="display:flex;"><span>22/tcp    open  ssh      OpenSSH 8.4p1 Debian
-</span></span><span style="display:flex;"><span>111/tcp   open  rpcbind
-</span></span><span style="display:flex;"><span>2049/tcp  open  nfs_acl
-</span></span><span style="display:flex;"><span>38975/tcp open  nlockmgr
-</span></span><span style="display:flex;"><span>39487/tcp open  mountd
-</span></span><span style="display:flex;"><span>48189/tcp open  mountd
-</span></span><span style="display:flex;"><span>52073/tcp open  mountd</span></span></code></pre></div><p>The scan showed SSH was available on port <strong>22</strong> and an exposed <strong>NFS</strong> service on <strong>2049</strong>, making NFS the most interesting attack surface.</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/htb/cctv/">CCTV - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 12, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/http/">Http</a>, 
-      <a href="/tags/sql-injection/">Sql-Injection</a>, 
-      <a href="/tags/ssh/">Ssh</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.14.24</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.129.50.93</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through a SQL injection vulnerability in ZoneMinder, and escalate privileges by exploiting a vulnerable MotionEye instance.</p>
-<p><img src="/images/htb/cctv/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h2>
-<h3 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.129.50.93 -- -A -oA nmap/rust</span></span></code></pre></div><h3 id="results">Results<a class="anchor" href="#results">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT   STATE SERVICE VERSION
-</span></span><span style="display:flex;"><span>22/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0)
-</span></span><span style="display:flex;"><span>80/tcp open  http    Apache httpd 2.4.58
-</span></span><span style="display:flex;"><span>|_http-title: Did not follow redirect to http://cctv.htb/</span></span></code></pre></div><p>Only a few services were exposed externally, making web enumeration the next logical step.</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/pingme/">Pingme - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 11, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/http/">Http</a>, 
-      <a href="/tags/icmp/">Icmp</a>, 
-      <a href="/tags/credential-disclosure/">Credential-Disclosure</a>, 
-      <a href="/tags/traffic-analysis/">Traffic-Analysis</a>, 
-      <a href="/tags/sudo/">Sudo</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>, 
-      <a href="/tags/medium/">Medium</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h1 id="overview">Overview<a class="anchor" href="#overview">#</a></h1>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.21</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access by recovering credentials leaked through ICMP packets, and escalate privileges by abusing a root-owned script that allowed arbitrary file transmission over ICMP.</p>
-<p><img src="/images/hmv/pingme/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h2>
-<h3 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.21 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h4 id="results">Results<a class="anchor" href="#results">#</a></h4>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT   STATE SERVICE VERSION
-</span></span><span style="display:flex;"><span>22/tcp open  ssh     OpenSSH 8.4p1 Debian 5 (protocol 2.0)
-</span></span><span style="display:flex;"><span>80/tcp open  http    nginx 1.18.0
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>Service Info: OS: Linux</span></span></code></pre></div><p>Only SSH and HTTP were exposed. Since SSH did not provide an entry point yet, I started with web enumeration.</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/immortal/">Immortal - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 10, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/ftp/">Ftp</a>, 
-      <a href="/tags/file-upload/">File-Upload</a>, 
-      <a href="/tags/reverse-shell/">Reverse-Shell</a>, 
-      <a href="/tags/sudo/">Sudo</a>, 
-      <a href="/tags/systemd/">Systemd</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h1 id="overview">Overview<a class="anchor" href="#overview">#</a></h1>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.20</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through an unrestricted file upload vulnerability, and escalate privileges by abusing writable Python code and a misconfigured <code>systemctl</code> sudo rule.</p>
-<p><img src="/images/hmv/immortal/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="discovering-the-target">Discovering the Target<a class="anchor" href="#discovering-the-target">#</a></h2>
-<p>First, I identified the target IP address on the local network.</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo arp-scan --interface vboxnet0 --localnet</span></span></code></pre></div><p>Output:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Interface: vboxnet0, type: EN10MB, MAC: 0a:00:27:00:00:00, IPv4: 10.10.10.2
-</span></span><span style="display:flex;"><span>10.10.10.20     08:00:27:13:bb:b5       PCS Systemtechnik GmbH</span></span></code></pre></div><hr>
-<h2 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h2>
-<h3 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.20 -- -sC -sV -A -oA nmap/rust</span></span></code></pre></div><h3 id="results">Results<a class="anchor" href="#results">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>21/tcp open  ftp     vsftpd 3.0.3
-</span></span><span style="display:flex;"><span>22/tcp open  ssh     OpenSSH 8.4p1
-</span></span><span style="display:flex;"><span>80/tcp open  http    Apache httpd 2.4.56</span></span></code></pre></div><p>The machine exposed only three services: FTP, SSH, and HTTP.</p></div>
-  </article>
-  
-  <article class="markdown book-post">
-    <h2>
-      <a href="/walkthrough/hmv/yuan111/">Yuan111 - Walkthrough</a>
-    </h2>
-    
-  <div class="flex align-center text-small book-post-date">
-    <img src="/icons/calendar.svg" class="book-icon" alt="Calendar" />
-    <span>July 9, 2026</span>
-  </div>
-
-
-
-  
-
-  
-  <div class="text-small">
-    
-      <a href="/tags/ctf/">Ctf</a>, 
-      <a href="/tags/walkthrough/">Walkthrough</a>, 
-      <a href="/tags/linux/">Linux</a>, 
-      <a href="/tags/apache/">Apache</a>, 
-      <a href="/tags/lfi/">Lfi</a>, 
-      <a href="/tags/ssh/">Ssh</a>, 
-      <a href="/tags/wfuzz/">Wfuzz</a>, 
-      <a href="/tags/sudo/">Sudo</a>, 
-      <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-  </div>
-  
-
-
-    <div class="book-post-content"><h2 id="overview">Overview<a class="anchor" href="#overview">#</a></h2>
-<ul>
-<li><strong>Attacker IP:</strong> <code>10.10.10.2</code></li>
-<li><strong>Target Machine IP:</strong> <code>10.10.10.19</code></li>
-</ul>
-<p>The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion (LFI) vulnerability, and escalate privileges by abusing a sudo misconfiguration allowing the execution of <code>wfuzz</code> as root.</p>
-<p><img src="/images/hmv/yuan111/vm.png" alt="Machine information" /></p>
-<hr>
-<h2 id="port-scanning">Port Scanning<a class="anchor" href="#port-scanning">#</a></h2>
-<h3 id="rustscan">RustScan<a class="anchor" href="#rustscan">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.10.10.19 -- -A -oA nmap/rust</span></span></code></pre></div><h3 id="results">Results<a class="anchor" href="#results">#</a></h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT   STATE SERVICE VERSION
-</span></span><span style="display:flex;"><span>22/tcp open  ssh     OpenSSH 8.4p1 Debian 5+deb11u3
-</span></span><span style="display:flex;"><span>80/tcp open  http    Apache httpd 2.4.62 (Debian)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>HTTP Title:
-</span></span><span style="display:flex;"><span>Rockyou.txt - 密码字典文件介绍</span></span></code></pre></div><p>Only SSH and an Apache web server were exposed, so web enumeration was the obvious next step.</p></div>
-  </article>
-  
-
-  
-		<ul class="pagination pagination-default">
-			<li class="page-item">
-				<a href="/tags/walkthrough/" aria-label="First" class="page-link" role="button"><span aria-hidden="true">&laquo;&laquo;</span></a>
-			</li>
-		<li class="page-item">
-			<a href="/tags/walkthrough/" aria-label="Previous" class="page-link" role="button"><span aria-hidden="true">&laquo;</span></a>
-		</li>
-			<li class="page-item">
-				<a href="/tags/walkthrough/" aria-label="Page 1" class="page-link" role="button">1</a>
-			</li>
-			<li class="page-item active">
-				<a aria-current="page" aria-label="Page 2" class="page-link" role="button">2</a>
-			</li>
-			<li class="page-item">
-				<a href="/tags/walkthrough/page/3/" aria-label="Page 3" class="page-link" role="button">3</a>
-			</li>
-			<li class="page-item">
-				<a href="/tags/walkthrough/page/4/" aria-label="Page 4" class="page-link" role="button">4</a>
-			</li>
-		<li class="page-item">
-			<a href="/tags/walkthrough/page/3/" aria-label="Next" class="page-link" role="button"><span aria-hidden="true">&raquo;</span></a>
-		</li>
-			<li class="page-item">
-				<a href="/tags/walkthrough/page/4/" aria-label="Last" class="page-link" role="button"><span aria-hidden="true">&raquo;&raquo;</span></a>
-			</li>
-		</ul>
- 
-      
-
-      <footer class="book-footer">
-        
-  <div class="flex flex-wrap justify-between">
-
-<div>
-
-</div>
-
-<div>
-
-</div>
-
-</div>
-
-
-
- 
-        
-  
- 
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
         
         
-  
- 
-        
-  
-    <script>(function(){document.querySelectorAll("pre:has(code)").forEach(e=>{e.addEventListener("click",e.focus),e.addEventListener("copy",function(t){if(t.preventDefault(),navigator.clipboard){const t=window.getSelection().toString()||e.textContent;navigator.clipboard.writeText(t)}})})})()</script>
-  
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
 
-      </footer>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
 
-      <label for="menu-control" class="hidden book-menu-overlay"></label>
-    </div>
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
-    
-<aside class="book-toc">
-  <div class="book-toc-content">
-    
-  <nav>
-  <ul>
-  
-    
-    <li class="book-section-flat">
-      <a>Categories</a>
-      <ul>
-      
-      </ul>
-    </li>
-    
-  
-    
-    <li class="book-section-flat">
-      <a>Tags</a>
-      <ul>
-      
-        <li class="flex align-center">
-          <a href="/tags/ctf/">Ctf</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cve-2026-23550/">Cve-2026-23550</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/docker/">Docker</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/linux/">Linux</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/privilege-escalation/">Privilege-Escalation</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/walkthrough/">Walkthrough</a>
-          <span>31</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/wordpress/">Wordpress</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/http/">Http</a>
-          <span>5</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/initial-access/">Initial-Access</a>
-          <span>3</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/ssh/">Ssh</a>
-          <span>17</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/symlink/">Symlink</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/file-observation/">File-Observation</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/golang/">Golang</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/base64/">Base64</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/easy/">Easy</a>
-          <span>5</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/nginx/">Nginx</a>
-          <span>4</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/python-library-hijacking/">Python-Library-Hijacking</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/sudo/">Sudo</a>
-          <span>9</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/xxe/">Xxe</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/capabilities/">Capabilities</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cronjob/">Cronjob</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/mosquitto/">Mosquitto</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/mqtt/">Mqtt</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/source-code-disclosure/">Source-Code-Disclosure</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/tar/">Tar</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/credentials/">Credentials</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/password-bruteforce/">Password-Bruteforce</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/password-reuse/">Password-Reuse</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/php-reverse-shell/">Php-Reverse-Shell</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/suid/">Suid</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/wpscan/">Wpscan</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/apache/">Apache</a>
-          <span>9</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/command-injection/">Command-Injection</a>
-          <span>3</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/express-fileupload/">Express-Fileupload</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/medium/">Medium</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/nodejs/">Nodejs</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/lfi/">Lfi</a>
-          <span>5</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/anonymous-ftp/">Anonymous-Ftp</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/ftp/">Ftp</a>
-          <span>3</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/systemctl/">Systemctl</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/file-upload/">File-Upload</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/vim/">Vim</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cron/">Cron</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/path-hijacking/">Path-Hijacking</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/ssh-bruteforce/">Ssh-Bruteforce</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/cups/">Cups</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/php-filter-chain/">Php-Filter-Chain</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/hard/">Hard</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/misconfiguration/">Misconfiguration</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/nfs/">Nfs</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/sql-injection/">Sql-Injection</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/credential-disclosure/">Credential-Disclosure</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/icmp/">Icmp</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/traffic-analysis/">Traffic-Analysis</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/reverse-shell/">Reverse-Shell</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/systemd/">Systemd</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/bash/">Bash</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/snmp/">Snmp</a>
-          <span>2</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/snmp-enumeration/">Snmp-Enumeration</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/wfuzz/">Wfuzz</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/xml/">Xml</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/procfs/">Procfs</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/steganography/">Steganography</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/web/">Web</a>
-          <span>4</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/dirtyfrag/">Dirtyfrag</a>
-          <span>1</span>
-        </li>
-      
-        <li class="flex align-center">
-          <a href="/tags/network/">Network</a>
-          <span>1</span>
-        </li>
-      
-      </ul>
-    </li>
-    
-  
-  </ul>
-</nav>
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
 
-
-  </div>
-</aside>
- 
-  </main>
-
-  
+</script>
 </body>
+
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://nvru.github.io/sitemap.xml

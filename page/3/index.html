@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Null Blog</title>
+<meta name="keywords" content="ctf, walkthrough, hacking, pentesting, security">
+<meta name="description" content="CTF writeups, hacking notes, and walkthroughs.">
+<meta name="author" content="null void root">
+<link rel="canonical" href="https://nvru.github.io/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css" integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://nvru.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://nvru.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://nvru.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://nvru.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://nvru.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://nvru.github.io/index.xml" title="rss">
+<link rel="alternate" type="application/json" href="https://nvru.github.io/index.json" title="json">
+<link rel="alternate" hreflang="en" href="https://nvru.github.io/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "light") {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://nvru.github.io/">
+  <meta property="og:site_name" content="Null Blog">
+  <meta property="og:title" content="Null Blog">
+  <meta property="og:description" content="CTF writeups, hacking notes, and walkthroughs.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Null Blog">
+  <meta name="twitter:description" content="CTF writeups, hacking notes, and walkthroughs.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Null Blog",
+  "url": "https://nvru.github.io/",
+  "description": "CTF writeups, hacking notes, and walkthroughs.",
+  "logo": "https://nvru.github.io/favicon.ico",
+  "sameAs": [
+      "https://codeberg.org/vru", "https://github.com/nvru", "https://linkedin.com/in/abdullah-keitut-880a09385", "https://tryhackme.com/p/nvru", "https://profile.hackthebox.com/profile/019e8425-94eb-701e-888d-be3a8a788876", "https://hackmyvm.eu/public/?u=vru"
+  ]
+}
+</script>
+	<meta name="generator" content="Hugo 0.170.1">
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://nvru.github.io/" accesskey="h" title="Null Blog (Alt + H)">Null Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://nvru.github.io/" title="Home">
+                    <span class="active">Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/walkthrough/" title="Walkthroughs">
+                    <span>Walkthroughs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/nix/" title="Nix">
+                    <span>Nix</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/windows/" title="Windows">
+                    <span>Windows</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/techniques/" title="Techniques">
+                    <span>Techniques</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/tools/" title="Tools">
+                    <span>Tools</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Invernadero - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux (Alpine) Attacker IP: 10.10.10.2 Target IP: 10.10.10.10 The objective was to enumerate the exposed services, identify an initial access vector, gain a foothold on the target, and escalate privileges to obtain a root shell.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.10 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.3 (protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.68 ((Unix)) |_http-title: It works! Apache httpd |_http-server-header: Apache/2.4.68 (Unix) | http-methods: | Supported Methods: GET POST OPTIONS HEAD TRACE |_ Potentially risky methods: TRACE 8080/tcp open http syn-ack Werkzeug httpd 3.1.8 (Python 3.9.25) | http-methods: |_ Supported Methods: HEAD GET OPTIONS |_http-server-header: Werkzeug/3.1.8 Python/3.9.25 |_http-title: Did not follow redirect to /login Three services were exposed: SSH (22), Apache (80), and a Flask application on port 8080.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-09-22T00:00:00+00:00'>September 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Invernadero - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/invernadero/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Away - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Medium OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.8 The objective was to enumerate the exposed services, obtain an initial foothold through exposed SSH keys, abuse a misconfigured sudo rule to compromise another user, and leverage Linux capabilities to recover the root SSH private key and gain full system access.
+Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS echo &#34;10.10.10.8 away.hmv&#34; | sudo tee -a /etc/hosts Port Scanning RustScan (TCP) rustscan -a 10.10.10.8 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5 80/tcp open http nginx 1.18.0 The scan identified two open services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Away - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/away/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Fianso - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Hard OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.9 The objective was to enumerate the exposed services, exploit a Server-Side Template Injection (SSTI) vulnerability to gain remote code execution, obtain an initial shell as the application user, and abuse a misconfigured sudo configuration to escalate privileges to root.
+Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS Setup echo &#34;10.10.10.9 fianso.hmv&#34; | sudo tee -a /etc/hosts Port Scanning RustScan rustscan -a 10.10.10.9 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u1 8000/tcp open http WEBrick 1.6.1 (Ruby 2.7.4) The scan identified two open services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Fianso - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/fianso/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Banner - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.4 The objective was to enumerate the target, identify the exposed services, obtain initial access through FTP and SSH, and ultimately escalate privileges to root.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.4 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 21/tcp open ftp vsftpd 2.0.8 or later 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u3 8080/tcp open http Werkzeug httpd 3.1.6 (Python 3.9.2) The scan identified three exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-29T00:00:00+00:00'>August 29, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Banner - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/banner/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Encrypt - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.5 The objective was to enumerate the exposed services, identify a valid set of credentials, gain a foothold on the target through SSH, and exploit a misconfigured Linux capability to escalate privileges and obtain a root shell.
+Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 Port Scanning RustScan (TCP) rustscan -a 10.10.10.5 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 10.0p2 Debian 7&#43;deb13u2 443/tcp open ssl/http Apache httpd 2.4.67 (Debian) The scan identified two open services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-29T00:00:00+00:00'>August 29, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Encrypt - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/encrypt/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Kiosk - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Windows Attacker IP: 10.200.84.107 Target IP: 10.0.23.202 The objective was to assess DarkHaven’s Virtual Desktop Infrastructure (VDI), escape the restricted kiosk environment, obtain additional credentials, and escalate privileges to Administrator.
+Enumeration Port Scanning RustScan rustscan -a 10.0.23.202 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE REASON VERSION 80/tcp open http syn-ack Microsoft IIS httpd 10.0 | http-methods: | Supported Methods: OPTIONS TRACE GET HEAD POST |_ Potentially risky methods: TRACE |_http-server-header: Microsoft-IIS/10.0 |_http-title: IIS Windows Server 445/tcp open microsoft-ds? syn-ack 3389/tcp open ms-wbt-server syn-ack Microsoft Terminal Services | rdp-ntlm-info: | Target_Name: EC2AMAZ-0536LUM | NetBIOS_Domain_Name: EC2AMAZ-0536LUM | NetBIOS_Computer_Name: EC2AMAZ-0536LUM | DNS_Domain_Name: EC2AMAZ-0536LUM | DNS_Computer_Name: EC2AMAZ-0536LUM | Product_Version: 10.0.17763 |_ System_Time: 2026-08-23T02:31:43&#43;00:00 |_ssl-date: 2026-08-23T02:32:03&#43;00:00; -8s from scanner time. | ssl-cert: Subject: commonName=EC2AMAZ-0536LUM | Issuer: commonName=EC2AMAZ-0536LUM 5985/tcp open http syn-ack Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) |_http-server-header: Microsoft-HTTPAPI/2.0 |_http-title: Not Found Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows The port scan revealed the following services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-26T00:00:00+00:00'>August 26, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Kiosk - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/kiosk/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">MartiniAD - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter Difficulty: Easy OS: Windows Attacker IP: 10.200.84.4 Target IP: 10.1.179.33 The objective was to enumerate the Active Directory environment, identify exposed credentials, perform Kerberoasting to recover a service account password, and obtain the krbtgt NT hash.
+Enumeration Port Scanning The initial scan revealed a typical Active Directory Domain Controller.
+53/tcp open domain 88/tcp open kerberos-sec 135/tcp open msrpc 139/tcp open netbios-ssn 389/tcp open ldap 445/tcp open microsoft-ds 464/tcp open kpasswd5 593/tcp open http-rpc-epmap 636/tcp open ldapssl 3268/tcp open globalcatLDAP 3269/tcp open globalcatLDAPssl 3389/tcp open ms-wbt-server 5985/tcp open wsman 9389/tcp open adws The scan also revealed the domain name:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-22T00:00:00+00:00'>August 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to MartiniAD - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/martiniad/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Exception - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.82.89 Target IP: 10.0.25.103 The objective was to enumerate the target, identify the exposed attack surface, obtain initial access, and escalate privileges to root.
+Enumeration Port Scanning RustScan rustscan -a 10.0.25.103 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http Apache httpd 2.4.58 3000/tcp open http Rocket.Chat The scan revealed three exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-17T00:00:00+00:00'>August 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Exception - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/exception/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Sysadmins - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.82.76 Target IP: 10.1.142.188 The objective was to enumerate the target, obtain initial access, and escalate privileges to root.
+Enumeration Port Scanning RustScan TCP rustscan -a 10.1.142.188 -- -sC -sV -A -oA nmap/rust Results 21/tcp open ftp vsftpd 3.0.5 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http nginx 1.24.0 Nmap UDP nmap --top-ports 100 -sU 10.1.142.188 Result 161/udp open snmp net-snmp SNMPv3 The scan revealed the following services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-16T00:00:00+00:00'>August 16, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Sysadmins - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/sysadmins/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Casino - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.81.246 Target IP: 10.0.31.196 The objective was to enumerate the target, identify the exposed attack surface, obtain initial access, and escalate privileges to root.
+Enumeration Port Scanning RustScan rustscan -a 10.0.31.196 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http Werkzeug/3.1.8 Python/3.10.18 2222/tcp open ssh OpenSSH 8.4p1 Debian The scan revealed three exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-15T00:00:00+00:00'>August 15, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Casino - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/casino/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="https://nvru.github.io/page/2/">
+      «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://nvru.github.io/page/4/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://nvru.github.io/">Null Blog</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

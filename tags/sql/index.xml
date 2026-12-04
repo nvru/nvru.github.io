@@ -1,27 +1,99 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Sql on Null Blog</title>
     <link>https://nvru.github.io/tags/sql/</link>
     <description>Recent content in Sql on Null Blog</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-US</language>
-    <lastBuildDate>Sat, 25 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/sql/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Sat, 25 Jul 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nvru.github.io/tags/sql/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>SQL Basics (Easy) - Walkthrough</title>
       <link>https://nvru.github.io/walkthrough/hsm/sql_basics/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/walkthrough/hsm/sql_basics/</guid>
-      
-      <description>&lt;h2 id=&#34;hack-smarter---sql-fundamentals-lab-walkthrough&#34;&gt;Hack Smarter - SQL Fundamentals Lab Walkthrough&lt;/h2&gt;
-&lt;p&gt;In this lab, the objective was to complete four SQL missions by interacting directly with a live SQLite database. Rather than exploiting a vulnerable application, this exercise focused on understanding how SQL works from the database administrator&amp;rsquo;s perspective.&lt;/p&gt;
-&lt;p&gt;Before completing the missions, I first explored the database to understand its structure.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;step-1---identify-the-database-type&#34;&gt;Step 1 - Identify the Database Type&lt;/h2&gt;
-&lt;p&gt;The first thing I wanted to know was which database engine the application was using.&lt;/p&gt;</description>
-      
+      <description>Walkthrough for the Hack Smarter Challenge Lab: SQL Basics (Easy).</description>
+      <content:encoded><![CDATA[<h2 id="hack-smarter---sql-fundamentals-lab-walkthrough">Hack Smarter - SQL Fundamentals Lab Walkthrough</h2>
+<p>In this lab, the objective was to complete four SQL missions by interacting directly with a live SQLite database. Rather than exploiting a vulnerable application, this exercise focused on understanding how SQL works from the database administrator&rsquo;s perspective.</p>
+<p>Before completing the missions, I first explored the database to understand its structure.</p>
+<hr>
+<h2 id="step-1---identify-the-database-type">Step 1 - Identify the Database Type</h2>
+<p>The first thing I wanted to know was which database engine the application was using.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> sqlite_version();
+</span></span></code></pre></div><p>The <code>sqlite_version()</code> function returns the version of the SQLite engine currently in use. Identifying the database type is always a good first step because different database systems have different syntax, features, and built-in functions.</p>
+<p>The query confirmed that the backend database was <strong>SQLite</strong>.</p>
+<p><img alt="SQLite Version" loading="lazy" src="/images/hsm/sql_basic/version.png"></p>
+<hr>
+<h2 id="step-2---enumerate-the-database-tables">Step 2 - Enumerate the Database Tables</h2>
+<p>Next, I listed all available tables.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> name
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> sqlite_master
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> <span style="color:#66d9ef">type</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;table&#39;</span>;
+</span></span></code></pre></div><p>SQLite stores metadata about every database object inside a special table called <code>sqlite_master</code>. Filtering on <code>type = 'table'</code> returns every user-created table in the database.</p>
+<p><img alt="Database Tables" loading="lazy" src="/images/hsm/sql_basic/tables.png"></p>
+<p>The database contained three tables.</p>
+<p>One of them was <code>sqlite_sequence</code>, which is an internal SQLite table used to keep track of the current value of columns that use <code>AUTOINCREMENT</code>.</p>
+<p><img alt="sqlite_sequence" loading="lazy" src="/images/hsm/sql_basic/sql_seq.png"></p>
+<p>After identifying the tables, I was ready to begin the lab missions.</p>
+<p><img alt="Mission Overview" loading="lazy" src="/images/hsm/sql_basic/missions.png"></p>
+<hr>
+<h2 id="mission-1---find-the-product-with-stock-1337">Mission 1 - Find the Product with Stock 1337</h2>
+<p>To inspect the products table, I displayed every record.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> products;
+</span></span></code></pre></div><p><code>SELECT *</code> returns every column from every row in the table, making it useful for quickly inspecting the available data.</p>
+<p>From the results, I located the product whose stock value was <strong>1337</strong>, completing the first challenge.</p>
+<p><img alt="Mission 1" loading="lazy" src="/images/hsm/sql_basic/mis1.png"></p>
+<p>✅ <strong>Mission Complete</strong></p>
+<hr>
+<h2 id="mission-2---move-alice-smith-to-cybersecurity">Mission 2 - Move &ldquo;Alice Smith&rdquo; to &ldquo;Cybersecurity&rdquo;</h2>
+<p>The second task required updating an employee&rsquo;s department.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">UPDATE</span> employees
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SET</span> department <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;Cybersecurity&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> id <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>;
+</span></span></code></pre></div><p>The <code>UPDATE</code> statement modifies existing records.</p>
+<ul>
+<li><code>SET</code> specifies the new value.</li>
+<li><code>WHERE id = 1</code> ensures only Alice Smith&rsquo;s record is updated.</li>
+</ul>
+<p>Without the <code>WHERE</code> clause, every employee would have been assigned to the Cybersecurity department.</p>
+<p><img alt="Mission 2" loading="lazy" src="/images/hsm/sql_basic/mis2.png"></p>
+<p>✅ <strong>Mission Complete</strong></p>
+<hr>
+<h2 id="mission-3---add-a-new-employee">Mission 3 - Add a New Employee</h2>
+<p>The third mission required inserting a new employee into the database.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">INSERT</span> <span style="color:#66d9ef">INTO</span> employees (name, department, salary)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">VALUES</span> (<span style="color:#e6db74">&#39;Hacker&#39;</span>, <span style="color:#e6db74">&#39;Cybersecurity&#39;</span>, <span style="color:#e6db74">&#39;9999999&#39;</span>);
+</span></span></code></pre></div><p><code>INSERT INTO</code> creates a new row in the specified table.</p>
+<p>The values provided populate the <code>name</code>, <code>department</code>, and <code>salary</code> columns for the new employee.</p>
+<p><img alt="Mission 3" loading="lazy" src="/images/hsm/sql_basic/mis3.png"></p>
+<p>✅ <strong>Mission Complete</strong></p>
+<hr>
+<h2 id="mission-4---delete-an-employee">Mission 4 - Delete an Employee</h2>
+<p>The final challenge required removing an employee from the database.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">DELETE</span> <span style="color:#66d9ef">FROM</span> employees
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> id <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>;
+</span></span></code></pre></div><p>The <code>DELETE</code> statement removes records from a table.</p>
+<p>Using a <code>WHERE</code> clause ensures that only the employee with ID <code>2</code> is deleted. Without it, every row in the table would have been removed.</p>
+<p><img alt="Mission 4" loading="lazy" src="/images/hsm/sql_basic/mis4.png"></p>
+<p>✅ <strong>Mission Complete</strong></p>
+<hr>
+<h2 id="final-flag">Final Flag</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>HSM{SQL_ISNT_THAT_HARD}
+</span></span></code></pre></div><hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>This lab was a great introduction to the fundamentals of SQL. Instead of immediately focusing on SQL Injection, it emphasized understanding how databases work by performing common operations such as:</p>
+<ul>
+<li>Identifying the database engine.</li>
+<li>Enumerating database tables.</li>
+<li>Retrieving data with <code>SELECT</code>.</li>
+<li>Updating records with <code>UPDATE</code>.</li>
+<li>Inserting new rows with <code>INSERT</code>.</li>
+<li>Deleting records with <code>DELETE</code>.</li>
+</ul>
+<p>Building a strong foundation in SQL makes it much easier to understand how SQL Injection vulnerabilities occur and, more importantly, how to identify and prevent them during security assessments.</p>
+]]></content:encoded>
     </item>
-    
   </channel>
 </rss>

@@ -1,1925 +1,1279 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tags on Null Blog</title>
     <link>https://nvru.github.io/tags/</link>
     <description>Recent content in Tags on Null Blog</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-US</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nvru.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Account-Takeover</title>
+      <link>https://nvru.github.io/tags/account-takeover/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/account-takeover/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Authentication</title>
+      <link>https://nvru.github.io/tags/authentication/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/authentication/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Aws</title>
+      <link>https://nvru.github.io/tags/aws/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/aws/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Aws-Cli</title>
+      <link>https://nvru.github.io/tags/aws-cli/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/aws-cli/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Cognito</title>
+      <link>https://nvru.github.io/tags/cognito/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/cognito/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ctf</title>
+      <link>https://nvru.github.io/tags/ctf/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/ctf/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Easy</title>
+      <link>https://nvru.github.io/tags/easy/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/easy/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Jwt</title>
+      <link>https://nvru.github.io/tags/jwt/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/jwt/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>S3</title>
+      <link>https://nvru.github.io/tags/s3/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/s3/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Walkthrough</title>
+      <link>https://nvru.github.io/tags/walkthrough/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/walkthrough/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Web</title>
+      <link>https://nvru.github.io/tags/web/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/web/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Active-Directory</title>
       <link>https://nvru.github.io/tags/active-directory/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/active-directory/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Adcs</title>
       <link>https://nvru.github.io/tags/adcs/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/adcs/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Bloodhound</title>
       <link>https://nvru.github.io/tags/bloodhound/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/bloodhound/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Bloodyad</title>
       <link>https://nvru.github.io/tags/bloodyad/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/bloodyad/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Certipy</title>
       <link>https://nvru.github.io/tags/certipy/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/certipy/</guid>
-      
       <description></description>
-      
     </item>
-    
-    <item>
-      <title>Ctf</title>
-      <link>https://nvru.github.io/tags/ctf/</link>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/ctf/</guid>
-      
-      <description></description>
-      
-    </item>
-    
-    <item>
-      <title>Easy</title>
-      <link>https://nvru.github.io/tags/easy/</link>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/easy/</guid>
-      
-      <description></description>
-      
-    </item>
-    
     <item>
       <title>Esc1</title>
       <link>https://nvru.github.io/tags/esc1/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/esc1/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Evil-Winrm</title>
       <link>https://nvru.github.io/tags/evil-winrm/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/evil-winrm/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Genericwrite</title>
       <link>https://nvru.github.io/tags/genericwrite/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/genericwrite/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Kerberoasting</title>
       <link>https://nvru.github.io/tags/kerberoasting/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/kerberoasting/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ldap</title>
       <link>https://nvru.github.io/tags/ldap/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ldap/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Privilege-Escalation</title>
       <link>https://nvru.github.io/tags/privilege-escalation/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Smb</title>
       <link>https://nvru.github.io/tags/smb/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/smb/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Targeted-Kerberoasting</title>
       <link>https://nvru.github.io/tags/targeted-kerberoasting/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/targeted-kerberoasting/</guid>
-      
       <description></description>
-      
     </item>
-    
-    <item>
-      <title>Walkthrough</title>
-      <link>https://nvru.github.io/tags/walkthrough/</link>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/walkthrough/</guid>
-      
-      <description></description>
-      
-    </item>
-    
     <item>
       <title>Windows</title>
       <link>https://nvru.github.io/tags/windows/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/windows/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>File-Upload</title>
       <link>https://nvru.github.io/tags/file-upload/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/file-upload/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ftp</title>
       <link>https://nvru.github.io/tags/ftp/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ftp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Hard</title>
       <link>https://nvru.github.io/tags/hard/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/hard/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Linux</title>
       <link>https://nvru.github.io/tags/linux/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/linux/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Nginx</title>
       <link>https://nvru.github.io/tags/nginx/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/nginx/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Password-Bruteforce</title>
       <link>https://nvru.github.io/tags/password-bruteforce/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/password-bruteforce/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Reverse-Shell</title>
       <link>https://nvru.github.io/tags/reverse-shell/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/reverse-shell/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Sftp</title>
       <link>https://nvru.github.io/tags/sftp/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/sftp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Shared-Library-Hijacking</title>
       <link>https://nvru.github.io/tags/shared-library-hijacking/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/shared-library-hijacking/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Suid</title>
       <link>https://nvru.github.io/tags/suid/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/suid/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Backup-Operator</title>
       <link>https://nvru.github.io/tags/backup-operator/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/backup-operator/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Esc13</title>
       <link>https://nvru.github.io/tags/esc13/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/esc13/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Gmsa</title>
       <link>https://nvru.github.io/tags/gmsa/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/gmsa/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Password-Safe</title>
       <link>https://nvru.github.io/tags/password-safe/</link>
       <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/password-safe/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Apache</title>
       <link>https://nvru.github.io/tags/apache/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/apache/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cve</title>
       <link>https://nvru.github.io/tags/cve/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cve/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Godpotato</title>
       <link>https://nvru.github.io/tags/godpotato/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/godpotato/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Iis</title>
       <link>https://nvru.github.io/tags/iis/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/iis/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Medium</title>
       <link>https://nvru.github.io/tags/medium/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/medium/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Mimikatz</title>
       <link>https://nvru.github.io/tags/mimikatz/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/mimikatz/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Mssql</title>
       <link>https://nvru.github.io/tags/mssql/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/mssql/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Php-Filemanager</title>
       <link>https://nvru.github.io/tags/php-filemanager/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/php-filemanager/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Sql-Injection</title>
       <link>https://nvru.github.io/tags/sql-injection/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/sql-injection/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ssh-Key</title>
       <link>https://nvru.github.io/tags/ssh-key/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ssh-key/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Sudo</title>
       <link>https://nvru.github.io/tags/sudo/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/sudo/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Xp-Cmdshell</title>
       <link>https://nvru.github.io/tags/xp-cmdshell/</link>
       <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/xp-cmdshell/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Command-Injection</title>
       <link>https://nvru.github.io/tags/command-injection/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/command-injection/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cron</title>
       <link>https://nvru.github.io/tags/cron/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cron/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Pkexec</title>
       <link>https://nvru.github.io/tags/pkexec/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/pkexec/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Pspy</title>
       <link>https://nvru.github.io/tags/pspy/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/pspy/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Pwnkit</title>
       <link>https://nvru.github.io/tags/pwnkit/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/pwnkit/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ssh</title>
       <link>https://nvru.github.io/tags/ssh/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ssh/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Yt-Dlp</title>
       <link>https://nvru.github.io/tags/yt-dlp/</link>
       <pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/yt-dlp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Drupal</title>
       <link>https://nvru.github.io/tags/drupal/</link>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/drupal/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Drupalgeddon2</title>
       <link>https://nvru.github.io/tags/drupalgeddon2/</link>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/drupalgeddon2/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Metasploit</title>
       <link>https://nvru.github.io/tags/metasploit/</link>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/metasploit/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>World-Writable</title>
       <link>https://nvru.github.io/tags/world-writable/</link>
       <pubDate>Sat, 14 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/world-writable/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Archlinux</title>
       <link>https://nvru.github.io/tags/archlinux/</link>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/archlinux/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Btrfs</title>
       <link>https://nvru.github.io/tags/btrfs/</link>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/btrfs/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Luks</title>
       <link>https://nvru.github.io/tags/luks/</link>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/luks/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Void</title>
       <link>https://nvru.github.io/tags/void/</link>
       <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/void/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Capabilities</title>
       <link>https://nvru.github.io/tags/capabilities/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/capabilities/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Credential-Discovery</title>
       <link>https://nvru.github.io/tags/credential-discovery/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/credential-discovery/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Debian</title>
       <link>https://nvru.github.io/tags/debian/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/debian/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Express</title>
       <link>https://nvru.github.io/tags/express/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/express/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Gdb</title>
       <link>https://nvru.github.io/tags/gdb/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/gdb/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>John-the-Ripper</title>
       <link>https://nvru.github.io/tags/john-the-ripper/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/john-the-ripper/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Lfi</title>
       <link>https://nvru.github.io/tags/lfi/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/lfi/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>MremoteNG</title>
       <link>https://nvru.github.io/tags/mremoteng/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/mremoteng/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Nodejs</title>
       <link>https://nvru.github.io/tags/nodejs/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/nodejs/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Password-Cracking</title>
       <link>https://nvru.github.io/tags/password-cracking/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/password-cracking/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Password-Decryption</title>
       <link>https://nvru.github.io/tags/password-decryption/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/password-decryption/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Php</title>
       <link>https://nvru.github.io/tags/php/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/php/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Redis</title>
       <link>https://nvru.github.io/tags/redis/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/redis/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Shadow</title>
       <link>https://nvru.github.io/tags/shadow/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/shadow/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Vulnyx</title>
       <link>https://nvru.github.io/tags/vulnyx/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/vulnyx/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Winrm</title>
       <link>https://nvru.github.io/tags/winrm/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/winrm/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Gpg</title>
       <link>https://nvru.github.io/tags/gpg/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/gpg/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Hydra</title>
       <link>https://nvru.github.io/tags/hydra/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/hydra/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ident</title>
       <link>https://nvru.github.io/tags/ident/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ident/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Log-Poisoning</title>
       <link>https://nvru.github.io/tags/log-poisoning/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/log-poisoning/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Multitail</title>
       <link>https://nvru.github.io/tags/multitail/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/multitail/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Nfs</title>
       <link>https://nvru.github.io/tags/nfs/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/nfs/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>No-Root-Squash</title>
       <link>https://nvru.github.io/tags/no-root-squash/</link>
       <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/no-root-squash/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Pipewire</title>
       <link>https://nvru.github.io/tags/pipewire/</link>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/pipewire/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Runit</title>
       <link>https://nvru.github.io/tags/runit/</link>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/runit/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Services</title>
       <link>https://nvru.github.io/tags/services/</link>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/services/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Shadow-Group</title>
       <link>https://nvru.github.io/tags/shadow-group/</link>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/shadow-group/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Telnet</title>
       <link>https://nvru.github.io/tags/telnet/</link>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/telnet/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Blacklist-Bypass</title>
       <link>https://nvru.github.io/tags/blacklist-bypass/</link>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/blacklist-bypass/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Busybox</title>
       <link>https://nvru.github.io/tags/busybox/</link>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/busybox/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cewl</title>
       <link>https://nvru.github.io/tags/cewl/</link>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cewl/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Credential-Reuse</title>
       <link>https://nvru.github.io/tags/credential-reuse/</link>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/credential-reuse/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Group-Writable</title>
       <link>https://nvru.github.io/tags/group-writable/</link>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/group-writable/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Virtual-Host</title>
       <link>https://nvru.github.io/tags/virtual-host/</link>
       <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/virtual-host/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Away</title>
       <link>https://nvru.github.io/tags/away/</link>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/away/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Hackmyvm</title>
       <link>https://nvru.github.io/tags/hackmyvm/</link>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/hackmyvm/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Linux-Capabilities</title>
       <link>https://nvru.github.io/tags/linux-capabilities/</link>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/linux-capabilities/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Rce</title>
       <link>https://nvru.github.io/tags/rce/</link>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/rce/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ruby</title>
       <link>https://nvru.github.io/tags/ruby/</link>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ruby/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ssti</title>
       <link>https://nvru.github.io/tags/ssti/</link>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ssti/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Web-Enumeration</title>
       <link>https://nvru.github.io/tags/web-enumeration/</link>
       <pubDate>Mon, 31 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/web-enumeration/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Directory-Traversal</title>
       <link>https://nvru.github.io/tags/directory-traversal/</link>
       <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/directory-traversal/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Http</title>
       <link>https://nvru.github.io/tags/http/</link>
       <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/http/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Werkzeug</title>
       <link>https://nvru.github.io/tags/werkzeug/</link>
       <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/werkzeug/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>HackSmarter</title>
       <link>https://nvru.github.io/tags/hacksmarter/</link>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/hacksmarter/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Service-Misconfiguration</title>
       <link>https://nvru.github.io/tags/service-misconfiguration/</link>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/service-misconfiguration/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Unattend-Xml</title>
       <link>https://nvru.github.io/tags/unattend-xml/</link>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/unattend-xml/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Vdi-Escape</title>
       <link>https://nvru.github.io/tags/vdi-escape/</link>
       <pubDate>Wed, 26 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/vdi-escape/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Credential-Disclosure</title>
       <link>https://nvru.github.io/tags/credential-disclosure/</link>
       <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/credential-disclosure/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Domain-Admin</title>
       <link>https://nvru.github.io/tags/domain-admin/</link>
       <pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/domain-admin/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Docker</title>
       <link>https://nvru.github.io/tags/docker/</link>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/docker/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Nosql-Injection</title>
       <link>https://nvru.github.io/tags/nosql-injection/</link>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/nosql-injection/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Rocket.chat</title>
       <link>https://nvru.github.io/tags/rocket.chat/</link>
       <pubDate>Mon, 17 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/rocket.chat/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cve-2025-32463</title>
       <link>https://nvru.github.io/tags/cve-2025-32463/</link>
       <pubDate>Sun, 16 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cve-2025-32463/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Information-Disclosure</title>
       <link>https://nvru.github.io/tags/information-disclosure/</link>
       <pubDate>Sun, 16 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/information-disclosure/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Snmp</title>
       <link>https://nvru.github.io/tags/snmp/</link>
       <pubDate>Sun, 16 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/snmp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Adm</title>
       <link>https://nvru.github.io/tags/adm/</link>
       <pubDate>Sat, 15 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/adm/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Twig</title>
       <link>https://nvru.github.io/tags/twig/</link>
       <pubDate>Sat, 15 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/twig/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cpulimit</title>
       <link>https://nvru.github.io/tags/cpulimit/</link>
       <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cpulimit/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Upnp</title>
       <link>https://nvru.github.io/tags/upnp/</link>
       <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/upnp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Bruteforce</title>
       <link>https://nvru.github.io/tags/bruteforce/</link>
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/bruteforce/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Initial-Access</title>
       <link>https://nvru.github.io/tags/initial-access/</link>
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/initial-access/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Webmin</title>
       <link>https://nvru.github.io/tags/webmin/</link>
       <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/webmin/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>CVE-2026-46331</title>
       <link>https://nvru.github.io/tags/cve-2026-46331/</link>
       <pubDate>Thu, 30 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cve-2026-46331/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Kernel-Exploit</title>
       <link>https://nvru.github.io/tags/kernel-exploit/</link>
       <pubDate>Thu, 30 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/kernel-exploit/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Anonymous-Ftp</title>
       <link>https://nvru.github.io/tags/anonymous-ftp/</link>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/anonymous-ftp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Path-Hijacking</title>
       <link>https://nvru.github.io/tags/path-hijacking/</link>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/path-hijacking/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Tftp</title>
       <link>https://nvru.github.io/tags/tftp/</link>
       <pubDate>Tue, 28 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/tftp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Python</title>
       <link>https://nvru.github.io/tags/python/</link>
       <pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/python/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cve-2023-23752</title>
       <link>https://nvru.github.io/tags/cve-2023-23752/</link>
       <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cve-2023-23752/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Joomla</title>
       <link>https://nvru.github.io/tags/joomla/</link>
       <pubDate>Sun, 26 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/joomla/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cve-2026-23550</title>
       <link>https://nvru.github.io/tags/cve-2026-23550/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cve-2026-23550/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Database</title>
       <link>https://nvru.github.io/tags/database/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/database/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ffuf</title>
       <link>https://nvru.github.io/tags/ffuf/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ffuf/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Flask</title>
       <link>https://nvru.github.io/tags/flask/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/flask/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Hack-Smarter</title>
       <link>https://nvru.github.io/tags/hack-smarter/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/hack-smarter/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Lab</title>
       <link>https://nvru.github.io/tags/lab/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/lab/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Sql</title>
       <link>https://nvru.github.io/tags/sql/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/sql/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Sql-Basics</title>
       <link>https://nvru.github.io/tags/sql-basics/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/sql-basics/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Sqlite</title>
       <link>https://nvru.github.io/tags/sqlite/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/sqlite/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Username-Enumeration</title>
       <link>https://nvru.github.io/tags/username-enumeration/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/username-enumeration/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Wordpress</title>
       <link>https://nvru.github.io/tags/wordpress/</link>
       <pubDate>Sat, 25 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/wordpress/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Symlink</title>
       <link>https://nvru.github.io/tags/symlink/</link>
       <pubDate>Fri, 24 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/symlink/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>File-Observation</title>
       <link>https://nvru.github.io/tags/file-observation/</link>
       <pubDate>Thu, 23 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/file-observation/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Golang</title>
       <link>https://nvru.github.io/tags/golang/</link>
       <pubDate>Thu, 23 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/golang/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Base64</title>
       <link>https://nvru.github.io/tags/base64/</link>
       <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/base64/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Python-Library-Hijacking</title>
       <link>https://nvru.github.io/tags/python-library-hijacking/</link>
       <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/python-library-hijacking/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Xxe</title>
       <link>https://nvru.github.io/tags/xxe/</link>
       <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/xxe/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cronjob</title>
       <link>https://nvru.github.io/tags/cronjob/</link>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cronjob/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Mosquitto</title>
       <link>https://nvru.github.io/tags/mosquitto/</link>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/mosquitto/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Mqtt</title>
       <link>https://nvru.github.io/tags/mqtt/</link>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/mqtt/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Source-Code-Disclosure</title>
       <link>https://nvru.github.io/tags/source-code-disclosure/</link>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/source-code-disclosure/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Tar</title>
       <link>https://nvru.github.io/tags/tar/</link>
       <pubDate>Tue, 21 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/tar/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Credentials</title>
       <link>https://nvru.github.io/tags/credentials/</link>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/credentials/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Password-Reuse</title>
       <link>https://nvru.github.io/tags/password-reuse/</link>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/password-reuse/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Php-Reverse-Shell</title>
       <link>https://nvru.github.io/tags/php-reverse-shell/</link>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/php-reverse-shell/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Wpscan</title>
       <link>https://nvru.github.io/tags/wpscan/</link>
       <pubDate>Mon, 20 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/wpscan/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Express-Fileupload</title>
       <link>https://nvru.github.io/tags/express-fileupload/</link>
       <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/express-fileupload/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Systemctl</title>
       <link>https://nvru.github.io/tags/systemctl/</link>
       <pubDate>Fri, 17 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/systemctl/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Vim</title>
       <link>https://nvru.github.io/tags/vim/</link>
       <pubDate>Thu, 16 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/vim/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Ssh-Bruteforce</title>
       <link>https://nvru.github.io/tags/ssh-bruteforce/</link>
       <pubDate>Wed, 15 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/ssh-bruteforce/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Cups</title>
       <link>https://nvru.github.io/tags/cups/</link>
       <pubDate>Tue, 14 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/cups/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Php-Filter-Chain</title>
       <link>https://nvru.github.io/tags/php-filter-chain/</link>
       <pubDate>Tue, 14 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/php-filter-chain/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Misconfiguration</title>
       <link>https://nvru.github.io/tags/misconfiguration/</link>
       <pubDate>Mon, 13 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/misconfiguration/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Icmp</title>
       <link>https://nvru.github.io/tags/icmp/</link>
       <pubDate>Sat, 11 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/icmp/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Traffic-Analysis</title>
       <link>https://nvru.github.io/tags/traffic-analysis/</link>
       <pubDate>Sat, 11 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/traffic-analysis/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Systemd</title>
       <link>https://nvru.github.io/tags/systemd/</link>
       <pubDate>Fri, 10 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/systemd/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Bash</title>
       <link>https://nvru.github.io/tags/bash/</link>
       <pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/bash/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Snmp-Enumeration</title>
       <link>https://nvru.github.io/tags/snmp-enumeration/</link>
       <pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/snmp-enumeration/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Wfuzz</title>
       <link>https://nvru.github.io/tags/wfuzz/</link>
       <pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/wfuzz/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Xml</title>
       <link>https://nvru.github.io/tags/xml/</link>
       <pubDate>Thu, 09 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/xml/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Procfs</title>
       <link>https://nvru.github.io/tags/procfs/</link>
       <pubDate>Wed, 08 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/procfs/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Steganography</title>
       <link>https://nvru.github.io/tags/steganography/</link>
       <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/steganography/</guid>
-      
       <description></description>
-      
     </item>
-    
-    <item>
-      <title>Web</title>
-      <link>https://nvru.github.io/tags/web/</link>
-      <pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://nvru.github.io/tags/web/</guid>
-      
-      <description></description>
-      
-    </item>
-    
     <item>
       <title>Dirtyfrag</title>
       <link>https://nvru.github.io/tags/dirtyfrag/</link>
       <pubDate>Sun, 05 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/dirtyfrag/</guid>
-      
       <description></description>
-      
     </item>
-    
     <item>
       <title>Network</title>
       <link>https://nvru.github.io/tags/network/</link>
       <pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/tags/network/</guid>
-      
       <description></description>
-      
     </item>
-    
   </channel>
 </rss>

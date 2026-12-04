@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="dark">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Ctf | Null Blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="CTF writeups, hacking notes, and walkthroughs.">
+<meta name="author" content="null void root u">
+<link rel="canonical" href="https://nvru.github.io/tags/ctf/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css" integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://nvru.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://nvru.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://nvru.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://nvru.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://nvru.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://nvru.github.io/tags/ctf/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://nvru.github.io/tags/ctf/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "light") {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://nvru.github.io/tags/ctf/">
+  <meta property="og:site_name" content="Null Blog">
+  <meta property="og:title" content="Ctf">
+  <meta property="og:description" content="CTF writeups, hacking notes, and walkthroughs.">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ctf">
+  <meta name="twitter:description" content="CTF writeups, hacking notes, and walkthroughs.">
+
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://nvru.github.io/" accesskey="h" title="Null Blog (Alt + H)">Null Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://nvru.github.io/" title="Home">
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/walkthrough/" title="Walkthroughs">
+                    <span>Walkthroughs</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/nix/" title="Nix">
+                    <span>Nix</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/windows/" title="Windows">
+                    <span>Windows</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/techniques/" title="Techniques">
+                    <span>Techniques</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/tools/" title="Tools">
+                    <span>Tools</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://nvru.github.io/about/" title="About">
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/tags/">Tags</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+  <h1>
+    Ctf
+    <a href="/tags/ctf/index.xml" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">IoT - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.30 The objective was to enumerate the target, identify exposed services, gain initial access through leaked MQTT credentials, and escalate privileges through Linux capabilities.
+Port Scanning RustScan rustscan -a 10.10.10.30 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.0p2 Debian 7&#43;deb13u2 (protocol 2.0) 1883/tcp open mosquitto syn-ack Mosquitto version 2.0.21 | mqtt-subscribe: | Topics and their most recent payloads: | $SYS/broker/load/bytes/received/15min: 4.57 | $SYS/broker/clients/maximum: 9 | ssh/login: redteam:Pentest123! The scan revealed two exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-21T00:00:00+00:00'>July 21, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to IoT - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/iot/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">ColddBox - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.245.58.142 Target Machine IP: 10.245.58.242 The objective was to enumerate the target, gain initial access by compromising a vulnerable WordPress installation, and escalate privileges by abusing a misconfigured SUID binary.
+Enumeration Port Scanning RustScan rustscan -a 10.245.58.242 Output:
+Open 10.245.58.242:80 Open 10.245.58.242:4512 Nmap sudo nmap -sSCV -A -p80,4512 -oN nmap/ports 10.245.58.242 Results:
+PORT STATE SERVICE VERSION 80/tcp open http Apache httpd 2.4.18 (Ubuntu) 4512/tcp open ssh OpenSSH 7.2p2 Ubuntu 4ubuntu2.10 HTTP Title: ColddBox | One more machine WordPress 4.1.31 Only two TCP ports were exposed: HTTP on port 80 and SSH on port 4512.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to ColddBox - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/colddbox/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Who Wants to Be King? 1 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.245.58.142 Target Machine IP: 10.245.58.27 The objective was to enumerate the target, identify exposed services, gain initial access by recovering credentials from an exposed binary, and escalate privileges by discovering the root password through user artifacts.
+Enumeration Port Scanning RustScan rustscan -a 10.245.58.27 Output:
+Open 10.245.58.27:22 Open 10.245.58.27:80 Nmap sudo nmap -sSCV 10.245.58.27 -A -p22,80 -oN nmap/ports Results:
+PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.2p1 Ubuntu 4 80/tcp open http Apache httpd 2.4.41 http-title: Index of / http-server-header: Apache/2.4.41 (Ubuntu) Index of / 31K skeylogger Only SSH and HTTP were exposed. The web server had directory listing enabled and exposed a single file named skeylogger, making it the obvious target for further enumeration.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Who Wants to Be King? 1 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/who_wants_to_be_king1/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Chronos - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Chronos - Walkthrough Overview Attacker IP: 10.151.249.142 Target Machine IP: 10.151.249.111 The objective was to enumerate the target, identify exposed services, gain initial access through a command injection vulnerability, and escalate privileges by exploiting a vulnerable express-fileupload application running on an internal service.
+Port Scanning RustScan rustscan -a 10.151.249.111 Results Open 10.151.249.111:22 Open 10.151.249.111:80 Open 10.151.249.111:8000 To gather additional information, I performed a full Nmap scan.
+sudo nmap -sSCV -A -p22,80,3306,8080 -oN nmap/ports 10.151.249.111 Nmap Output Starting Nmap 7.99 ( https://nmap.org ) at 2026-05-26 00:07 &#43;0200 Nmap scan report for 10.151.249.111 Host is up (0.00030s latency). PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 80/tcp open http Apache httpd 2.4.29 ((Ubuntu)) 3306/tcp closed mysql 8080/tcp closed http-proxy Service Info: OS: Linux Only SSH and Apache were publicly accessible, so web enumeration became the next step.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-19T00:00:00+00:00'>July 19, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Chronos - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/chronos/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">p4l4nc4 (Palanca) - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.27 The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion (LFI) vulnerability, and escalate privileges by abusing insecure permissions on /etc/passwd.
+Port Scanning RustScan rustscan -a 10.10.10.27 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.2p1 Debian 2&#43;deb12u3 80/tcp open http Apache httpd 2.4.62 ((Debian)) Only SSH and an Apache web server were exposed, making the web service the obvious starting point.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-18T00:00:00+00:00'>July 18, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to p4l4nc4 (Palanca) - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/p4l4nc4/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Economists - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.26 The objective was to enumerate the target, identify exposed services, gain initial access by brute-forcing SSH credentials obtained during enumeration, and escalate privileges by abusing a misconfigured sudo rule allowing execution of systemctl.
+Port Scanning RustScan rustscan -a 10.10.10.26 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 21/tcp open ftp vsftpd 3.0.3 | ftp-anon: Anonymous FTP login allowed (FTP code 230) | -rw-rw-r-- Brochure-1.pdf | -rw-rw-r-- Brochure-2.pdf | -rw-rw-r-- Financial-infographics-poster.pdf | -rw-rw-r-- Gameboard-poster.pdf | -rw-rw-r-- Growth-timeline.pdf | -rw-rw-r-- Population-poster.pdf 22/tcp open ssh OpenSSH 8.2p1 Ubuntu 80/tcp open http Apache httpd 2.4.41 The target exposed three services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-17T00:00:00+00:00'>July 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Economists - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/economists/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Friendly - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.25 The objective was to enumerate the target, identify exposed services, gain initial access through an anonymous FTP file upload, and escalate privileges by abusing a misconfigured sudo rule that allowed execution of Vim as root.
+Port Scanning RustScan rustscan -a 10.10.10.25 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack ProFTPD | ftp-anon: Anonymous FTP login allowed (FTP code 230) |_-rw-r--r-- 1 root root 10725 Feb 23 2023 index.html 80/tcp open http syn-ack Apache httpd 2.4.54 ((Debian)) |_http-server-header: Apache/2.4.54 (Debian) | http-methods: |_ Supported Methods: GET POST OPTIONS HEAD |_http-title: Apache2 Debian Default Page: It works Only two services were exposed: FTP on port 21 and Apache HTTP on port 80. Since anonymous FTP access was enabled, it became the primary focus of enumeration.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-16T00:00:00+00:00'>July 16, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Friendly - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/friendly/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Hannah - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.24 The objective was to enumerate the target, identify exposed services, gain initial access through SSH credential brute forcing, and escalate privileges by abusing an insecure PATH configuration in a root cron job.
+Port Scanning RustScan rustscan -a 10.10.10.24 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u1 80/tcp open http nginx 1.18.0 113/tcp open ident Only three ports were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-15T00:00:00+00:00'>July 15, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Hannah - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/hannah/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Printer2 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.23 The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion (LFI) vulnerability combined with a PHP filter chain, and escalate privileges by abusing a backdoored CUPS filter together with an insecure sudo configuration.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.23 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u1 80/tcp open http Apache httpd 2.4.56 ((Debian)) 631/tcp open ipp CUPS 2.3 Only three services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-14T00:00:00+00:00'>July 14, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Printer2 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/printer2/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Printer - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.22 The objective was to enumerate the target, identify exposed services, gain initial access through an exposed NFS share, and escalate privileges by abusing an insecure log archiving script.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.22 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 111/tcp open rpcbind 2049/tcp open nfs_acl 38975/tcp open nlockmgr 39487/tcp open mountd 48189/tcp open mountd 52073/tcp open mountd The scan showed SSH was available on port 22 and an exposed NFS service on 2049, making NFS the most interesting attack surface.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-13T00:00:00+00:00'>July 13, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Printer - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/printer/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="prev" href="https://nvru.github.io/tags/ctf/page/4/">
+      «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://nvru.github.io/tags/ctf/page/6/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://nvru.github.io/">Null Blog</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

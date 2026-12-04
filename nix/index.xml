@@ -1,169 +1,1202 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Nixes on Null Blog</title>
     <link>https://nvru.github.io/nix/</link>
     <description>Recent content in Nixes on Null Blog</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>en-US</language>
-    <lastBuildDate>Thu, 12 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://nvru.github.io/nix/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo</generator>
+    <language>en</language>
+    <lastBuildDate>Thu, 12 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://nvru.github.io/nix/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Arch Linux: LUKS2 &#43; Btrfs Guide</title>
       <link>https://nvru.github.io/nix/install_arch_luks2/</link>
       <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/nix/install_arch_luks2/</guid>
-      
-      <description>&lt;p&gt;A complete guide for installing Arch Linux with &lt;strong&gt;LUKS2 full-disk encryption&lt;/strong&gt; and a &lt;strong&gt;Btrfs subvolume layout&lt;/strong&gt; that is compatible with snapshot tools such as Timeshift.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;1-disk-identification--partitioning&#34;&gt;1. Disk Identification &amp;amp; Partitioning&lt;/h2&gt;
-&lt;p&gt;Identify the target block device:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Partition the disk with &lt;code&gt;fdisk&lt;/code&gt; (or &lt;code&gt;cfdisk&lt;/code&gt; for a TUI):&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;fdisk /dev/sdX
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;partition-scheme-uefi&#34;&gt;Partition Scheme (UEFI)&lt;/h3&gt;
-&lt;p&gt;Create a GPT partition table:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;g&lt;/code&gt; — create a new GPT partition table.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;n&lt;/code&gt; — create partition &lt;code&gt;1&lt;/code&gt;, the EFI system partition (ESP). Accept the default first sector and use &lt;code&gt;+200M&lt;/code&gt; (128M–1G is sufficient).
-&lt;ul&gt;
-&lt;li&gt;Wipe the signature if prompted: &lt;code&gt;Y&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;Set the type with &lt;code&gt;t&lt;/code&gt; -&amp;gt; &lt;code&gt;1&lt;/code&gt; (EFI System).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;n&lt;/code&gt; — create partition &lt;code&gt;2&lt;/code&gt;, the boot partition. Accept the default first sector and use &lt;code&gt;+2G&lt;/code&gt; (1G minimum, 2G recommended).
-&lt;ul&gt;
-&lt;li&gt;Wipe the signature if prompted: &lt;code&gt;Y&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;Set the type with &lt;code&gt;t&lt;/code&gt; -&amp;gt; &lt;code&gt;20&lt;/code&gt; (Linux filesystem).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;n&lt;/code&gt; — create partition &lt;code&gt;3&lt;/code&gt;, the root partition. Accept the default first and last sectors to use the remaining space.
-&lt;ul&gt;
-&lt;li&gt;Set the type with &lt;code&gt;t&lt;/code&gt; -&amp;gt; &lt;code&gt;20&lt;/code&gt; (Linux filesystem).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;w&lt;/code&gt; — write the changes and exit.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; This guide targets UEFI. On BIOS/MBR, skip the ESP, create a boot partition instead, encrypt &lt;code&gt;/dev/sdX2&lt;/code&gt;, and install the &lt;code&gt;grub&lt;/code&gt; package with &lt;code&gt;grub-install /dev/sdX&lt;/code&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;</description>
-      
+      <description>A step-by-step guide for installing Arch Linux with LUKS2 full-disk encryption and Btrfs subvolumes.</description>
+      <content:encoded><![CDATA[<p>A complete guide for installing Arch Linux with <strong>LUKS2 full-disk encryption</strong> and a <strong>Btrfs subvolume layout</strong> that is compatible with snapshot tools such as Timeshift.</p>
+<hr>
+<h2 id="1-disk-identification--partitioning">1. Disk Identification &amp; Partitioning</h2>
+<p>Identify the target block device:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk
+</span></span></code></pre></div><p>Partition the disk with <code>fdisk</code> (or <code>cfdisk</code> for a TUI):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>fdisk /dev/sdX
+</span></span></code></pre></div><h3 id="partition-scheme-uefi">Partition Scheme (UEFI)</h3>
+<p>Create a GPT partition table:</p>
+<ul>
+<li><code>g</code> — create a new GPT partition table.</li>
+<li><code>n</code> — create partition <code>1</code>, the EFI system partition (ESP). Accept the default first sector and use <code>+200M</code> (128M–1G is sufficient).
+<ul>
+<li>Wipe the signature if prompted: <code>Y</code>.</li>
+<li>Set the type with <code>t</code> -&gt; <code>1</code> (EFI System).</li>
+</ul>
+</li>
+<li><code>n</code> — create partition <code>2</code>, the boot partition. Accept the default first sector and use <code>+2G</code> (1G minimum, 2G recommended).
+<ul>
+<li>Wipe the signature if prompted: <code>Y</code>.</li>
+<li>Set the type with <code>t</code> -&gt; <code>20</code> (Linux filesystem).</li>
+</ul>
+</li>
+<li><code>n</code> — create partition <code>3</code>, the root partition. Accept the default first and last sectors to use the remaining space.
+<ul>
+<li>Set the type with <code>t</code> -&gt; <code>20</code> (Linux filesystem).</li>
+</ul>
+</li>
+<li><code>w</code> — write the changes and exit.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> This guide targets UEFI. On BIOS/MBR, skip the ESP, create a boot partition instead, encrypt <code>/dev/sdX2</code>, and install the <code>grub</code> package with <code>grub-install /dev/sdX</code>.</p>
+</blockquote>
+<hr>
+<h2 id="2-encryption--file-system-creation">2. Encryption &amp; File System Creation</h2>
+<p>Encrypt the root partition (<code>/dev/sdX3</code>) with LUKS2:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cryptsetup luksFormat --type luks2 -y /dev/sdX3
+</span></span></code></pre></div><p>Confirm the overwrite prompt by typing <code>YES</code> in all caps.</p>
+<blockquote>
+<p><strong>Note:</strong> Because <code>/boot</code> is a separate unencrypted ext4 partition, GRUB only reads the kernel and initramfs from it. The initramfs unlocks the LUKS2 container, so GRUB does not need native LUKS2 support.</p>
+</blockquote>
+<p>Open the encrypted volume as <code>Arch</code> (the mapper name can be changed):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cryptsetup open /dev/sdX3 Arch
+</span></span></code></pre></div><p>Format the partitions:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># EFI system partition (UEFI only)</span>
+</span></span><span style="display:flex;"><span>mkfs.vfat -F32 -n EFI /dev/sdX1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Boot partition</span>
+</span></span><span style="display:flex;"><span>mkfs.ext4 -L BOOT /dev/sdX2
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Encrypted root partition</span>
+</span></span><span style="display:flex;"><span>mkfs.btrfs -L Arch /dev/mapper/Arch
+</span></span></code></pre></div><hr>
+<h2 id="3-btrfs-subvolume-layout">3. Btrfs Subvolume Layout</h2>
+<p>Mount the root Btrfs volume and create the subvolumes. The <code>@</code> prefix keeps the layout compatible with snapshot tools such as <strong>Timeshift</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mount /dev/mapper/Arch /mnt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@home
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@opt
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@cache
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@log
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@libvirt
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@podman
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@docker
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>umount /mnt
+</span></span></code></pre></div><hr>
+<h2 id="4-subvolume-mounts--mount-options">4. Subvolume Mounts &amp; Mount Options</h2>
+<p>Select the options that match the target disk. Use only one set:</p>
+<p><strong>SSD:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>BTRFS_OPTS<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;rw,noatime,compress=zstd:1,discard=async,ssd,space_cache=v2&#34;</span>
+</span></span></code></pre></div><p><strong>HDD:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>BTRFS_OPTS<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;rw,noatime,autodefrag,compress=zstd:1,space_cache=v2&#34;</span>
+</span></span></code></pre></div><p><em>Reference:</em> <a href="https://btrfs.readthedocs.io/en/latest/ch-mount-options.html">Btrfs Mount Options Documentation</a></p>
+<p>Create the mount points and mount the subvolume hierarchy:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Root subvolume</span>
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@&#34;</span> /dev/mapper/Arch /mnt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Mount points for the remaining subvolumes</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/<span style="color:#f92672">{</span>home,opt,var/log,var/cache,var/lib/libvirt,var/lib/containers,var/lib/docker<span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@home&#34;</span> /dev/mapper/Arch /mnt/home
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@opt&#34;</span> /dev/mapper/Arch /mnt/opt
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@log&#34;</span> /dev/mapper/Arch /mnt/var/log
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@cache&#34;</span> /dev/mapper/Arch /mnt/var/cache
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@libvirt&#34;</span> /dev/mapper/Arch /mnt/var/lib/libvirt
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@podman&#34;</span> /dev/mapper/Arch /mnt/var/lib/containers
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@docker&#34;</span> /dev/mapper/Arch /mnt/var/lib/docker
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># EFI system partition (UEFI only)</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/efi
+</span></span><span style="display:flex;"><span>mount -o rw,noatime /dev/sdX1 /mnt/efi
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Boot partition</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/boot
+</span></span><span style="display:flex;"><span>mount -o rw,noatime /dev/sdX2 /mnt/boot
+</span></span></code></pre></div><p>Verify the mounts:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk -f
+</span></span></code></pre></div><hr>
+<h2 id="5-base-system-bootstrap">5. Base System Bootstrap</h2>
+<p>Optionally, rank the mirrors before installing. Back up the default mirror list first:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak
+</span></span></code></pre></div><p>Then install and run one of the following tools.</p>
+<p><strong>reflector:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -Sy reflector
+</span></span><span style="display:flex;"><span>reflector --save /etc/pacman.d/mirrorlist --protocol https --latest <span style="color:#ae81ff">7</span> --sort rate
+</span></span></code></pre></div><p><strong>rate-mirrors:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -Sy rate-mirrors
+</span></span><span style="display:flex;"><span>rate-mirrors arch | tee /etc/pacman.d/mirrorlist
+</span></span></code></pre></div><p>Bootstrap the base system (<code>linux</code> and <code>linux-lts</code> provide the latest stable and LTS kernels):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacstrap -K /mnt base linux-lts linux-lts-headers linux linux-headers linux-firmware cryptsetup btrfs-progs vim
+</span></span></code></pre></div><hr>
+<h2 id="6-file-system-table">6. File System Table</h2>
+<p>Generate the table automatically from the current mounts:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>genfstab -U /mnt &gt; /mnt/etc/fstab
+</span></span></code></pre></div><p>To create the table manually, export the partition UUIDs first. The heredoc below uses the <code>BTRFS_OPTS</code> value from section 4, so re-export it if you opened a new shell:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># UEFI: ESP is /dev/sdX1, /boot is /dev/sdX2, LUKS2 is /dev/sdX3</span>
+</span></span><span style="display:flex;"><span>EFI_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX1<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>BOOT_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX2<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>LUKS_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX3<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>ROOT_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/mapper/Arch<span style="color:#66d9ef">)</span>
+</span></span></code></pre></div><p>Then write <code>/mnt/etc/fstab</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; /mnt/etc/fstab <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID / btrfs $BTRFS_OPTS,subvol=@ 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /home btrfs $BTRFS_OPTS,subvol=@home 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /opt btrfs $BTRFS_OPTS,subvol=@opt 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/cache btrfs $BTRFS_OPTS,subvol=@cache 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/log btrfs $BTRFS_OPTS,subvol=@log 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/libvirt btrfs $BTRFS_OPTS,subvol=@libvirt 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/containers btrfs $BTRFS_OPTS,subvol=@podman 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/docker btrfs $BTRFS_OPTS,subvol=@docker 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$EFI_UUID /efi vfat defaults,noatime 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$BOOT_UUID /boot ext4 defaults,noatime 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">tmpfs /tmp tmpfs defaults,nosuid,nodev 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> The <code>/efi</code> entry is UEFI-only. On BIOS, omit it and take <code>BOOT_UUID</code> from <code>/dev/sdX1</code>.</p>
+</blockquote>
+<p>Enter the new system:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>arch-chroot /mnt bash
+</span></span></code></pre></div><hr>
+<h2 id="7-system-configuration">7. System Configuration</h2>
+<p>The following commands run inside the chroot.</p>
+<h3 id="permissions--system-accounts">Permissions &amp; System Accounts</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chown root:root /
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">755</span> /
+</span></span><span style="display:flex;"><span>passwd root
+</span></span></code></pre></div><h3 id="hostname">Hostname</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Arch&#34;</span> &gt; /etc/hostname
+</span></span></code></pre></div><h3 id="locales--timezone">Locales &amp; Timezone</h3>
+<p>Uncomment your locale in <code>/etc/locale.gen</code> (for example <code>en_US.UTF-8</code>), save the file, and run:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>locale-gen
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;LANG=en_US.UTF-8&#34;</span> &gt; /etc/locale.conf
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;KEYMAP=us&#34;</span> &gt;&gt; /etc/vconsole.conf
+</span></span></code></pre></div><p>Set the timezone:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -sf /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
+</span></span></code></pre></div><h3 id="network-hosts">Network Hosts</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; /etc/hosts <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">127.0.0.1        localhost
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">::1              localhost
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">127.0.1.1        Arch.localdomain Arch
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><h3 id="user-creation--privilege-escalation">User Creation &amp; Privilege Escalation</h3>
+<p>Create the user (replace <code>&lt;USER&gt;</code> with the desired name):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>useradd -m -G wheel &lt;USER&gt;
+</span></span><span style="display:flex;"><span>passwd &lt;USER&gt;
+</span></span></code></pre></div><p>Optionally, use bash as root&rsquo;s shell:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chsh -s /bin/bash root
+</span></span></code></pre></div><h4 id="option-a-sudo">Option A: Sudo</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -S sudo
+</span></span><span style="display:flex;"><span>EDITOR<span style="color:#f92672">=</span>vim visudo
+</span></span></code></pre></div><p>Uncomment this line in the sudoers file:</p>
+<pre tabindex="0"><code>%wheel ALL=(ALL:ALL) ALL
+</code></pre><h4 id="option-b-opendoas">Option B: OpenDoas</h4>
+<p>If you do not want <code>sudo</code> on the system, note that some packages, such as <code>base-devel</code>, still depend on the <code>sudo</code> package. The symlink below lets programs that call <code>sudo</code> use <code>doas</code> instead:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -s /usr/bin/doas /usr/bin/sudo
+</span></span></code></pre></div><p>To keep the symlink in place after package upgrades, add a pacman hook. Ensure <code>HookDir</code> is set in <code>/etc/pacman.conf</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">HookDir</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">/etc/pacman.d/hooks/</span>
+</span></span></code></pre></div><p>Create the hooks directory and hook file:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /etc/pacman.d/hooks
+</span></span><span style="display:flex;"><span>nvim /etc/pacman.d/hooks/doas-sudo.hook
+</span></span></code></pre></div><p>Paste the following:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Trigger]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Operation</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Install</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Operation</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Upgrade</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Type</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Package</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Target</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">sudo</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Action]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Description</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">Redirect sudo to doas</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">When</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">PostTransaction</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Exec</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">/usr/bin/ln -sf /usr/bin/doas /usr/bin/sudo</span>
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> This hook only runs when the <code>sudo</code> package is installed or upgraded, not on every package transaction, and it never runs on removal. If a package pulls <code>sudo</code> in as a dependency, the hook points it back at <code>doas</code>. Remove the hook if you would rather keep the real <code>sudo</code> binary.</p>
+</blockquote>
+<p>Then install <code>opendoas</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -S opendoas
+</span></span></code></pre></div><p>Create <code>/etc/doas.conf</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; /etc/doas.conf <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">permit persist :wheel
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><p>Set the correct permissions:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chown root:root /etc/doas.conf
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">0400</span> /etc/doas.conf
+</span></span></code></pre></div><hr>
+<h2 id="8-initramfs">8. Initramfs</h2>
+<p>Edit <code>/etc/mkinitcpio.conf</code> and update <code>MODULES</code> and <code>HOOKS</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#a6e22e">MODULES</span><span style="color:#f92672">=</span><span style="color:#e6db74">(btrfs)</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">HOOKS</span><span style="color:#f92672">=</span><span style="color:#e6db74">(base udev autodetect modconf kms keyboard keymap block encrypt filesystems)</span>
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> This guide is udev-based. For a systemd-based initramfs, replace <code>encrypt</code> with <code>sd-encrypt</code>. <code>fsck</code> is omitted because Btrfs handles its own checking. Add <code>usbhid</code> and <code>atkbd</code> to <code>MODULES</code> if you need an external keyboard at the LUKS prompt.</p>
+</blockquote>
+<p>Regenerate the initramfs:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkinitcpio -P
+</span></span></code></pre></div><hr>
+<h2 id="9-bootloader-grub">9. Bootloader (GRUB)</h2>
+<p>Install GRUB for UEFI:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -S grub efibootmgr
+</span></span><span style="display:flex;"><span>grub-install --target<span style="color:#f92672">=</span>x86_64-efi --efi-directory<span style="color:#f92672">=</span>/efi --bootloader-id<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Arch&#34;</span>
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> On BIOS/MBR, do not install <code>efibootmgr</code>; install <code>grub</code> and run <code>grub-install /dev/sdX</code> instead.</p>
+</blockquote>
+<h3 id="kernel-command-line">Kernel Command Line</h3>
+<p>Tell the initramfs which LUKS2 container holds the root filesystem. The mapper name (<code>Arch</code>) must match the one used earlier:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>LUKS_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX3<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#34;s|^#\?GRUB_CMDLINE_LINUX_DEFAULT=\&#34;\(.*\)\&#34;|GRUB_CMDLINE_LINUX_DEFAULT=\&#34;\1 cryptdevice=UUID=</span>$LUKS_UUID<span style="color:#e6db74">:Arch\ root=UUID=</span>$ROOT_UUID<span style="color:#e6db74">\&#34;|&#34;</span> /etc/default/grub
+</span></span></code></pre></div><p>Verify the result:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep GRUB_CMDLINE_LINUX_DEFAULT /etc/default/grub
+</span></span></code></pre></div><p>Generate the GRUB configuration:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grub-mkconfig -o /boot/grub/grub.cfg
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> <code>GRUB_ENABLE_CRYPTODISK</code> is not required here because <code>/boot</code> is unencrypted.</p>
+</blockquote>
+<hr>
+<h2 id="10-core-runtime-services">10. Core Runtime Services</h2>
+<h3 id="d-bus--networkmanager">D-Bus &amp; NetworkManager</h3>
+<p>D-Bus is required by NetworkManager and many desktop services, and is pulled in as a dependency:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -S networkmanager
+</span></span><span style="display:flex;"><span>systemctl enable NetworkManager
+</span></span></code></pre></div><h3 id="reflector">Reflector</h3>
+<p>If you installed reflector, enable its timer to keep the mirror list up to date:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>systemctl enable reflector.timer
+</span></span></code></pre></div><h3 id="audio-pipewire--pulseaudio">Audio: PipeWire &amp; PulseAudio</h3>
+<p>Choose either PipeWire (recommended) or PulseAudio. Run the <code>systemctl --user</code> commands as your user, not as root; if the system only uses the root account, drop the <code>--user</code> flag.</p>
+<p><strong>PipeWire:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber pavucontrol
+</span></span><span style="display:flex;"><span>systemctl --user enable pipewire pipewire-pulse wireplumber
+</span></span></code></pre></div><p><strong>PulseAudio:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -S pulseaudio pulseaudio-alsa pavucontrol
+</span></span><span style="display:flex;"><span>systemctl --user enable pulseaudio.socket
+</span></span></code></pre></div><hr>
+<h2 id="11-blackarch-repository-optional">11. BlackArch Repository (Optional)</h2>
+<p><a href="https://blackarch.org/">BlackArch</a> is an Arch-based penetration testing distribution. Its package repository can be added to an existing Arch installation.</p>
+<p>Download the setup script:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -O https://blackarch.org/strap.sh
+</span></span></code></pre></div><p>Verify the SHA1 checksum:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo d338a4bb95d9e09f97508da68ac9e17d963b85f6 strap.sh | sha1sum -c
+</span></span></code></pre></div><p>Review the script, then make it executable and run it as root:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>less strap.sh
+</span></span><span style="display:flex;"><span>chmod +x strap.sh
+</span></span><span style="display:flex;"><span>./strap.sh
+</span></span></code></pre></div><blockquote>
+<p><strong>Warning:</strong> <code>strap.sh</code> modifies your pacman configuration and adds the BlackArch repository. Read it before running it.</p>
+</blockquote>
+<p>Enable the multilib repository by following the <a href="https://wiki.archlinux.org/title/Official_repositories#Enabling_multilib">Arch Wiki instructions</a>, then sync the package databases:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -Syu
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> These commands run as root inside the chroot. If you run them later as a regular user, prefix them with <code>sudo</code> or <code>doas</code>.</p>
+</blockquote>
+<hr>
+<h2 id="12-final-reconfiguration--system-exit">12. Final Reconfiguration &amp; System Exit</h2>
+<p>Regenerate the initramfs after finishing the system configuration:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkinitcpio -P
+</span></span></code></pre></div><p>Exit the chroot, unmount the targets, and reboot:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>exit
+</span></span><span style="display:flex;"><span>umount -Rl /mnt
+</span></span><span style="display:flex;"><span>reboot
+</span></span></code></pre></div>]]></content:encoded>
     </item>
-    
     <item>
       <title>Void Linux: LUKS2 &#43; Btrfs Guide</title>
       <link>https://nvru.github.io/nix/install_void_luks2/</link>
       <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/nix/install_void_luks2/</guid>
-      
-      <description>&lt;p&gt;A complete guide for installing Void Linux with &lt;strong&gt;LUKS2 full-disk encryption&lt;/strong&gt; and a &lt;strong&gt;Btrfs subvolume layout&lt;/strong&gt; that is compatible with snapshot tools such as Timeshift.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;1-disk-identification--partitioning&#34;&gt;1. Disk Identification &amp;amp; Partitioning&lt;/h2&gt;
-&lt;p&gt;Identify the target block device:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Partition the disk with &lt;code&gt;fdisk&lt;/code&gt; (or &lt;code&gt;cfdisk&lt;/code&gt; for a TUI):&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;fdisk /dev/sdX
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;partition-scheme-uefi&#34;&gt;Partition Scheme (UEFI)&lt;/h3&gt;
-&lt;p&gt;Create a GPT partition table:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;g&lt;/code&gt; — create a new GPT partition table.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;n&lt;/code&gt; — create partition &lt;code&gt;1&lt;/code&gt;, the EFI system partition (ESP). Accept the default first sector and use &lt;code&gt;+200M&lt;/code&gt; (128M–1G is sufficient).
-&lt;ul&gt;
-&lt;li&gt;Wipe the signature if prompted: &lt;code&gt;Y&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;Set the type with &lt;code&gt;t&lt;/code&gt; -&amp;gt; &lt;code&gt;1&lt;/code&gt; (EFI System).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;n&lt;/code&gt; — create partition &lt;code&gt;2&lt;/code&gt;, the boot partition. Accept the default first sector and use &lt;code&gt;+2G&lt;/code&gt; (1G minimum, 2G recommended).
-&lt;ul&gt;
-&lt;li&gt;Wipe the signature if prompted: &lt;code&gt;Y&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;Set the type with &lt;code&gt;t&lt;/code&gt; -&amp;gt; &lt;code&gt;20&lt;/code&gt; (Linux filesystem).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;n&lt;/code&gt; — create partition &lt;code&gt;3&lt;/code&gt;, the root partition. Accept the default first and last sectors to use the remaining space.
-&lt;ul&gt;
-&lt;li&gt;Set the type with &lt;code&gt;t&lt;/code&gt; -&amp;gt; &lt;code&gt;20&lt;/code&gt; (Linux filesystem).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;w&lt;/code&gt; — write the changes and exit.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; This guide targets UEFI. On BIOS/MBR, skip the ESP, create a boot partition instead, encrypt &lt;code&gt;/dev/sdX2&lt;/code&gt;, and install the &lt;code&gt;grub&lt;/code&gt; package with &lt;code&gt;grub-install /dev/sdX&lt;/code&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;</description>
-      
+      <description>A step-by-step guide for installing Void Linux with LUKS2 full-disk encryption and Btrfs subvolumes.</description>
+      <content:encoded><![CDATA[<p>A complete guide for installing Void Linux with <strong>LUKS2 full-disk encryption</strong> and a <strong>Btrfs subvolume layout</strong> that is compatible with snapshot tools such as Timeshift.</p>
+<hr>
+<h2 id="1-disk-identification--partitioning">1. Disk Identification &amp; Partitioning</h2>
+<p>Identify the target block device:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk
+</span></span></code></pre></div><p>Partition the disk with <code>fdisk</code> (or <code>cfdisk</code> for a TUI):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>fdisk /dev/sdX
+</span></span></code></pre></div><h3 id="partition-scheme-uefi">Partition Scheme (UEFI)</h3>
+<p>Create a GPT partition table:</p>
+<ul>
+<li><code>g</code> — create a new GPT partition table.</li>
+<li><code>n</code> — create partition <code>1</code>, the EFI system partition (ESP). Accept the default first sector and use <code>+200M</code> (128M–1G is sufficient).
+<ul>
+<li>Wipe the signature if prompted: <code>Y</code>.</li>
+<li>Set the type with <code>t</code> -&gt; <code>1</code> (EFI System).</li>
+</ul>
+</li>
+<li><code>n</code> — create partition <code>2</code>, the boot partition. Accept the default first sector and use <code>+2G</code> (1G minimum, 2G recommended).
+<ul>
+<li>Wipe the signature if prompted: <code>Y</code>.</li>
+<li>Set the type with <code>t</code> -&gt; <code>20</code> (Linux filesystem).</li>
+</ul>
+</li>
+<li><code>n</code> — create partition <code>3</code>, the root partition. Accept the default first and last sectors to use the remaining space.
+<ul>
+<li>Set the type with <code>t</code> -&gt; <code>20</code> (Linux filesystem).</li>
+</ul>
+</li>
+<li><code>w</code> — write the changes and exit.</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> This guide targets UEFI. On BIOS/MBR, skip the ESP, create a boot partition instead, encrypt <code>/dev/sdX2</code>, and install the <code>grub</code> package with <code>grub-install /dev/sdX</code>.</p>
+</blockquote>
+<hr>
+<h2 id="2-encryption--file-system-creation">2. Encryption &amp; File System Creation</h2>
+<p>Encrypt the root partition (<code>/dev/sdX3</code>) with LUKS2:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cryptsetup luksFormat --type luks2 -y /dev/sdX3
+</span></span></code></pre></div><p>Confirm with <code>YES</code> in all caps.</p>
+<blockquote>
+<p><strong>Note:</strong> Because <code>/boot</code> is a separate unencrypted ext4 partition, GRUB only reads the kernel and initramfs from it. The initramfs unlocks the LUKS2 container, so GRUB does not need native LUKS2 support.</p>
+</blockquote>
+<p>Open the encrypted volume as <code>Void</code> (the mapper name can be changed):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cryptsetup open /dev/sdX3 Void
+</span></span></code></pre></div><p>Format the partitions:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># EFI system partition (UEFI only)</span>
+</span></span><span style="display:flex;"><span>mkfs.vfat -F32 -n EFI /dev/sdX1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Boot partition</span>
+</span></span><span style="display:flex;"><span>mkfs.ext4 -L BOOT /dev/sdX2
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Encrypted root partition</span>
+</span></span><span style="display:flex;"><span>mkfs.btrfs -L Void /dev/mapper/Void
+</span></span></code></pre></div><hr>
+<h2 id="3-btrfs-subvolume-layout">3. Btrfs Subvolume Layout</h2>
+<p>Mount the root Btrfs volume and create the subvolumes. The <code>@</code> prefix keeps the layout compatible with snapshot tools such as <strong>Timeshift</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mount /dev/mapper/Void /mnt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@home
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@opt
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@cache
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@log
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@libvirt
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@podman
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@docker
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>umount /mnt
+</span></span></code></pre></div><hr>
+<h2 id="4-subvolume-mounts--mount-options">4. Subvolume Mounts &amp; Mount Options</h2>
+<p>Select the options that match the target disk. Use only one set:</p>
+<p><strong>SSD:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>BTRFS_OPTS<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;rw,noatime,compress=zstd:1,discard=async,ssd,space_cache=v2&#34;</span>
+</span></span></code></pre></div><p><strong>HDD:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>BTRFS_OPTS<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;rw,noatime,autodefrag,compress=zstd:1,space_cache=v2&#34;</span>
+</span></span></code></pre></div><p><em>Reference:</em> <a href="https://btrfs.readthedocs.io/en/latest/ch-mount-options.html">Btrfs Mount Options Documentation</a></p>
+<p>Create the mount points and mount the subvolume hierarchy:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Root subvolume</span>
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@&#34;</span> /dev/mapper/Void /mnt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Mount points for the remaining subvolumes</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/<span style="color:#f92672">{</span>home,opt,var/log,var/cache,var/lib/libvirt,var/lib/containers,var/lib/docker<span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@home&#34;</span> /dev/mapper/Void /mnt/home
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@opt&#34;</span> /dev/mapper/Void /mnt/opt
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@log&#34;</span> /dev/mapper/Void /mnt/var/log
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@cache&#34;</span> /dev/mapper/Void /mnt/var/cache
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@libvirt&#34;</span> /dev/mapper/Void /mnt/var/lib/libvirt
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@podman&#34;</span> /dev/mapper/Void /mnt/var/lib/containers
+</span></span><span style="display:flex;"><span>mount -o <span style="color:#e6db74">&#34;</span>$BTRFS_OPTS<span style="color:#e6db74">,subvol=@docker&#34;</span> /dev/mapper/Void /mnt/var/lib/docker
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># EFI system partition (UEFI only)</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/efi
+</span></span><span style="display:flex;"><span>mount -o rw,noatime /dev/sdX1 /mnt/efi
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Boot partition</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/boot
+</span></span><span style="display:flex;"><span>mount -o rw,noatime /dev/sdX2 /mnt/boot
+</span></span></code></pre></div><p>Verify the mounts:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk -f
+</span></span></code></pre></div><hr>
+<h2 id="5-base-system-bootstrap">5. Base System Bootstrap</h2>
+<p>Select a mirror from the <a href="https://xmirror.voidlinux.org">Void Linux Mirror Status</a>.</p>
+<p>Supported architectures: <code>x86_64</code>, <code>x86_64-musl</code>, <code>i686</code>, <code>aarch64</code>.
+Repository paths: <code>glibc</code> -&gt; <code>/current</code>, <code>musl</code> -&gt; <code>/current/musl</code>.</p>
+<p>Set the targets:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>REPO<span style="color:#f92672">=</span>https://repo-default.voidlinux.org/current
+</span></span><span style="display:flex;"><span>ARCH<span style="color:#f92672">=</span>x86_64
+</span></span></code></pre></div><p>Copy the RSA signing keys so package installation does not prompt for signature validation:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /mnt/var/db/xbps/keys
+</span></span><span style="display:flex;"><span>cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
+</span></span></code></pre></div><p>Bootstrap the base system (<code>linux-mainline</code> is used here for the latest stable and lts branch):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>XBPS_ARCH<span style="color:#f92672">=</span>$ARCH xbps-install -S -R <span style="color:#e6db74">&#34;</span>$REPO<span style="color:#e6db74">&#34;</span> -r /mnt base-system linux-mainline btrfs-progs cryptsetup vim
+</span></span></code></pre></div><p>Copy the DNS configuration so package management works inside the new system:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cp /etc/resolv.conf /mnt/etc/resolv.conf
+</span></span></code></pre></div><hr>
+<h2 id="6-file-system-table">6. File System Table</h2>
+<p>Generate the table automatically from the current mounts:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xgenfstab -U /mnt &gt; /mnt/etc/fstab
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> <code>xgenfstab</code> is part of <code>xtools</code> and records the mounted options. Review the result and adjust the Btrfs options to match section 4.</p>
+</blockquote>
+<p>To create the table manually, export the partition UUIDs first. The heredoc below uses the <code>BTRFS_OPTS</code> value from section 4, so re-export it if you opened a new shell:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># UEFI: ESP is /dev/sdX1, /boot is /dev/sdX2, LUKS2 is /dev/sdX3</span>
+</span></span><span style="display:flex;"><span>EFI_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX1<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>BOOT_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX2<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>LUKS_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX3<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>ROOT_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/mapper/Void<span style="color:#66d9ef">)</span>
+</span></span></code></pre></div><p>Then write <code>/mnt/etc/fstab</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; /mnt/etc/fstab <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID / btrfs $BTRFS_OPTS,subvol=@ 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /home btrfs $BTRFS_OPTS,subvol=@home 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /opt btrfs $BTRFS_OPTS,subvol=@opt 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/cache btrfs $BTRFS_OPTS,subvol=@cache 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/log btrfs $BTRFS_OPTS,subvol=@log 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/libvirt btrfs $BTRFS_OPTS,subvol=@libvirt 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/containers btrfs $BTRFS_OPTS,subvol=@podman 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/docker btrfs $BTRFS_OPTS,subvol=@docker 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$EFI_UUID /efi vfat defaults,noatime 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$BOOT_UUID /boot ext4 defaults,noatime 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">tmpfs /tmp tmpfs defaults,nosuid,nodev 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> The <code>/efi</code> entry is UEFI-only. On BIOS, omit it and take <code>BOOT_UUID</code> from <code>/dev/sdX1</code>.</p>
+</blockquote>
+<p>Enter the new system:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xchroot /mnt
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> <code>xchroot</code> is provided by <code>xtools</code>. Install it in the live environment with <code>xbps-install -y xtools</code> if the command is missing.</p>
+</blockquote>
+<hr>
+<h2 id="7-system-configuration">7. System Configuration</h2>
+<p>The following commands run inside the chroot.</p>
+<h3 id="permissions--system-accounts">Permissions &amp; System Accounts</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chown root:root /
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">755</span> /
+</span></span><span style="display:flex;"><span>passwd root
+</span></span></code></pre></div><h3 id="hostname">Hostname</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Void&#34;</span> &gt; /etc/hostname
+</span></span></code></pre></div><h3 id="locales--timezone">Locales &amp; Timezone</h3>
+<p>For glibc systems, enable the target locale in <code>/etc/default/libc-locales</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;LANG=en_US.UTF-8&#34;</span> &gt; /etc/locale.conf
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;en_US.UTF-8 UTF-8&#34;</span> &gt;&gt; /etc/default/libc-locales
+</span></span><span style="display:flex;"><span>xbps-reconfigure -f glibc-locales
+</span></span></code></pre></div><p>Set the timezone:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -sf /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
+</span></span></code></pre></div><h3 id="network-hosts">Network Hosts</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; /etc/hosts <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">127.0.0.1        localhost
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">::1              localhost
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">127.0.1.1        Void.localdomain Void
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><h3 id="user-creation--privilege-escalation">User Creation &amp; Privilege Escalation</h3>
+<p>Create the user (replace <code>&lt;USER&gt;</code> with the desired name):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>useradd -m -G wheel &lt;USER&gt;
+</span></span><span style="display:flex;"><span>passwd &lt;USER&gt;
+</span></span></code></pre></div><p>Optionally, use bash as root&rsquo;s shell:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chsh -s /bin/bash root
+</span></span></code></pre></div><h4 id="option-a-sudo">Option A: Sudo</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install sudo
+</span></span><span style="display:flex;"><span>EDITOR<span style="color:#f92672">=</span>vim visudo
+</span></span></code></pre></div><p>Uncomment this line in the sudoers file:</p>
+<pre tabindex="0"><code>%wheel ALL=(ALL:ALL) ALL
+</code></pre><h4 id="option-b-opendoas">Option B: OpenDoas</h4>
+<p>If you do not want <code>sudo</code> on the system, note that some packages, such as <code>base-devel</code>, still depend on it. Redirect that dependency to <code>opendoas</code> with a virtual package override:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; /etc/xbps.d/99-my-settings.conf <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">virtualpkg=sudo:opendoas
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><p>Then install <code>opendoas</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install opendoas
+</span></span></code></pre></div><p>Create <code>/etc/doas.conf</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; /etc/doas.conf <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">permit persist :wheel
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><p>Set the correct permissions:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chown root:root /etc/doas.conf
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">0400</span> /etc/doas.conf
+</span></span></code></pre></div><hr>
+<h2 id="8-bootloader-grub">8. Bootloader (GRUB)</h2>
+<h3 id="install-grub">Install GRUB</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install grub-x86_64-efi
+</span></span><span style="display:flex;"><span>grub-install --target<span style="color:#f92672">=</span>x86_64-efi --efi-directory<span style="color:#f92672">=</span>/efi --bootloader-id<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Void&#34;</span>
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> On BIOS/MBR, install <code>grub</code> and run <code>grub-install /dev/sdX</code> instead.</p>
+</blockquote>
+<h3 id="kernel-command-line">Kernel command line</h3>
+<p>Tell the initramfs which LUKS2 container holds the root filesystem and which Btrfs subvolume to mount as root:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>LUKS_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX3<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># SSD/NVMe: allow TRIM through the encrypted mapping</span>
+</span></span><span style="display:flex;"><span>DISCARD<span style="color:#f92672">=</span><span style="color:#e6db74">&#34; rd.luks.allow-discards=</span>$LUKS_UUID<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># HDD: DISCARD=&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>GRUB_CMDLINE_DEFAULT<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;root=/dev/mapper/luks-</span>$LUKS_UUID<span style="color:#e6db74"> rd.luks.uuid=</span>$LUKS_UUID<span style="color:#e6db74">${</span>DISCARD<span style="color:#e6db74">}</span><span style="color:#e6db74"> rootflags=subvol=@ rw quiet splash loglevel=3&#34;</span>
+</span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#34;s|^GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT=\&#34;</span>$GRUB_CMDLINE_DEFAULT<span style="color:#e6db74">\&#34;|&#34;</span> /etc/default/grub
+</span></span></code></pre></div><p><code>rd.luks.allow-discards</code> takes the <strong>LUKS container</strong> UUID (from <code>$LUKS_UUID</code>), not the Btrfs UUID. It passes TRIM requests through the encrypted mapping, matching <code>discard=async</code> in <code>BTRFS_OPTS</code>. Use it on SSD/NVMe only; on HDD set <code>DISCARD=&quot;&quot;</code> — TRIM does not apply, and allowing discards only exposes free-block information through the encryption layer.</p>
+<p>Resulting line on an SSD (UUIDs are placeholders):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>GRUB_CMDLINE_LINUX_DEFAULT=&#34;root=/dev/mapper/luks-00000000-0000-0000-0000-000000000000 rd.luks.uuid=00000000-0000-0000-0000-000000000000 rd.luks.allow-discards=00000000-0000-0000-0000-000000000000 rootflags=subvol=@ rw quiet splash loglevel=3&#34;
+</span></span></code></pre></div><p>On an HDD, the same line without <code>rd.luks.allow-discards=...</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>GRUB_CMDLINE_LINUX_DEFAULT=&#34;root=/dev/mapper/luks-00000000-0000-0000-0000-000000000000 rd.luks.uuid=00000000-0000-0000-0000-000000000000 rootflags=subvol=@ rw quiet splash loglevel=3&#34;
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> <code>GRUB_ENABLE_CRYPTODISK</code> is not needed because <code>/boot</code> is unencrypted.</p>
+</blockquote>
+<h3 id="generate-configuration">Generate configuration</h3>
+<p>Verify the command line, then regenerate <code>grub.cfg</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>grep GRUB_CMDLINE_LINUX_DEFAULT /etc/default/grub
+</span></span><span style="display:flex;"><span>grub-mkconfig -o /boot/grub/grub.cfg
+</span></span></code></pre></div><hr>
+<h2 id="9-core-runtime-services">9. Core Runtime Services</h2>
+<h3 id="d-bus">D-Bus</h3>
+<p>D-Bus is required by networking and many desktop services:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install dbus
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/dbus /etc/runit/runsvdir/default/
+</span></span></code></pre></div><h3 id="networkmanager">NetworkManager</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install NetworkManager
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/NetworkManager /etc/runit/runsvdir/default/
+</span></span></code></pre></div><h3 id="audio-pipewire--pulseaudio-compatibility">Audio: PipeWire &amp; PulseAudio Compatibility</h3>
+<p>For most desktop setups, use <strong>PipeWire</strong> with its <strong>PulseAudio compatibility layer</strong> to maximize application compatibility. WirePlumber is the session manager and is pulled in by the <code>pipewire</code> package.</p>
+<ol>
+<li>
+<p><strong>Install the packages:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install pipewire pulseaudio-utils
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> If <code>pulseaudio</code> is installed, remove it and make sure it is not running. The goal is for PipeWire to provide the PulseAudio interface.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Configure PipeWire to start WirePlumber.</strong> Use either the system-wide or the per-user configuration:</p>
+<ul>
+<li>
+<p><strong>System-wide:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /etc/pipewire/pipewire.conf.d
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/wireplumber/10-wireplumber.conf /etc/pipewire/pipewire.conf.d/
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Per-user:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>: <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME:=<span style="color:#e6db74">${</span>HOME<span style="color:#e6db74">}</span>/.config<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>mkdir -p <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d&#34;</span>
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/wireplumber/10-wireplumber.conf <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d/&#34;</span>
+</span></span></code></pre></div></li>
+</ul>
+</li>
+<li>
+<p><strong>Enable the PulseAudio interface.</strong> Most applications still expect PulseAudio, so enable PipeWire&rsquo;s compatibility layer:</p>
+<ul>
+<li>
+<p><strong>System-wide:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /etc/pipewire/pipewire.conf.d
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/pipewire/20-pipewire-pulse.conf /etc/pipewire/pipewire.conf.d/
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Per-user:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>: <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME:=<span style="color:#e6db74">${</span>HOME<span style="color:#e6db74">}</span>/.config<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>mkdir -p <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d&#34;</span>
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/pipewire/20-pipewire-pulse.conf <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d/&#34;</span>
+</span></span></code></pre></div></li>
+</ul>
+</li>
+</ol>
+<h3 id="polkit">Polkit</h3>
+<p>Polkit (<code>polkitd</code>) is recommended for desktop environments that need privilege escalation prompts. Skip it on headless servers unless a service requires it:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install polkit
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/polkitd /etc/runit/runsvdir/default/
+</span></span></code></pre></div><hr>
+<h2 id="10-final-reconfiguration--system-exit">10. Final Reconfiguration &amp; System Exit</h2>
+<p>Reconfigure the installed packages to generate the initramfs and finish package setup:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-reconfigure -fa
+</span></span></code></pre></div><p>Exit the chroot, unmount the targets, and reboot:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>exit
+</span></span><span style="display:flex;"><span>umount -Rl /mnt
+</span></span><span style="display:flex;"><span>reboot
+</span></span></code></pre></div>]]></content:encoded>
     </item>
-    
     <item>
       <title>runit: Simple, Fast, Easy</title>
       <link>https://nvru.github.io/nix/runit/</link>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/nix/runit/</guid>
-      
-      <description>&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;
-&lt;p&gt;runit is a small init system built on one idea:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;A service is a directory with an executable &lt;code&gt;run&lt;/code&gt; script.&lt;/strong&gt;&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;No unit files, no dependency graph, no enable database. If the directory exists
-and has no &lt;code&gt;down&lt;/code&gt; file, runit runs &lt;code&gt;./run&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Root:&lt;/strong&gt; system commands assume a root shell. Prefix with &lt;code&gt;sudo&lt;/code&gt; or &lt;code&gt;doas&lt;/code&gt; if
-needed. &lt;strong&gt;User services:&lt;/strong&gt; run as yourself.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Editors:&lt;/strong&gt; &lt;code&gt;vi file&lt;/code&gt;, &lt;code&gt;vim file&lt;/code&gt;, or &lt;code&gt;nano file&lt;/code&gt;. In nano, use &lt;code&gt;Ctrl+O&lt;/code&gt;,
-&lt;code&gt;Enter&lt;/code&gt;, &lt;code&gt;Ctrl+X&lt;/code&gt; to save and quit. In vi/vim, press &lt;code&gt;i&lt;/code&gt;, type, then &lt;code&gt;Esc&lt;/code&gt;,
-&lt;code&gt;:wq&lt;/code&gt;, &lt;code&gt;Enter&lt;/code&gt;.&lt;/p&gt;</description>
-      
+      <description>A short guide to runit on Void Linux: /var/service, run scripts, sv commands, user services, and PipeWire.</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<p>runit is a small init system built on one idea:</p>
+<blockquote>
+<p><strong>A service is a directory with an executable <code>run</code> script.</strong></p>
+</blockquote>
+<p>No unit files, no dependency graph, no enable database. If the directory exists
+and has no <code>down</code> file, runit runs <code>./run</code>.</p>
+<p><strong>Root:</strong> system commands assume a root shell. Prefix with <code>sudo</code> or <code>doas</code> if
+needed. <strong>User services:</strong> run as yourself.</p>
+<p><strong>Editors:</strong> <code>vi file</code>, <code>vim file</code>, or <code>nano file</code>. In nano, use <code>Ctrl+O</code>,
+<code>Enter</code>, <code>Ctrl+X</code> to save and quit. In vi/vim, press <code>i</code>, type, then <code>Esc</code>,
+<code>:wq</code>, <code>Enter</code>.</p>
+<h2 id="process-model">Process Model</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>runit (PID 1)
+</span></span><span style="display:flex;"><span>└── runsvdir /var/service
+</span></span><span style="display:flex;"><span>    ├── runsv sshd
+</span></span><span style="display:flex;"><span>    │   └── ./run
+</span></span><span style="display:flex;"><span>    └── runsv runsvdir-nvru
+</span></span><span style="display:flex;"><span>        └── chpst -u nvru:groups runsvdir ~/.config/service
+</span></span><span style="display:flex;"><span>            └── runsv pipewire
+</span></span><span style="display:flex;"><span>                └── ./run
+</span></span></code></pre></div><p><code>runsvdir</code> rescans every five seconds and starts one <code>runsv</code> per service
+directory. <code>runsv</code> runs <code>./run</code>, restarts it, and listens to <code>sv</code>.</p>
+<h2 id="service-chain">Service Chain</h2>
+<p><code>/var/service</code> is a chain of symlinks:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>/var/service
+</span></span><span style="display:flex;"><span>  -&gt; ../run/runit/runsvdir/current
+</span></span><span style="display:flex;"><span>     -&gt; /etc/runit/runsvdir/current
+</span></span><span style="display:flex;"><span>        -&gt; default
+</span></span><span style="display:flex;"><span>           -&gt; /etc/runit/runsvdir/default/
+</span></span><span style="display:flex;"><span>              ├── sshd           -&gt; /etc/sv/sshd
+</span></span><span style="display:flex;"><span>              ├── NetworkManager -&gt; /etc/sv/NetworkManager
+</span></span><span style="display:flex;"><span>              └── ...
+</span></span></code></pre></div><p>So <code>/var/service/myservice</code> resolves to
+<code>/etc/runit/runsvdir/default/myservice</code>.</p>
+<ul>
+<li><code>/var/service</code> is the stable name.</li>
+<li><code>/run</code> is volatile.</li>
+<li><code>current</code> is the active runlevel.</li>
+<li><code>default</code> holds symlinks to <code>/etc/sv</code>.</li>
+</ul>
+<p><strong>Quick test:</strong> create the service directory directly in <code>/var/service</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir /var/service/myservice
+</span></span><span style="display:flex;"><span>vi /var/service/myservice/run
+</span></span><span style="display:flex;"><span>chmod +x /var/service/myservice/run
+</span></span></code></pre></div><p>It works, but the service lives in <code>default</code>, so it disappears from the active
+set if you switch runlevels with <code>runsvchdir</code>.</p>
+<p><strong>Recommended:</strong> keep the definition in <code>/etc/sv</code> and symlink it into
+<code>/var/service</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /etc/sv/myservice
+</span></span><span style="display:flex;"><span>vi /etc/sv/myservice/run
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">755</span> /etc/sv/myservice/run
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/myservice /var/service/myservice
+</span></span></code></pre></div><p>The symlink <strong>is</strong> the enable switch. Remove it to disable the service; the
+definition stays in <code>/etc/sv</code>.</p>
+<h2 id="run-script">Run Script</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/sh
+</span></span></span><span style="display:flex;"><span>exec 2&gt;&amp;<span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>export HOME<span style="color:#f92672">=</span>/root
+</span></span><span style="display:flex;"><span>export PATH<span style="color:#f92672">=</span>/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span> -r ./conf <span style="color:#f92672">]</span> <span style="color:#f92672">&amp;&amp;</span> . ./conf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>exec /usr/local/bin/mydaemon --foreground
+</span></span></code></pre></div><ul>
+<li>Make it executable: <code>chmod +x run</code>.</li>
+<li>Stay in the foreground. No <code>&amp;</code>, no daemonize flag, no PID file.</li>
+<li>Use <code>exec</code> so <code>runsv</code> supervises the real process.</li>
+<li>Use absolute paths and set <code>HOME</code>, <code>PATH</code>, and other variables yourself.</li>
+<li><code>runsv</code> starts in the service directory, so <code>./conf</code> works.</li>
+</ul>
+<p>The service starts automatically unless a <code>down</code> file exists. <code>sv up</code> starts it
+immediately; <code>sv start</code> also waits up to seven seconds and runs <code>./check</code> if
+present. Both remove <code>down</code>.</p>
+<h2 id="service-directory">Service Directory</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>/etc/sv/myservice/
+</span></span><span style="display:flex;"><span>├── run          # required, executable
+</span></span><span style="display:flex;"><span>├── finish       # optional, runs after ./run exits
+</span></span><span style="display:flex;"><span>├── check        # optional, readiness test
+</span></span><span style="display:flex;"><span>├── conf         # optional, if your run sources it
+</span></span><span style="display:flex;"><span>├── log/
+</span></span><span style="display:flex;"><span>│   └── run      # optional, svlogd
+</span></span><span style="display:flex;"><span>├── supervise/   # created by runsv at runtime
+</span></span><span style="display:flex;"><span>└── down         # created by sv down
+</span></span></code></pre></div><ul>
+<li><code>run</code> is the only file runit starts automatically.</li>
+<li><code>finish</code> gets the exit code as <code>$1</code> and the wait status as <code>$2</code>.</li>
+<li><code>check</code> exits <code>0</code> when ready; used by <code>sv start</code>, <code>restart</code>, and <code>check</code>.</li>
+<li><code>conf</code> is not magic; your <code>run</code> must source it.</li>
+<li><code>supervise/</code> and <code>down</code> are runtime state.</li>
+</ul>
+<p>For logs, add <code>log/run</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/sh
+</span></span></span><span style="display:flex;"><span>exec svlogd -tt /var/log/myservice
+</span></span></code></pre></div><h2 id="sv-commands">sv Commands</h2>
+<p>For system services, run <code>sv</code> as root.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Command</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sv status myservice</code></td>
+					<td>Show state, PID, and uptime.</td>
+			</tr>
+			<tr>
+					<td><code>sv up myservice</code></td>
+					<td>Start and keep restarting.</td>
+			</tr>
+			<tr>
+					<td><code>sv down myservice</code></td>
+					<td>Stop and keep down.</td>
+			</tr>
+			<tr>
+					<td><code>sv once myservice</code></td>
+					<td>Start once, do not restart.</td>
+			</tr>
+			<tr>
+					<td><code>sv start myservice</code></td>
+					<td><code>up</code> + wait + <code>check</code>.</td>
+			</tr>
+			<tr>
+					<td><code>sv stop myservice</code></td>
+					<td><code>down</code> + wait.</td>
+			</tr>
+			<tr>
+					<td><code>sv restart myservice</code></td>
+					<td><code>term</code>, <code>cont</code>, <code>up</code>, then wait.</td>
+			</tr>
+			<tr>
+					<td><code>sv try-restart myservice</code></td>
+					<td>Restart only if running.</td>
+			</tr>
+			<tr>
+					<td><code>sv force-restart myservice</code></td>
+					<td>Restart, <code>KILL</code> on timeout.</td>
+			</tr>
+			<tr>
+					<td><code>sv force-stop myservice</code></td>
+					<td>Stop, <code>KILL</code> on timeout.</td>
+			</tr>
+			<tr>
+					<td><code>sv reload myservice</code></td>
+					<td>Send <code>HUP</code>, then report.</td>
+			</tr>
+			<tr>
+					<td><code>sv check myservice</code></td>
+					<td>Wait for the requested state.</td>
+			</tr>
+			<tr>
+					<td><code>sv exit myservice</code></td>
+					<td>Stop and tell <code>runsv</code> to exit.</td>
+			</tr>
+			<tr>
+					<td><code>sv shutdown myservice</code></td>
+					<td><code>exit</code>, then wait for <code>runsv</code> to terminate.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Signals: <code>sv pause</code>, <code>cont</code>, <code>hup</code>, <code>alarm</code>, <code>interrupt</code>, <code>quit</code>, <code>1</code>, <code>2</code>,
+<code>term</code>, <code>kill</code>. <code>sv</code> only checks the first character, so <code>sv t</code> means <code>sv term</code>.</p>
+<p>Options:</p>
+<ul>
+<li><code>-v</code> waits for low-level commands.</li>
+<li><code>-w sec</code> changes the timeout and implies <code>-v</code>.</li>
+<li><code>SVDIR=/path</code> changes the default service directory.</li>
+<li><code>SVWAIT=sec</code> changes the default timeout.</li>
+</ul>
+<blockquote>
+<p><strong><code>sv down</code> is persistent.</strong> It writes a <code>down</code> file, so the service stays
+down across reboots until <code>sv up</code> removes it.</p>
+<p><strong><code>sv exit</code> is not disable.</strong> <code>runsvdir</code> starts a new <code>runsv</code> for any service
+directory that still exists. Use <code>sv down</code> or remove the symlink.</p>
+</blockquote>
+<h2 id="user-services">User Services</h2>
+<p>Run desktop daemons such as PipeWire as yourself. A root-owned launcher drops
+privileges once, then lets you manage services without root.</p>
+<p><code>runsvdir-nvru</code> is an arbitrary name. Use <code>runsvdir-alice</code>, <code>user-services</code>, or
+anything else. Keep <code>/etc/sv/&lt;name&gt;</code>, <code>/var/service/&lt;name&gt;</code>, and the <code>sv</code>
+commands consistent.</p>
+<p>Create <code>/etc/sv/runsvdir-nvru/run</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/sh
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>export USER<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;nvru&#34;</span>
+</span></span><span style="display:flex;"><span>export HOME<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;/home/nvru&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>groups<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#66d9ef">$(</span>id -Gn <span style="color:#e6db74">&#34;</span>$USER<span style="color:#e6db74">&#34;</span> | tr <span style="color:#e6db74">&#39; &#39;</span> <span style="color:#e6db74">&#39;:&#39;</span><span style="color:#66d9ef">)</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>svdir<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/service&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>exec chpst -u <span style="color:#e6db74">&#34;</span>$USER<span style="color:#e6db74">:</span>$groups<span style="color:#e6db74">&#34;</span> runsvdir <span style="color:#e6db74">&#34;</span>$svdir<span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><ul>
+<li><code>USER</code> and <code>HOME</code> give the environment that <code>chpst</code> does not create.</li>
+<li><code>groups</code> converts spaces to colons for <code>chpst -u user:group1:group2</code>.</li>
+<li><code>svdir</code> is the directory you own. Change it freely.</li>
+<li><code>exec chpst ...</code> drops privileges and becomes the user <code>runsvdir</code>.</li>
+</ul>
+<p>As the user, create the service directory:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>install -d -m <span style="color:#ae81ff">700</span> <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/service&#34;</span>
+</span></span></code></pre></div><p>As root, enable the launcher:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chmod <span style="color:#ae81ff">755</span> /etc/sv/runsvdir-nvru/run
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/runsvdir-nvru /var/service/runsvdir-nvru
+</span></span></code></pre></div><p>As the user, add a service:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/service/hello&#34;</span>
+</span></span><span style="display:flex;"><span>cat &gt; <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/service/hello/run&#34;</span> <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#!/bin/sh
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">exec 2&gt;&amp;1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">exec tail -f /dev/null
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>chmod +x <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/service/hello/run&#34;</span>
+</span></span></code></pre></div><p>Use the full path, or set <code>SVDIR</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sv status <span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/service/hello&#34;</span>
+</span></span><span style="display:flex;"><span>SVDIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/service&#34;</span> sv status hello
+</span></span></code></pre></div><p>Do <strong>not</strong> casually run <code>sv restart runsvdir-nvru</code> or <code>sv down runsvdir-nvru</code>.
+<code>runsvdir</code> exits on <code>TERM</code> without stopping its child <code>runsv</code> processes. Send
+<code>HUP</code> instead:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sv hup runsvdir-nvru
+</span></span></code></pre></div><p><code>runsvdir</code> sends <code>TERM</code> to its children, exits, and the root <code>runsv</code> starts the
+launcher again. This is also how you apply changes to the launcher.</p>
+<p>To disable the whole tree:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sv down runsvdir-nvru
+</span></span><span style="display:flex;"><span>pkill -TERM -u nvru -x runsv <span style="color:#f92672">||</span> true
+</span></span><span style="display:flex;"><span>rm /var/service/runsvdir-nvru
+</span></span></code></pre></div><h3 id="pipewire">PipeWire</h3>
+<p><code>~/.config/service/pipewire/run</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/sh
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># runsvdir does not start a login session, so provide XDG_RUNTIME_DIR here.</span>
+</span></span><span style="display:flex;"><span>: <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_RUNTIME_DIR:=/run/user/<span style="color:#66d9ef">$(</span>id -u<span style="color:#66d9ef">)</span><span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>export XDG_RUNTIME_DIR
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Without the runtime directory PipeWire cannot create its sockets.</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Exit and let runsv retry after one second.</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span> -d <span style="color:#e6db74">&#34;</span>$XDG_RUNTIME_DIR<span style="color:#e6db74">&#34;</span> <span style="color:#f92672">]</span> <span style="color:#f92672">||</span> exit <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Use the session bus when it exists. PipeWire works without D-Bus, but</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># rtkit (realtime scheduling) and some portal/Bluetooth features need it.</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">[</span> -S <span style="color:#e6db74">&#34;</span>$XDG_RUNTIME_DIR<span style="color:#e6db74">/bus&#34;</span> <span style="color:#f92672">]</span>; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>	export DBUS_SESSION_BUS_ADDRESS<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;unix:path=</span>$XDG_RUNTIME_DIR<span style="color:#e6db74">/bus&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Optional per-service configuration.</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span> -r ./conf <span style="color:#f92672">]</span> <span style="color:#f92672">&amp;&amp;</span> . ./conf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Stay in the foreground so runsv can supervise PipeWire directly.</span>
+</span></span><span style="display:flex;"><span>exec pipewire
+</span></span></code></pre></div><p><code>~/.config/service/pipewire/log/run</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/sh
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Forward service output to syslog with the pipewire tag.</span>
+</span></span><span style="display:flex;"><span>exec vlogger -t pipewire -p daemon
+</span></span></code></pre></div><ul>
+<li><code>XDG_RUNTIME_DIR</code> defaults to <code>/run/user/$(id -u)</code>.</li>
+<li>If it is missing, the script exits and <code>runsv</code> retries after one second.</li>
+<li><code>DBUS_SESSION_BUS_ADDRESS</code> is set only if the session bus socket exists.</li>
+<li><code>exec pipewire</code> lets <code>runsv</code> supervise PipeWire directly.</li>
+<li><code>vlogger</code> sends the service output to syslog, tagged <code>pipewire</code> with the <code>daemon</code> facility.</li>
+</ul>
+]]></content:encoded>
     </item>
-    
     <item>
       <title>Void Linux: LUKS1 &#43; Btrfs Guide</title>
       <link>https://nvru.github.io/nix/install_void_luks1/</link>
       <pubDate>Wed, 12 Aug 2026 00:00:00 +0000</pubDate>
-      
       <guid>https://nvru.github.io/nix/install_void_luks1/</guid>
-      
-      <description>&lt;!-- # Void Linux Installation Guide (LUKS1 + Btrfs Subvolumes) --&gt;
-&lt;p&gt;A complete guide for installing Void Linux with &lt;strong&gt;LUKS1 full-disk encryption&lt;/strong&gt;, a &lt;strong&gt;Btrfs subvolume layout&lt;/strong&gt; (Timeshift-compatible), and single-passphrase GRUB unlocking.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;1-disk-identification--partitioning&#34;&gt;1. Disk Identification &amp;amp; Partitioning&lt;/h2&gt;
-&lt;p&gt;Identify target block devices:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;lsblk
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Partition the target disk using &lt;code&gt;fdisk&lt;/code&gt; (or &lt;code&gt;cfdisk&lt;/code&gt; for a TUI interface):&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;fdisk /dev/sdX
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;partition-scheme-uefi-vs-bios&#34;&gt;Partition Scheme (UEFI vs. BIOS)&lt;/h3&gt;
-&lt;h4 id=&#34;uefi-system-gpt-scheme&#34;&gt;UEFI System (GPT Scheme)&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Create GPT Partition Table:&lt;/strong&gt; Command &lt;code&gt;g&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Create EFI System Partition (ESP) (128M - 1G recommended):&lt;/strong&gt;
-&lt;ul&gt;
-&lt;li&gt;Command &lt;code&gt;n&lt;/code&gt; -&amp;gt; Partition &lt;code&gt;1&lt;/code&gt; -&amp;gt; First sector: &lt;code&gt;Default&lt;/code&gt; -&amp;gt; Last sector: &lt;code&gt;+200M&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;Wipe signature if prompted: &lt;code&gt;Y&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;Change partition type: Command &lt;code&gt;t&lt;/code&gt; -&amp;gt; Type &lt;code&gt;1&lt;/code&gt; (EFI System)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Create Root Partition:&lt;/strong&gt;
-&lt;ul&gt;
-&lt;li&gt;Command &lt;code&gt;n&lt;/code&gt; -&amp;gt; Partition &lt;code&gt;2&lt;/code&gt; -&amp;gt; First sector: &lt;code&gt;Default&lt;/code&gt; -&amp;gt; Last sector: &lt;code&gt;Default&lt;/code&gt; (Use remaining space)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Write Changes:&lt;/strong&gt; Command &lt;code&gt;w&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h4 id=&#34;bios--legacy-system-mbr-scheme&#34;&gt;BIOS / Legacy System (MBR Scheme)&lt;/h4&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Create MBR Partition Table:&lt;/strong&gt; Command &lt;code&gt;o&lt;/code&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Create Root Partition:&lt;/strong&gt;
-&lt;ul&gt;
-&lt;li&gt;Command &lt;code&gt;n&lt;/code&gt; -&amp;gt; Primary -&amp;gt; Partition &lt;code&gt;1&lt;/code&gt; -&amp;gt; First sector: &lt;code&gt;Default&lt;/code&gt; -&amp;gt; Last sector: &lt;code&gt;Default&lt;/code&gt; (Use entire disk)&lt;/li&gt;
-&lt;li&gt;Set bootable flag: Command &lt;code&gt;a&lt;/code&gt; -&amp;gt; Partition &lt;code&gt;1&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Write Changes:&lt;/strong&gt; Command &lt;code&gt;w&lt;/code&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr&gt;
-&lt;h2 id=&#34;2-encryption--file-system-creation&#34;&gt;2. Encryption &amp;amp; File System Creation&lt;/h2&gt;
-&lt;p&gt;Encrypt the root partition using &lt;strong&gt;LUKS1&lt;/strong&gt;.&lt;/p&gt;</description>
-      
+      <description>A step-by-step guide for installing Void Linux with LUKS1 full-disk encryption and Btrfs subvolumes.</description>
+      <content:encoded><![CDATA[<!-- # Void Linux Installation Guide (LUKS1 + Btrfs Subvolumes) -->
+<p>A complete guide for installing Void Linux with <strong>LUKS1 full-disk encryption</strong>, a <strong>Btrfs subvolume layout</strong> (Timeshift-compatible), and single-passphrase GRUB unlocking.</p>
+<hr>
+<h2 id="1-disk-identification--partitioning">1. Disk Identification &amp; Partitioning</h2>
+<p>Identify target block devices:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk
+</span></span></code></pre></div><p>Partition the target disk using <code>fdisk</code> (or <code>cfdisk</code> for a TUI interface):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>fdisk /dev/sdX
+</span></span></code></pre></div><h3 id="partition-scheme-uefi-vs-bios">Partition Scheme (UEFI vs. BIOS)</h3>
+<h4 id="uefi-system-gpt-scheme">UEFI System (GPT Scheme)</h4>
+<ul>
+<li><strong>Create GPT Partition Table:</strong> Command <code>g</code></li>
+<li><strong>Create EFI System Partition (ESP) (128M - 1G recommended):</strong>
+<ul>
+<li>Command <code>n</code> -&gt; Partition <code>1</code> -&gt; First sector: <code>Default</code> -&gt; Last sector: <code>+200M</code></li>
+<li>Wipe signature if prompted: <code>Y</code></li>
+<li>Change partition type: Command <code>t</code> -&gt; Type <code>1</code> (EFI System)</li>
+</ul>
+</li>
+<li><strong>Create Root Partition:</strong>
+<ul>
+<li>Command <code>n</code> -&gt; Partition <code>2</code> -&gt; First sector: <code>Default</code> -&gt; Last sector: <code>Default</code> (Use remaining space)</li>
+</ul>
+</li>
+<li><strong>Write Changes:</strong> Command <code>w</code></li>
+</ul>
+<h4 id="bios--legacy-system-mbr-scheme">BIOS / Legacy System (MBR Scheme)</h4>
+<ul>
+<li><strong>Create MBR Partition Table:</strong> Command <code>o</code></li>
+<li><strong>Create Root Partition:</strong>
+<ul>
+<li>Command <code>n</code> -&gt; Primary -&gt; Partition <code>1</code> -&gt; First sector: <code>Default</code> -&gt; Last sector: <code>Default</code> (Use entire disk)</li>
+<li>Set bootable flag: Command <code>a</code> -&gt; Partition <code>1</code></li>
+</ul>
+</li>
+<li><strong>Write Changes:</strong> Command <code>w</code></li>
+</ul>
+<hr>
+<h2 id="2-encryption--file-system-creation">2. Encryption &amp; File System Creation</h2>
+<p>Encrypt the root partition using <strong>LUKS1</strong>.</p>
+<blockquote>
+<p>[!IMPORTANT]
+GRUB requires LUKS1 for direct header decryption. LUKS2 is not natively supported by standard GRUB builds without custom patches.</p>
+</blockquote>
+<ul>
+<li>On <strong>UEFI systems</strong>, the partition to encrypt is <code>/dev/sdX2</code>.</li>
+<li>On <strong>BIOS systems</strong>, the partition to encrypt is <code>/dev/sdX1</code>.</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cryptsetup luksFormat --type luks1 -y /dev/sdX2
+</span></span></code></pre></div><p><em>Confirm with <code>YES</code> (all caps).</em></p>
+<p>Open the encrypted volume (mapped target name <code>Void</code> can be changed at any time):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cryptsetup open /dev/sdX2 Void
+</span></span></code></pre></div><p>Format the partitions:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># EFI Partition (UEFI systems only)</span>
+</span></span><span style="display:flex;"><span>mkfs.vfat -F32 -n EFI /dev/sdX1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Encrypted Root Partition (Both UEFI &amp; BIOS)</span>
+</span></span><span style="display:flex;"><span>mkfs.btrfs -L Void /dev/mapper/Void
+</span></span></code></pre></div><hr>
+<h2 id="3-btrfs-subvolume-layout">3. Btrfs Subvolume Layout</h2>
+<p>Mount the root Btrfs volume to generate subvolumes. The <code>@</code> prefix convention ensures full compatibility with automated snapshot utilities like <strong>Timeshift</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mount /dev/mapper/Void /mnt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@home
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@opt
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@cache
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@log
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@libvirt
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@podman
+</span></span><span style="display:flex;"><span>btrfs subvolume create /mnt/@docker
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>umount /mnt
+</span></span></code></pre></div><hr>
+<h2 id="4-subvolume-mounts--mount-options">4. Subvolume Mounts &amp; Mount Options</h2>
+<p>Select performance flags based on hardware type.</p>
+<p><em>Reference:</em> <a href="https://btrfs.readthedocs.io/en/latest/ch-mount-options.html">Btrfs Mount Options Documentation</a></p>
+<p><strong>SSD Target:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>BTRFS_OPTS<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;rw,noatime,compress=zstd:1,discard=async,ssd,space_cache=v2&#34;</span>
+</span></span></code></pre></div><p><strong>HDD Target:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>BTRFS_OPTS<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;rw,noatime,autodefrag,compress=zstd:1,space_cache=v2&#34;</span>
+</span></span></code></pre></div><p>Create mounting points and mount the subvolume hierarchy:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Root subvolume</span>
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@ /dev/mapper/Void /mnt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Subvolume mount points</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/<span style="color:#f92672">{</span>home,opt,var/log,var/cache,var/lib/libvirt,var/lib/containers,var/lib/docker<span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Mount secondary subvolumes</span>
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@home /dev/mapper/Void /mnt/home
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@opt /dev/mapper/Void /mnt/opt
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@log /dev/mapper/Void /mnt/var/log
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@cache /dev/mapper/Void /mnt/var/cache
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@libvirt /dev/mapper/Void /mnt/var/lib/libvirt
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@podman /dev/mapper/Void /mnt/var/lib/containers
+</span></span><span style="display:flex;"><span>mount -o $BTRFS_OPTS,subvol<span style="color:#f92672">=</span>@docker /dev/mapper/Void /mnt/var/lib/docker
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ESP Mount (UEFI systems only)</span>
+</span></span><span style="display:flex;"><span>mkdir -p /mnt/efi
+</span></span><span style="display:flex;"><span>mount -o rw,noatime /dev/sdX1 /mnt/efi
+</span></span></code></pre></div><p>Verify current mounts:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>lsblk
+</span></span></code></pre></div><hr>
+<h2 id="5-base-system-bootstrap">5. Base System Bootstrap</h2>
+<p>Select a mirror from <a href="https://xmirror.voidlinux.org">Void Linux Mirror Status</a>.</p>
+<p>Supported Architectures: <code>x86_64</code>, <code>x86_64-musl</code>, <code>i686</code>, <code>aarch64</code>.<br>
+Repository paths: <code>glibc</code> -&gt; <code>/current</code> | <code>musl</code> -&gt; <code>/current/musl</code></p>
+<p>Set targets:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>REPO<span style="color:#f92672">=</span>https://repo-default.voidlinux.org/current
+</span></span><span style="display:flex;"><span>ARCH<span style="color:#f92672">=</span>x86_64
+</span></span></code></pre></div><p>Copy RSA signing keys to prevent signature validation prompts during package installation:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /mnt/var/db/xbps/keys
+</span></span><span style="display:flex;"><span>cp /var/db/xbps/keys/* /mnt/var/db/xbps/keys/
+</span></span></code></pre></div><p>Bootstrap core system packages (<code>linux-mainline</code> chosen for the latest stable kernel branch):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>XBPS_ARCH<span style="color:#f92672">=</span>$ARCH xbps-install -S -R <span style="color:#e6db74">&#34;</span>$REPO<span style="color:#e6db74">&#34;</span> -r /mnt base-system linux-mainline btrfs-progs cryptsetup vim
+</span></span></code></pre></div><p>Chroot into the installed system:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xchroot /mnt
+</span></span></code></pre></div><hr>
+<h2 id="6-system-configuration">6. System Configuration</h2>
+<h3 id="permissions--system-accounts">Permissions &amp; System Accounts</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chown root:root /
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">755</span> /
+</span></span><span style="display:flex;"><span>passwd root
+</span></span></code></pre></div><h3 id="hostname">Hostname</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;Void&#34;</span> &gt; /etc/hostname
+</span></span></code></pre></div><h3 id="locales--timezone">Locales &amp; Timezone</h3>
+<p><strong>For glibc systems:</strong> Enable target locale in <code>/etc/default/libc-locales</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;LANG=en_US.UTF-8&#34;</span> &gt; /etc/locale.conf
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;en_US.UTF-8 UTF-8&#34;</span> &gt;&gt; /etc/default/libc-locales
+</span></span><span style="display:flex;"><span>xbps-reconfigure -f glibc-locales
+</span></span></code></pre></div><p>Set timezone:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ln -sf /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
+</span></span></code></pre></div><h3 id="network-hosts">Network Hosts</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;EOF &gt; /etc/hosts
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">127.0.0.1        localhost
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">::1              localhost
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">127.0.1.1        Void.localdomain Void
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><h3 id="user-creation--privilege-escalation">User Creation &amp; Privilege Escalation</h3>
+<p>Create user account:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>useradd -m -G wheel &lt;USER&gt;
+</span></span><span style="display:flex;"><span>passwd &lt;USER&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>chsh -s /bin/bash root
+</span></span></code></pre></div><h4 id="option-a-install--configure-sudo">Option A: Install &amp; Configure <code>sudo</code></h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install sudo
+</span></span><span style="display:flex;"><span>EDITOR<span style="color:#f92672">=</span>vim visudo
+</span></span></code></pre></div><p>Uncomment: <code>%wheel ALL=(ALL:ALL) ALL</code></p>
+<h4 id="option-b-install--configure-opendoas">Option B: Install &amp; Configure <code>opendoas</code></h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install opendoas
+</span></span></code></pre></div><p>Create <code>/etc/doas.conf</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;EOF &gt; /etc/doas.conf
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">permit persist :wheel
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><p>Set correct permissions for <code>doas.conf</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chown root:root /etc/doas.conf
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">0400</span> /etc/doas.conf
+</span></span></code></pre></div><hr>
+<h2 id="7-file-system-table-etcfstab">7. File System Table (<code>/etc/fstab</code>)</h2>
+<p>Export partition UUIDs:</p>
+<ul>
+<li><strong>For UEFI systems:</strong>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>EFI_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX1<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>LUKS_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX2<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>ROOT_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/mapper/Void<span style="color:#66d9ef">)</span>
+</span></span></code></pre></div></li>
+<li><strong>For BIOS systems:</strong>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>LUKS_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/sdX1<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>ROOT_UUID<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>blkid -s UUID -o value /dev/mapper/Void<span style="color:#66d9ef">)</span>
+</span></span></code></pre></div></li>
+</ul>
+<p>Generate <code>/etc/fstab</code>:</p>
+<ul>
+<li>
+<p><strong>UEFI Setup:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;EOF &gt; /etc/fstab
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID / btrfs $BTRFS_OPTS,subvol=@ 0 1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /home btrfs $BTRFS_OPTS,subvol=@home 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /opt  btrfs $BTRFS_OPTS,subvol=@home 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/cache btrfs $BTRFS_OPTS,subvol=@cache 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/log btrfs $BTRFS_OPTS,subvol=@log 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/libvirt btrfs $BTRFS_OPTS,subvol=@libvirt 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/containers btrfs $BTRFS_OPTS,subvol=@podman 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/docker btrfs $BTRFS_OPTS,subvol=@docker 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$EFI_UUID /efi vfat defaults,noatime 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">tmpfs /tmp tmpfs defaults,nosuid,nodev 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div></li>
+<li>
+<p><strong>BIOS Setup (omit <code>/efi</code> entry):</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;EOF &gt; /etc/fstab
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID / btrfs $BTRFS_OPTS,subvol=@ 0 1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /home btrfs $BTRFS_OPTS,subvol=@home 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /opt btrfs $BTRFS_OPTS,subvol=@opt 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/cache btrfs $BTRFS_OPTS,subvol=@cache 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/log btrfs $BTRFS_OPTS,subvol=@log 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/libvirt btrfs $BTRFS_OPTS,subvol=@libvirt 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/containers btrfs $BTRFS_OPTS,subvol=@podman 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">UUID=$ROOT_UUID /var/lib/docker btrfs $BTRFS_OPTS,subvol=@docker 0 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">tmpfs /tmp tmpfs defaults,nosuid,nodev 0 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div></li>
+</ul>
+<hr>
+<h2 id="8-bootloader-grub">8. Bootloader (GRUB)</h2>
+<p>Add these options to <code>/etc/default/grub</code> to enable GRUB&rsquo;s LUKS1 decryption and dracut&rsquo;s automatic volume unlock:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>GRUB_CMDLINE_LINUX=&#34;rd.auto=1 rd.luks.allow-discards&#34;
+</span></span><span style="display:flex;"><span>GRUB_ENABLE_CRYPTODISK=y
+</span></span></code></pre></div><blockquote>
+<p><code>rd.luks.allow-discards</code> enables TRIM passthrough and should only be used on SSD targets. Remove it from the <code>GRUB_CMDLINE_LINUX</code> value on HDD systems.</p>
+</blockquote>
+<p>Alternatively, replace <code>/etc/default/grub</code> in full:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>#
+</span></span><span style="display:flex;"><span># Configuration file for GRUB.
+</span></span><span style="display:flex;"><span>#
+</span></span><span style="display:flex;"><span>GRUB_DEFAULT=0
+</span></span><span style="display:flex;"><span>#GRUB_HIDDEN_TIMEOUT=0
+</span></span><span style="display:flex;"><span>#GRUB_HIDDEN_TIMEOUT_QUIET=false
+</span></span><span style="display:flex;"><span>GRUB_TIMEOUT=5
+</span></span><span style="display:flex;"><span>GRUB_DISTRIBUTOR=&#34;Void&#34;
+</span></span><span style="display:flex;"><span>GRUB_CMDLINE_LINUX_DEFAULT=&#34;loglevel=4&#34;
+</span></span><span style="display:flex;"><span>GRUB_CMDLINE_LINUX=&#34;rd.auto=1 rd.luks.allow-discards&#34;
+</span></span><span style="display:flex;"><span>GRUB_ENABLE_CRYPTODISK=y
+</span></span><span style="display:flex;"><span># Uncomment to use basic console
+</span></span><span style="display:flex;"><span>#GRUB_TERMINAL_INPUT=&#34;console&#34;
+</span></span><span style="display:flex;"><span># Uncomment to disable graphical terminal
+</span></span><span style="display:flex;"><span>#GRUB_TERMINAL_OUTPUT=console
+</span></span><span style="display:flex;"><span>#GRUB_BACKGROUND=/usr/share/void-artwork/splash.png
+</span></span><span style="display:flex;"><span>#GRUB_GFXMODE=1920x1080x32
+</span></span><span style="display:flex;"><span>#GRUB_DISABLE_LINUX_UUID=true
+</span></span><span style="display:flex;"><span>#GRUB_DISABLE_RECOVERY=true
+</span></span><span style="display:flex;"><span># Uncomment and set to the desired menu colors.  Used by normal and wallpaper
+</span></span><span style="display:flex;"><span># modes only.  Entries specified as foreground/background.
+</span></span><span style="display:flex;"><span>#GRUB_COLOR_NORMAL=&#34;light-blue/black&#34;
+</span></span><span style="display:flex;"><span>#GRUB_COLOR_HIGHLIGHT=&#34;light-cyan/blue&#34;
+</span></span></code></pre></div><p>Install and target GRUB based on system architecture:</p>
+<ul>
+<li>
+<p><strong>For UEFI Systems:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install grub-x86_64-efi
+</span></span><span style="display:flex;"><span>grub-install --target<span style="color:#f92672">=</span>x86_64-efi --efi-directory<span style="color:#f92672">=</span>/efi --bootloader-id<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Void&#34;</span>
+</span></span></code></pre></div></li>
+<li>
+<p><strong>For BIOS Systems:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install grub
+</span></span><span style="display:flex;"><span>grub-install /dev/sdX
+</span></span></code></pre></div></li>
+</ul>
+<hr>
+<h2 id="9-automated-luks-unlock-initramfs-keyfile">9. Automated LUKS Unlock (Initramfs Keyfile)</h2>
+<p>To avoid entering the LUKS passphrase twice (once in GRUB and once during initramfs stage), generate a keyfile for secondary unlock.</p>
+<p>Generate keyfile from random bytes:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dd bs<span style="color:#f92672">=</span><span style="color:#ae81ff">512</span> count<span style="color:#f92672">=</span><span style="color:#ae81ff">4</span> <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>/dev/urandom of<span style="color:#f92672">=</span>/boot/keyfile.bin
+</span></span></code></pre></div><p>Embed keyfile into LUKS key slot (use <code>/dev/sdX2</code> for UEFI or <code>/dev/sdX1</code> for BIOS):</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cryptsetup -v luksAddKey /dev/sdX2 /boot/keyfile.bin
+</span></span></code></pre></div><p>Restrict keyfile and <code>/boot</code> directory access:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chmod <span style="color:#ae81ff">000</span> /boot/keyfile.bin
+</span></span><span style="display:flex;"><span>chmod -R g-rwx,o-rwx /boot
+</span></span></code></pre></div><p>Configure <code>/etc/crypttab</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;EOF &gt;&gt; /etc/crypttab
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Void UUID=$LUKS_UUID /boot/keyfile.bin luks
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><p>Configure Dracut to embed the keyfile and crypttab into the initramfs image:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>echo <span style="color:#e6db74">&#39;install_items+=&#34; /boot/keyfile.bin /etc/crypttab &#34;&#39;</span> &gt; /etc/dracut.conf.d/10-crypt.conf
+</span></span></code></pre></div><hr>
+<h2 id="10-core-runtime-services">10. Core Runtime Services</h2>
+<h3 id="d-bus-required-for-networking--many-desktop-services">D-Bus (required for networking &amp; many desktop services)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install dbus
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/dbus /etc/runit/runsvdir/default/
+</span></span></code></pre></div><h3 id="networkmanager">NetworkManager</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install NetworkManager
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/NetworkManager /etc/runit/runsvdir/default/
+</span></span></code></pre></div><h3 id="audio-pipewire--pulseaudio-compatibility-recommended">Audio: PipeWire + PulseAudio compatibility (recommended)</h3>
+<p>For most desktop setups, use <strong>PipeWire</strong> with its <strong>PulseAudio compatibility layer</strong> to maximize app compatibility. WirePlumber is used as the session manager.</p>
+<ol>
+<li>
+<p><strong>Install packages:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install pipewire wireplumber pulseaudio
+</span></span></code></pre></div><blockquote>
+<p><em>Note:</em> If <code>pulseaudio</code> is already running, stop/remove it first. The goal is to have PipeWire provide the PulseAudio interface.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Enable WirePlumber (session manager):</strong></p>
+<ul>
+<li>
+<p><strong>System-wide:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /etc/pipewire/pipewire.conf.d
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/wireplumber/10-wireplumber.conf /etc/pipewire/pipewire.conf.d/
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Per-user:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>: <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME:=<span style="color:#e6db74">${</span>HOME<span style="color:#e6db74">}</span>/.config<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>mkdir -p <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d&#34;</span>
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/wireplumber/10-wireplumber.conf <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d/&#34;</span>
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/wireplumber/20-pipewire-pulse.conf <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d/&#34;</span>
+</span></span></code></pre></div></li>
+</ul>
+</li>
+<li>
+<p><strong>Enable the PipeWire PulseAudio interface (for app compatibility):</strong></p>
+<p>Most apps still expect PulseAudio. Enable PipeWire&rsquo;s PulseAudio shim:</p>
+<ul>
+<li>
+<p><strong>System-wide:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /etc/pipewire/pipewire.conf.d
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/pipewire/20-pipewire-pulse.conf /etc/pipewire/pipewire.conf.d/
+</span></span></code></pre></div></li>
+<li>
+<p><strong>Per-user:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>: <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME:=<span style="color:#e6db74">${</span>HOME<span style="color:#e6db74">}</span>/.config<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>mkdir -p <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d&#34;</span>
+</span></span><span style="display:flex;"><span>ln -s /usr/share/examples/pipewire/20-pipewire-pulse.conf <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>XDG_CONFIG_HOME<span style="color:#e6db74">}</span><span style="color:#e6db74">/pipewire/pipewire.conf.d/&#34;</span>
+</span></span></code></pre></div></li>
+</ul>
+</li>
+</ol>
+<h3 id="polkit-desktop-users-only">Polkit (desktop users only)</h3>
+<p>Polkit (<code>polkitd</code>) is recommended for desktop environments that need privilege escalation prompts. <strong>Skip this on headless/servers</strong> unless a specific service requires it.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-install polkit
+</span></span><span style="display:flex;"><span>ln -s /etc/sv/polkitd /etc/runit/runsvdir/default/
+</span></span></code></pre></div><hr>
+<h2 id="11-final-reconfiguration--system-exit">11. Final Reconfiguration &amp; System Exit</h2>
+<p>Reconfigure installed packages to trigger initramfs generation and update GRUB targets:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>xbps-reconfigure -fa
+</span></span></code></pre></div><p>Unmount targets and exit chroot:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>exit
+</span></span><span style="display:flex;"><span>umount -Rl /mnt
+</span></span><span style="display:flex;"><span>reboot
+</span></span></code></pre></div>]]></content:encoded>
     </item>
-    
   </channel>
 </rss>
