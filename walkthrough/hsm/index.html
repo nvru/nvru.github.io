@@ -174,6 +174,22 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Edge - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter OS: Windows Difficulty: Easy Attacker IP: 10.200.132.168 Target Machine: 10.1.166.64 Hostname: VantaraOps Initial Credentials: jmorris:Fabricat!on2024s The client requested an “assumed breach” assessment and provided starting credentials. The objective was to enumerate the host, escalate from the initial user, move laterally, and reach Administrator.
+Enumeration Port Scanning RustScan rustscan -a 10.1.166.64 -b 500 -- -Pn -sC -sV -A -oN nmap/init Results PORT STATE SERVICE VERSION 135/tcp open msrpc Microsoft Windows RPC 445/tcp open microsoft-ds? 3389/tcp open ms-wbt-server | rdp-ntlm-info: | Target_Name: VANTARAOPS | NetBIOS_Domain_Name: VANTARAOPS | NetBIOS_Computer_Name: VANTARAOPS | DNS_Domain_Name: VantaraOps | DNS_Computer_Name: VantaraOps | Product_Version: 10.0.26100 |_ System_Time: 2026-12-05T08:15:50&#43;00:00 5985/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) 49669/tcp open msrpc Microsoft Windows RPC Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows The scan exposed a typical Windows attack surface:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-05T00:00:00+00:00'>December 5, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Edge - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/edge/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Incognito - Walkthrough
     </h2>
   </header>
@@ -317,22 +333,6 @@ Enumeration Port Scanning RustScan rustscan -a 10.0.31.196 -- -sC -sV -A -oA nma
 
 <span title='2026-08-15T00:00:00+00:00'>August 15, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Casino - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/casino/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Samurai - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.200.74.40 Target Machine IP: 10.1.22.42 The objective was to enumerate the target, identify exposed services, gain initial access by exploiting a vulnerable Joomla installation (CVE-2023-23752), and escalate privileges by abusing a vulnerable backup binary that could be executed as root.
-Port Scanning RustScan rustscan -a 10.1.22.42 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.9p1 Ubuntu 80/tcp open http Apache httpd 2.4.52 (Ubuntu) Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-26T00:00:00+00:00'>July 26, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Samurai - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/samurai/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

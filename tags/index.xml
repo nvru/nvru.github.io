@@ -6,8 +6,85 @@
     <description>Recent content in Tags on Null Blog</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://nvru.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Assumed-Breach</title>
+      <link>https://nvru.github.io/tags/assumed-breach/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/assumed-breach/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Credential-Dumping</title>
+      <link>https://nvru.github.io/tags/credential-dumping/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/credential-dumping/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ctf</title>
+      <link>https://nvru.github.io/tags/ctf/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/ctf/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Easy</title>
+      <link>https://nvru.github.io/tags/easy/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/easy/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Lateral-Movement</title>
+      <link>https://nvru.github.io/tags/lateral-movement/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/lateral-movement/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Microsoft-Edge</title>
+      <link>https://nvru.github.io/tags/microsoft-edge/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/microsoft-edge/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Privilege-Escalation</title>
+      <link>https://nvru.github.io/tags/privilege-escalation/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Rdp</title>
+      <link>https://nvru.github.io/tags/rdp/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/rdp/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Walkthrough</title>
+      <link>https://nvru.github.io/tags/walkthrough/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/walkthrough/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Windows</title>
+      <link>https://nvru.github.io/tags/windows/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/windows/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Winrm</title>
+      <link>https://nvru.github.io/tags/winrm/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/winrm/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Account-Takeover</title>
       <link>https://nvru.github.io/tags/account-takeover/</link>
@@ -44,20 +121,6 @@
       <description></description>
     </item>
     <item>
-      <title>Ctf</title>
-      <link>https://nvru.github.io/tags/ctf/</link>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/ctf/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Easy</title>
-      <link>https://nvru.github.io/tags/easy/</link>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/easy/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Jwt</title>
       <link>https://nvru.github.io/tags/jwt/</link>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
@@ -69,13 +132,6 @@
       <link>https://nvru.github.io/tags/s3/</link>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/s3/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Walkthrough</title>
-      <link>https://nvru.github.io/tags/walkthrough/</link>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/walkthrough/</guid>
       <description></description>
     </item>
     <item>
@@ -156,13 +212,6 @@
       <description></description>
     </item>
     <item>
-      <title>Privilege-Escalation</title>
-      <link>https://nvru.github.io/tags/privilege-escalation/</link>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Smb</title>
       <link>https://nvru.github.io/tags/smb/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
@@ -174,13 +223,6 @@
       <link>https://nvru.github.io/tags/targeted-kerberoasting/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/targeted-kerberoasting/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Windows</title>
-      <link>https://nvru.github.io/tags/windows/</link>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/windows/</guid>
       <description></description>
     </item>
     <item>
@@ -573,13 +615,6 @@
       <link>https://nvru.github.io/tags/vulnyx/</link>
       <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/vulnyx/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Winrm</title>
-      <link>https://nvru.github.io/tags/winrm/</link>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/winrm/</guid>
       <description></description>
     </item>
     <item>

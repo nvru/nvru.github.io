@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Fianso - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Hard OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.9 The objective was to enumerate the exposed services, exploit a Server-Side Template Injection (SSTI) vulnerability to gain remote code execution, obtain an initial shell as the application user, and abuse a misconfigured sudo configuration to escalate privileges to root.
+Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS Setup echo &#34;10.10.10.9 fianso.hmv&#34; | sudo tee -a /etc/hosts Port Scanning RustScan rustscan -a 10.10.10.9 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u1 8000/tcp open http WEBrick 1.6.1 (Ruby 2.7.4) The scan identified two open services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Fianso - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/fianso/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Banner - Walkthrough
     </h2>
   </header>
@@ -287,22 +303,6 @@ Port Scanning RustScan rustscan -a 10.10.10.3 -- -sC -sV -A -oN nmap/rust Result
 
 <span title='2026-07-31T00:00:00+00:00'>July 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to BruteforceLab - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/bruteforcelab/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Longshao - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.33.146.142 Target Machine IP: 10.33.146.133 The objective was to enumerate the target, identify exposed services, gain initial SSH access using disclosed credentials, and escalate privileges by exploiting CVE-2026-46331 affecting the Alpine Linux kernel.
-Port Scanning RustScan rustscan -a 10.33.146.133 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.3 (protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.67 ((Unix)) |_http-server-header: Apache/2.4.67 (Unix) | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-title: Maze 内部管理系统 - 登录 Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-30T00:00:00+00:00'>July 30, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Longshao - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/longshao/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hostname - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.33 The objective was to enumerate the target, identify exposed services, gain initial access through information disclosed in the web application, and escalate privileges by abusing a vulnerable tar backup cron job.
+Port Scanning RustScan rustscan -a 10.10.10.33 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5 80/tcp open http nginx 1.18.0 The scan revealed two services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-21T00:00:00+00:00'>July 21, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Hostname - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/hostname/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">IoT - Walkthrough
     </h2>
   </header>
@@ -291,22 +307,6 @@ Enumeration Port Scanning RustScan rustscan -a 10.10.10.23 -- -sC -sV -A -oA nma
 
 <span title='2026-07-14T00:00:00+00:00'>July 14, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Printer2 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/printer2/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Printer - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.22 The objective was to enumerate the target, identify exposed services, gain initial access through an exposed NFS share, and escalate privileges by abusing an insecure log archiving script.
-Enumeration Port Scanning RustScan rustscan -a 10.10.10.22 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 111/tcp open rpcbind 2049/tcp open nfs_acl 38975/tcp open nlockmgr 39487/tcp open mountd 48189/tcp open mountd 52073/tcp open mountd The scan showed SSH was available on port 22 and an exposed NFS service on 2049, making NFS the most interesting attack surface.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-13T00:00:00+00:00'>July 13, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Printer - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/printer/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Exception - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.82.89 Target IP: 10.0.25.103 The objective was to enumerate the target, identify the exposed attack surface, obtain initial access, and escalate privileges to root.
+Enumeration Port Scanning RustScan rustscan -a 10.0.25.103 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http Apache httpd 2.4.58 3000/tcp open http Rocket.Chat The scan revealed three exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-17T00:00:00+00:00'>August 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Exception - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/exception/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Sysadmins - Walkthrough
     </h2>
   </header>
@@ -288,22 +304,6 @@ rustscan -a 10.1.113.43 -- -A -oN nmap/rust Results 22/tcp open ssh OpenSSH 8.9p
 
 <span title='2026-07-25T00:00:00+00:00'>July 25, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Dark - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/dark/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Noob - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.37 The objective was to enumerate the target, identify exposed services, gain initial access by recovering an exposed SSH private key from the web server, and escalate privileges by abusing the web server’s ability to access files through symbolic links.
-Port Scanning RustScan rustscan -a 10.10.10.37 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 7.9p1 Debian 10&#43;deb10u2 65530/tcp open http Golang net/http server Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-24T00:00:00+00:00'>July 24, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Noob - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/noob/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

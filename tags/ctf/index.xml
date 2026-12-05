@@ -6,8 +6,271 @@
     <description>Recent content in Ctf on Null Blog</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://nvru.github.io/tags/ctf/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Edge - Walkthrough</title>
+      <link>https://nvru.github.io/walkthrough/hsm/edge/</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/walkthrough/hsm/edge/</guid>
+      <description>Walkthrough for the Edge machine (Easy Windows).</description>
+      <content:encoded><![CDATA[<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Platform:</strong> HackSmarter</li>
+<li><strong>OS:</strong> Windows</li>
+<li><strong>Difficulty:</strong> <code>Easy</code></li>
+<li><strong>Attacker IP:</strong> <code>10.200.132.168</code></li>
+<li><strong>Target Machine:</strong> <code>10.1.166.64</code></li>
+<li><strong>Hostname:</strong> <code>VantaraOps</code></li>
+<li><strong>Initial Credentials:</strong> <code>jmorris:Fabricat!on2024s</code></li>
+</ul>
+<p>The client requested an &ldquo;assumed breach&rdquo; assessment and provided starting credentials. The objective was to enumerate the host, escalate from the initial user, move laterally, and reach Administrator.</p>
+<hr>
+<h2 id="enumeration">Enumeration</h2>
+<h3 id="port-scanning">Port Scanning</h3>
+<h4 id="rustscan">RustScan</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>rustscan -a 10.1.166.64 -b <span style="color:#ae81ff">500</span> -- -Pn -sC -sV -A -oN nmap/init
+</span></span></code></pre></div><h4 id="results">Results</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>PORT      STATE SERVICE       VERSION
+</span></span><span style="display:flex;"><span>135/tcp   open  msrpc         Microsoft Windows RPC
+</span></span><span style="display:flex;"><span>445/tcp   open  microsoft-ds?
+</span></span><span style="display:flex;"><span>3389/tcp  open  ms-wbt-server
+</span></span><span style="display:flex;"><span>| rdp-ntlm-info:
+</span></span><span style="display:flex;"><span>|   Target_Name: VANTARAOPS
+</span></span><span style="display:flex;"><span>|   NetBIOS_Domain_Name: VANTARAOPS
+</span></span><span style="display:flex;"><span>|   NetBIOS_Computer_Name: VANTARAOPS
+</span></span><span style="display:flex;"><span>|   DNS_Domain_Name: VantaraOps
+</span></span><span style="display:flex;"><span>|   DNS_Computer_Name: VantaraOps
+</span></span><span style="display:flex;"><span>|   Product_Version: 10.0.26100
+</span></span><span style="display:flex;"><span>|_  System_Time: 2026-12-05T08:15:50+00:00
+</span></span><span style="display:flex;"><span>5985/tcp  open  http          Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP)
+</span></span><span style="display:flex;"><span>49669/tcp open  msrpc         Microsoft Windows RPC
+</span></span><span style="display:flex;"><span>Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows
+</span></span></code></pre></div><p>The scan exposed a typical Windows attack surface:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Port</th>
+					<th>Service</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>135</td>
+					<td>MSRPC</td>
+					<td>Windows RPC</td>
+			</tr>
+			<tr>
+					<td>445</td>
+					<td>SMB</td>
+					<td>Microsoft-ds</td>
+			</tr>
+			<tr>
+					<td>3389</td>
+					<td>RDP</td>
+					<td>NTLM info leaked hostname <code>VANTARAOPS</code></td>
+			</tr>
+			<tr>
+					<td>5985</td>
+					<td>WinRM</td>
+					<td>Microsoft HTTPAPI 2.0</td>
+			</tr>
+			<tr>
+					<td>49669</td>
+					<td>MSRPC</td>
+					<td>Dynamic RPC</td>
+			</tr>
+	</tbody>
+</table>
+<p>The RDP certificate and NTLM information identified the host as <strong>VantaraOps</strong>, running Windows build <code>10.0.26100</code>. With WinRM exposed, any valid credentials would likely provide immediate remote access.</p>
+<hr>
+<h2 id="initial-access">Initial Access</h2>
+<p>The provided credentials were used to authenticate over WinRM.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>evil-winrm-py -i 10.1.166.64 -u jmorris -p <span style="color:#e6db74">&#39;Fabricat!on2024s&#39;</span>
+</span></span></code></pre></div><p><img alt="WinRM as jmorris" loading="lazy" src="/images/hsm/edge/01.png"></p>
+<p>I checked <code>jmorris</code>&rsquo;s home directory for interesting files, but nothing useful was present.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>Get-ChildItem <span style="color:#f92672">-File</span> -Recurse
+</span></span></code></pre></div><p>Listing <code>C:\Users</code> revealed several accounts, including service accounts.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>dir C:\Users
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>    Directory: C:\Users
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Mode                 LastWriteTime         Length Name
+</span></span><span style="display:flex;"><span>----                 -------------         ------ ----
+</span></span><span style="display:flex;"><span>d-----          5/8/2026   5:31 PM                Administrator
+</span></span><span style="display:flex;"><span>d-----          5/8/2026   5:34 PM                jmorris
+</span></span><span style="display:flex;"><span>d-----          5/9/2026  11:19 AM                jmorris.EC2AMAZ-RF8VAN5
+</span></span><span style="display:flex;"><span>d-r---        11/20/2024  11:32 PM                Public
+</span></span><span style="display:flex;"><span>d-----          5/8/2026   5:26 PM                svc_vdi
+</span></span><span style="display:flex;"><span>d-----          5/9/2026  12:34 PM                svc_vdi.VANTARAOPS
+</span></span><span style="display:flex;"><span>d-----         5/10/2026   1:22 PM                svc_vdi_mgmt
+</span></span></code></pre></div><p><img alt="User enumeration" loading="lazy" src="/images/hsm/edge/02.png"></p>
+<p>Listing the root of the <code>C:</code> drive showed several custom directories and a <code>README.txt</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>dir C:\
+</span></span></code></pre></div><p><img alt="Root of C:" loading="lazy" src="/images/hsm/edge/03.png"></p>
+<p>The README described the <code>VantaraOps</code> share and its folders.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Vantara Industries - Operations Share
+</span></span><span style="display:flex;"><span>======================================
+</span></span><span style="display:flex;"><span>\\VANTARAOPS\VantaraOps
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Folders:
+</span></span><span style="display:flex;"><span>  Scripts\   - IT-managed automation scripts
+</span></span><span style="display:flex;"><span>  Logs\      - Workstation health logs (auto-generated)
+</span></span><span style="display:flex;"><span>  Reports\   - Weekly production reports
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Access issues: helpdesk@vantara-industries.com
+</span></span></code></pre></div><p><img alt="VantaraOps README" loading="lazy" src="/images/hsm/edge/04.png"></p>
+<p>The <code>kiosk</code> directory contained a single PowerShell script that launches the operations portal in kiosk mode.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>taskkill /f /im explorer.exe
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Start-Process <span style="color:#e6db74">&#34;C:\Program Files\Vantara\OperationsPortal\VantaraOpsPortal.exe&#34;</span>
+</span></span></code></pre></div><p><img alt="Kiosk script" loading="lazy" src="/images/hsm/edge/05.png"></p>
+<p>I downloaded the portal executable and ran <code>strings</code> against it, but nothing useful was recovered.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>download <span style="color:#e6db74">&#34;C:\Program Files\Vantara\OperationsPortal\VantaraOpsPortal.exe&#34;</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>strings VantaraOpsPortal.exe
+</span></span></code></pre></div><p><img alt="Portal executable" loading="lazy" src="/images/hsm/edge/06.png"></p>
+<hr>
+<h2 id="filesystem-enumeration">Filesystem Enumeration</h2>
+<p>The <code>Logs</code> directory contained <code>asset_info.txt</code>, which provided asset information for the environment.</p>
+<p><img alt="Logs directory" loading="lazy" src="/images/hsm/edge/07.png"></p>
+<p><img alt="asset_info.txt" loading="lazy" src="/images/hsm/edge/08.png"></p>
+<p>The <code>reports</code> directory held a weekly report with nothing useful.</p>
+<p><img alt="Reports directory" loading="lazy" src="/images/hsm/edge/09.png"></p>
+<p>The <code>VantaraOps</code> directory contained a README referring to an SMB share, but it did not lead anywhere.</p>
+<p><img alt="VantaraOps directory" loading="lazy" src="/images/hsm/edge/10.png"></p>
+<p>Under <code>VantaraOps\IT</code>, several interesting documents were present. The password policy document noted that <code>svc_backup</code> had a weak password.</p>
+<p><img alt="Password policy" loading="lazy" src="/images/hsm/edge/11.png"></p>
+<p>The helpdesk documents listed usernames.</p>
+<p><img alt="Helpdesk usernames" loading="lazy" src="/images/hsm/edge/12.png"></p>
+<p>The same usernames appeared in <code>asset_register.txt</code>.</p>
+<p><img alt="Asset register" loading="lazy" src="/images/hsm/edge/13.png"></p>
+<p>The network notes documented IP addresses and the services running on them.</p>
+<p><img alt="Network notes" loading="lazy" src="/images/hsm/edge/14.png"></p>
+<p>At this point the share looked like a rabbit hole, so I shifted focus to the lab name: <strong>Edge</strong>.</p>
+<hr>
+<h2 id="credential-discovery-via-microsoft-edge">Credential Discovery via Microsoft Edge</h2>
+<p>The lab name hinted at Microsoft Edge, so I checked the installed version.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>(Get-Item <span style="color:#e6db74">&#34;${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe&#34;</span>).VersionInfo.ProductVersion
+</span></span></code></pre></div><p><img alt="Edge version" loading="lazy" src="/images/hsm/edge/15.png"></p>
+<p>A recent Edge issue allowed stored credentials to be recovered in plaintext. I found a proof of concept, <strong>MSEdge-Creds-Dumper</strong>, and built it with <code>dotnet</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dotnet build
+</span></span></code></pre></div><p>The tool failed to recover anything on this host.</p>
+<p><img alt="MSEdge-Creds-Dumper failed" loading="lazy" src="/images/hsm/edge/16.png"></p>
+<p>Edge was running, so the credentials should have been present in memory.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>Get-Process msedge -ErrorAction SilentlyContinue
+</span></span></code></pre></div><p><img alt="Edge process" loading="lazy" src="/images/hsm/edge/17.png"></p>
+<p>I then found <strong>EdgeSnapper</strong>, another tool for extracting credentials from Edge&rsquo;s memory.</p>
+<p><img alt="EdgeSnapper" loading="lazy" src="/images/hsm/edge/18.png"></p>
+<p>I uploaded and executed it through <code>evil-winrm-py</code>. It successfully recovered several sets of credentials.</p>
+<p><img alt="Recovered credentials" loading="lazy" src="/images/hsm/edge/19.png"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>Username/eMail: jmorris
+</span></span><span style="display:flex;"><span>Password:       JFH823*&amp;%^&amp;21jdsf823&amp;$*sjksa812723
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Username/eMail: svc_vdi
+</span></span><span style="display:flex;"><span>Password:       V@ntara#Ops1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Username/eMail: sburns
+</span></span><span style="display:flex;"><span>Password:       875&amp;%(#@hjdJFU823kFKh8234
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Username/eMail: jmorris
+</span></span><span style="display:flex;"><span>Password:       1qazxsw2!QAZXSW@
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Username/eMail: jmorris
+</span></span><span style="display:flex;"><span>Password:       Fabricat!on2025
+</span></span></code></pre></div><p>The most interesting account was <code>svc_vdi</code>.</p>
+<hr>
+<h2 id="lateral-movement-as-svc_vdi">Lateral Movement as svc_vdi</h2>
+<p>I checked the account&rsquo;s group membership and found it was a member of Remote Desktop Users.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>net user svc_vdi
+</span></span></code></pre></div><p><img alt="svc_vdi group membership" loading="lazy" src="/images/hsm/edge/20.png"></p>
+<p>I connected over RDP using Remmina with the recovered password.</p>
+<p><img alt="Remmina RDP connection" loading="lazy" src="/images/hsm/edge/21.png"></p>
+<p>The login succeeded.</p>
+<p><img alt="RDP session" loading="lazy" src="/images/hsm/edge/22.png"></p>
+<p>Inside the session, the operations portal exposed an <strong>Export alarm logs as CSV</strong> button.</p>
+<p><img alt="Export alarm logs" loading="lazy" src="/images/hsm/edge/23.png"></p>
+<p>Clicking it opened a file dialog.</p>
+<p><img alt="File dialog" loading="lazy" src="/images/hsm/edge/24.png"></p>
+<p>Entering an absolute path to <code>cmd.exe</code> did not launch it, and invalid paths returned an error.</p>
+<p><img alt="cmd.exe path" loading="lazy" src="/images/hsm/edge/25.png"></p>
+<p><img alt="Path error" loading="lazy" src="/images/hsm/edge/26.png"></p>
+<p>The contact support link also hung when clicked.</p>
+<p><img alt="Contact support" loading="lazy" src="/images/hsm/edge/27.png"></p>
+<p>After a fourth attempt, Microsoft Edge launched successfully.</p>
+<p><img alt="Edge launched" loading="lazy" src="/images/hsm/edge/28.png"></p>
+<p>Entering a local file URL downloaded <code>cmd.exe</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-http" data-lang="http"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">file:///C:/Windows/System32/cmd.exe
+</span></span></span></code></pre></div><p><img alt="cmd.exe download" loading="lazy" src="/images/hsm/edge/29.png"></p>
+<p>This time it opened successfully.</p>
+<p><img alt="cmd.exe opened" loading="lazy" src="/images/hsm/edge/30.png"></p>
+<p>In <code>C:\Users\svc_vdi.VANTARAOPS\Documents</code>, I found a <code>putty.conf</code> file containing PuTTY session settings.</p>
+<p><img alt="putty.conf" loading="lazy" src="/images/hsm/edge/31.png"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>type putty.conf
+</span></span></code></pre></div><p>The file contained credentials for <code>svc_vdi_mgmt</code>.</p>
+<p><img alt="PuTTY credentials" loading="lazy" src="/images/hsm/edge/32.png"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>New-Item -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Force | Out-Null
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name HostName     -Value &#34;10.10.10.25&#34;
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name Protocol     -Value &#34;ssh&#34;
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name PortNumber   -Value 22
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name UserName     -Value &#34;svc_vdi_mgmt&#34;
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name TerminalType -Value &#34;xterm&#34;
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name Compression  -Value 1
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name TryAgent     -Value 1
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name PingInterval -Value 30
+</span></span><span style="display:flex;"><span>Set-ItemProperty -Path &#34;HKCU:\Software\SimonTatham\PuTTY\Sessions\$session&#34; -Name Password     -Value &#34;56tyghbn%^TYGHBN&#34;
+</span></span></code></pre></div><hr>
+<h2 id="privilege-escalation">Privilege Escalation</h2>
+<p>I checked the permissions of <code>svc_vdi_mgmt</code> and found it was a local administrator.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>net user svc_vdi_mgmt
+</span></span></code></pre></div><p><img alt="svc_vdi_mgmt is admin" loading="lazy" src="/images/hsm/edge/33.png"></p>
+<p>Using the recovered password, I authenticated over WinRM.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>evil-winrm-py -i 10.1.166.64 -u svc_vdi_mgmt -p <span style="color:#e6db74">&#39;56tyghbn%^TYGHBN&#39;</span>
+</span></span></code></pre></div><p><img alt="WinRM as svc_vdi_mgmt" loading="lazy" src="/images/hsm/edge/34.png"></p>
+<p>As a local administrator, the root flag was readable directly from the Administrator desktop.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>type C:\Users\Administrator\Desktop\root.txt
+</span></span></code></pre></div><p><img alt="Root flag" loading="lazy" src="/images/hsm/edge/35.png"></p>
+<hr>
+<h2 id="tools">Tools</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Tool</th>
+					<th>Install</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>evil-winrm-py</td>
+					<td><code>pipx install evil-winrm-py</code></td>
+			</tr>
+			<tr>
+					<td>Remmina (Void)</td>
+					<td><code>sudo xbps-install -Sy remmina</code></td>
+			</tr>
+			<tr>
+					<td>Remmina (Debian family: Kali, Parrot, etc.)</td>
+					<td><code>sudo apt install remmina</code></td>
+			</tr>
+			<tr>
+					<td>EdgeSnapper</td>
+					<td><code>git clone https://github.com/Dragkob/EdgeSnapper</code></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="credentials">Credentials</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>jmorris:Fabricat!on2024s          # WinRM
+</span></span><span style="display:flex;"><span>svc_vdi:V@ntara#Ops1              # RDP
+</span></span><span style="display:flex;"><span>sburns:875&amp;%(#@hjdJFU823kFKh8234  # recovered from Edge
+</span></span><span style="display:flex;"><span>svc_vdi_mgmt:56tyghbn%^TYGHBN     # local admin / WinRM
+</span></span></code></pre></div><h2 id="flags">Flags</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>root:1ts_N0t_a_BuG_1ts_a_F3atur3
+</span></span></code></pre></div><hr>
+<h2 id="summary">Summary</h2>
+<p>The initial foothold came from valid credentials, but the path to Administrator depended on exposed secrets at every stage. Microsoft Edge stored multiple plaintext credentials in memory, including the <code>svc_vdi</code> account. From that RDP session, a file dialog and local file URL provided a way to launch <code>cmd.exe</code>, and a leftover <code>putty.conf</code> disclosed the local administrator password for <code>svc_vdi_mgmt</code>. Reusing that account over WinRM completed the compromise.</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>Incognito - Walkthrough</title>
       <link>https://nvru.github.io/walkthrough/hsm/incognito/</link>

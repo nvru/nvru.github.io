@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower5 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.8 The objective was to enumerate the target, discover a Local File Inclusion (LFI) vulnerability, exploit Apache log poisoning to gain initial access, and escalate privileges through misconfigured sudo permissions and a password stored in the pass password manager.
+Port Scanning RustScan rustscan -a 10.10.10.8 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2&#43;deb12u5 80/tcp open http syn-ack Apache httpd 2.4.62 (Debian) Two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-02T00:00:00+00:00'>November 2, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower5 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower5/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Lower2 - Walkthrough
     </h2>
   </header>
@@ -291,26 +307,12 @@ PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.2p1 Ubuntu 4 80/tcp open ht
 <span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Who Wants to Be King? 1 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/who_wants_to_be_king1/"></a>
 </article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Friendly - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.25 The objective was to enumerate the target, identify exposed services, gain initial access through an anonymous FTP file upload, and escalate privileges by abusing a misconfigured sudo rule that allowed execution of Vim as root.
-Port Scanning RustScan rustscan -a 10.10.10.25 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack ProFTPD | ftp-anon: Anonymous FTP login allowed (FTP code 230) |_-rw-r--r-- 1 root root 10725 Feb 23 2023 index.html 80/tcp open http syn-ack Apache httpd 2.4.54 ((Debian)) |_http-server-header: Apache/2.4.54 (Debian) | http-methods: |_ Supported Methods: GET POST OPTIONS HEAD |_http-title: Apache2 Debian Default Page: It works Only two services were exposed: FTP on port 21 and Apache HTTP on port 80. Since anonymous FTP access was enabled, it became the primary focus of enumeration.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-16T00:00:00+00:00'>July 16, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Friendly - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/friendly/"></a>
-</article>
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="https://nvru.github.io/tags/easy/">
       «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://nvru.github.io/tags/easy/page/3/">Next&nbsp;&nbsp;»
     </a>
   </nav>
 </footer>
