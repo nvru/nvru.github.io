@@ -2,22 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://nvru.github.io/tags/ctf/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/easy/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/hsm/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/keepass/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/mssql/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/hsm/new_hire/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/oscp-like/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/privilege-escalation/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/proxychains/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/sliver/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/smb/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/walkthrough/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/windows/</loc>
+    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://nvru.github.io/tags/assumed-breach/</loc>
     <lastmod>2026-12-05T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/credential-dumping/</loc>
     <lastmod>2026-12-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://nvru.github.io/tags/ctf/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/easy/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://nvru.github.io/walkthrough/hsm/edge/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/walkthrough/hsm/</loc>
     <lastmod>2026-12-05T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/lateral-movement/</loc>
@@ -26,25 +65,7 @@
     <loc>https://nvru.github.io/tags/microsoft-edge/</loc>
     <lastmod>2026-12-05T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://nvru.github.io/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/privilege-escalation/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://nvru.github.io/tags/rdp/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/walkthrough/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/walkthrough/</loc>
-    <lastmod>2026-12-05T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/windows/</loc>
     <lastmod>2026-12-05T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/winrm/</loc>
@@ -108,9 +129,6 @@
     <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/ldap/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/smb/</loc>
     <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/targeted-kerberoasting/</loc>
@@ -189,9 +207,6 @@
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/mimikatz/</loc>
-    <lastmod>2026-11-21T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/mssql/</loc>
     <lastmod>2026-11-21T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/php-filemanager/</loc>

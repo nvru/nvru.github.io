@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Yuan112 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target IP: 10.10.10.18 The objective was to enumerate the target, identify an XML External Entity (XXE) vulnerability to recover user credentials, gain initial access through SSH, and escalate privileges by abusing an insecure URL validation script executed with sudo.
+Port Scanning RustScan rustscan -a 10.10.10.18 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u3 80/tcp open http Apache httpd 2.4.62 (Debian) Only SSH and an Apache web server were exposed, so I began with web enumeration.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-09T00:00:00+00:00'>July 9, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Yuan112 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/yuan112/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Yuan113 - Walkthrough
     </h2>
   </header>
@@ -286,25 +302,12 @@ Target Information Role IP Address Attacker 10.10.10.2 Machine 10.10.10.4 Port S
 <span title='2026-07-01T00:00:00+00:00'>July 1, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Bonjur - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/bonjur/"></a>
 </article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">The DarkSide - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Target Information Role IP Address Attacker 10.10.10.2 Machine 10.10.10.7 Port Scanning RustScan rustscan -a 10.10.10.7 -- -oA nmap/rust Results Open 10.10.10.7:22 Open 10.10.10.7:80 [~] Starting Script(s) [&gt;] Running script &#34;nmap -vvv -p {{port}} -{{ipversion}} {{ip}} -oA nmap/rust&#34; on ip 10.10.10.7 PORT STATE SERVICE REASON 22/tcp open ssh syn-ack 80/tcp open http syn-ack Nmap nmap -sSCV -A -p22,80 -oA nmap/22_80 10.10.10.7 Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u2 (protocol 2.0) | ssh-hostkey: | 3072 e0:25:46:8e:b8:bb:ba:69:69:1b:a7:4d:28:34:04:dd (RSA) | 256 60:12:04:69:5e:c4:a1:42:2d:2b:51:8a:57:fe:a8:8a (ECDSA) |_ 256 84:bb:60:b7:79:5d:09:9c:dd:24:23:a3:f2:65:89:3f (ED25519) 80/tcp open http Apache httpd 2.4.56 ((Debian)) | http-cookie-flags: | /: | PHPSESSID: |_ httponly flag not set |_http-server-header: Apache/2.4.56 (Debian) |_http-title: The DarkSide Enumeration HTTP (Port 80) The web application presents a regular login page.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-01T00:00:00+00:00'>July 1, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to The DarkSide - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/darkside/"></a>
-</article>
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="https://nvru.github.io/tags/privilege-escalation/page/5/">
       «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://nvru.github.io/tags/privilege-escalation/page/7/">Next&nbsp;&nbsp;»
     </a>
   </nav>
 </footer>

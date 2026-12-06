@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">p4l4nc4 (Palanca) - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.27 The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion (LFI) vulnerability, and escalate privileges by abusing insecure permissions on /etc/passwd.
+Port Scanning RustScan rustscan -a 10.10.10.27 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.2p1 Debian 2&#43;deb12u3 80/tcp open http Apache httpd 2.4.62 ((Debian)) Only SSH and an Apache web server were exposed, making the web service the obvious starting point.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-18T00:00:00+00:00'>July 18, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to p4l4nc4 (Palanca) - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/p4l4nc4/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Economists - Walkthrough
     </h2>
   </header>
@@ -288,22 +304,6 @@ Port Scanning RustScan rustscan -a 10.10.10.19 -- -A -oA nmap/rust Results PORT 
 
 <span title='2026-07-09T00:00:00+00:00'>July 9, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Yuan111 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/yuan111/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Yuan112 - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target IP: 10.10.10.18 The objective was to enumerate the target, identify an XML External Entity (XXE) vulnerability to recover user credentials, gain initial access through SSH, and escalate privileges by abusing an insecure URL validation script executed with sudo.
-Port Scanning RustScan rustscan -a 10.10.10.18 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u3 80/tcp open http Apache httpd 2.4.62 (Debian) Only SSH and an Apache web server were exposed, so I began with web enumeration.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-09T00:00:00+00:00'>July 9, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Yuan112 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/yuan112/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

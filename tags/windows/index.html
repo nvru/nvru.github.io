@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">New Hire - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter OS: Windows Difficulty: Easy Series: OSCP-LK Attacker IP: 10.200.133.224 Target Machine: 10.1.216.71 Hostname: WIN-0MTGMLVOBBO This lab is a hosted version of the OSCP-LK set — machines in the style of the PEN-200 labs and exam, designed to sharpen enumeration, creative thinking, and exploitation techniques.
+Enumeration Port Scanning RustScan rustscan -a 10.1.216.71 -b 500 -- -Pn -sC -sV -A -oN nmap/init Results PORT STATE SERVICE VERSION 135/tcp open msrpc Microsoft Windows RPC 139/tcp open netbios-ssn Microsoft Windows netbios-ssn 445/tcp open microsoft-ds? 3389/tcp open ms-wbt-server Microsoft Terminal Services | rdp-ntlm-info: | Target_Name: WIN-0MTGMLVOBBO | NetBIOS_Domain_Name: WIN-0MTGMLVOBBO | NetBIOS_Computer_Name: WIN-0MTGMLVOBBO | DNS_Domain_Name: WIN-0MTGMLVOBBO | DNS_Computer_Name: WIN-0MTGMLVOBBO | Product_Version: 10.0.20348 |_ System_Time: 2026-12-06T07:40:44&#43;00:00 5985/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) |_http-server-header: Microsoft-HTTPAPI/2.0 |_http-title: Not Found 49670/tcp open msrpc Microsoft Windows RPC Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows Host script results: | smb2-time: | date: 2026-12-06T07:40:44 |_ start_date: N/A |_clock-skew: mean: -4s, deviation: 0s, median: -4s | smb2-security-mode: | 3.1.1: |_ Message signing enabled but not required The scan exposed a standard Windows host:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-06T00:00:00+00:00'>December 6, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to New Hire - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/new_hire/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Edge - Walkthrough
     </h2>
   </header>

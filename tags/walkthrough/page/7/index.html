@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Jabita - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.15 The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion vulnerability, and escalate privileges through sudo misconfigurations and Python library hijacking.
+Port Scanning RustScan rustscan -a 10.10.10.15 -- -A -oA nmap/rust Results Open 10.10.10.15:22 Open 10.10.10.15:80 PORT STATE SERVICE 22/tcp open ssh 80/tcp open http Nmap nmap -sSCV -A -p22,80 -oA nmap/22_80 --min-rate=1000 10.10.10.15 Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.9p1 Ubuntu 3 (Ubuntu Linux; protocol 2.0) 80/tcp open http Apache httpd 2.4.52 ((Ubuntu)) Service Info: OS: Linux Only SSH and HTTP were exposed, so web enumeration was the obvious next step.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-07T00:00:00+00:00'>July 7, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Jabita - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/jabita/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Find - Walkthrough
     </h2>
   </header>

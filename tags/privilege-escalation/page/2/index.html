@@ -146,6 +146,23 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower7 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: VulNyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.11 The objective was to enumerate the target, obtain initial access through FTP and a Node.js file upload, and escalate privileges to root using the shadow group.
+Port Scanning RustScan I started with RustScan to identify the exposed ports and running services.
+rustscan -a 10.10.10.11 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack vsftpd 2.0.8 or later 3000/tcp open http syn-ack Node.js (Express middleware) |_http-title: Site doesn&#39;t have a title (text/html; charset=utf-8). | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower7 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower7/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Lower3 - Walkthrough
     </h2>
   </header>
@@ -286,22 +303,6 @@ Enumeration Port Scanning RustScan rustscan -a 10.10.10.4 -- -sC -sV -A -oN nmap
 
 <span title='2026-08-29T00:00:00+00:00'>August 29, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Banner - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/banner/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Kiosk - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Windows Attacker IP: 10.200.84.107 Target IP: 10.0.23.202 The objective was to assess DarkHaven’s Virtual Desktop Infrastructure (VDI), escape the restricted kiosk environment, obtain additional credentials, and escalate privileges to Administrator.
-Enumeration Port Scanning RustScan rustscan -a 10.0.23.202 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE REASON VERSION 80/tcp open http syn-ack Microsoft IIS httpd 10.0 | http-methods: | Supported Methods: OPTIONS TRACE GET HEAD POST |_ Potentially risky methods: TRACE |_http-server-header: Microsoft-IIS/10.0 |_http-title: IIS Windows Server 445/tcp open microsoft-ds? syn-ack 3389/tcp open ms-wbt-server syn-ack Microsoft Terminal Services | rdp-ntlm-info: | Target_Name: EC2AMAZ-0536LUM | NetBIOS_Domain_Name: EC2AMAZ-0536LUM | NetBIOS_Computer_Name: EC2AMAZ-0536LUM | DNS_Domain_Name: EC2AMAZ-0536LUM | DNS_Computer_Name: EC2AMAZ-0536LUM | Product_Version: 10.0.17763 |_ System_Time: 2026-08-23T02:31:43&#43;00:00 |_ssl-date: 2026-08-23T02:32:03&#43;00:00; -8s from scanner time. | ssl-cert: Subject: commonName=EC2AMAZ-0536LUM | Issuer: commonName=EC2AMAZ-0536LUM 5985/tcp open http syn-ack Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) |_http-server-header: Microsoft-HTTPAPI/2.0 |_http-title: Not Found Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows The port scan revealed the following services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-26T00:00:00+00:00'>August 26, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Kiosk - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/kiosk/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
