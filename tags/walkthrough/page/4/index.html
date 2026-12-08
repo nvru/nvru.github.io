@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Rooted - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.6 The objective was to enumerate the target, identify exposed services, gain initial access using credentials disclosed by the UPnP service, and escalate privileges by abusing a SUID cpulimit binary.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.6 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.0p2 Debian 7&#43;deb13u2 (protocol 2.0) 8888/tcp open upnp syn-ack MiniUPnP 2.3.9 (UPnP 1.1) | fingerprint-strings: | FourOhFourRequest, GetRequest: | HTTP/1.0 404 Not Found | Content-Type: text/html | Connection: close | Content-Length: 134 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 | GenericLines: | 501 Not Implemented | Content-Type: text/html | Connection: close | Content-Length: 149 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 | HTTPOptions: | HTTP/1.0 501 Not Implemented | Content-Type: text/html | Connection: close | Content-Length: 149 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 | RTSPRequest: | RTSP/1.0 501 Not Implemented | Content-Type: text/html | Connection: close | Content-Length: 149 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 The scan revealed two exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-12T00:00:00+00:00'>August 12, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Rooted - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/rooted/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">BruteforceLab - Walkthrough
     </h2>
   </header>
@@ -290,22 +306,6 @@ Port Scanning RustScan rustscan -a 10.10.10.37 -- -sC -sV -A -oA nmap/rust Resul
 
 <span title='2026-07-24T00:00:00+00:00'>July 24, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Noob - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/noob/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Observer - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.36 The objective was to enumerate the target, identify exposed services, gain initial access through the vulnerable HTTP file observer service, and escalate privileges through exposed credentials and sudo permissions.
-Port Scanning RustScan rustscan -a 10.10.10.36 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2 (protocol 2.0) 3333/tcp open http syn-ack Golang net/http server The scan revealed two exposed services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-23T00:00:00+00:00'>July 23, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Observer - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/observer/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

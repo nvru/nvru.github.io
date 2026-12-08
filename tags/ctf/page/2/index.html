@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Chinese - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVm Difficulty: Easy OS: Windows Attacker IP: 192.168.155.142 Target Machine IP: 192.168.155.52 The objective was to enumerate the target, identify the exposed services, gain initial access by abusing a vulnerable Drupal 7 installation with Drupalgeddon2, and escalate privileges by modifying a root-owned script executed periodically by cron.
+Port Scanning RustScan rustscan -a 192.168.155.52 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 6.7p1 Debian 5&#43;deb8u4 (protocol 2.0) | ssh-hostkey: | 1024 64:cb:cb:c4:71:64:07:91:29:a7:81:da:00:ca:cd:7d (DSA) | 2048 99:20:30:59:a7:03:9e:fa:9d:12:bb:39:64:54:0a:0b (RSA) | 256 6a:c9:ba:44:fc:d2:d5:b0:27:bf:f8:71:3b:23:2a:38 (ECDSA) |_ 256 cb:2c:93:2b:30:d2:03:25:f0:6b:84:c2:de:12:8d:09 (ED25519) 80/tcp open http syn-ack Apache httpd 2.4.10 ((Debian)) |_http-title: Welcome to 192.168.226.134 | 192.168.226.134 | http-robots.txt: 36 disallowed entries | /includes/ /misc/ /modules/ /profiles/ /scripts/ | /themes/ /CHANGELOG.txt /cron.php /INSTALL.mysql.txt | /INSTALL.pgsql.txt /INSTALL.sqlite.txt /install.php /INSTALL.txt | /LICENSE.txt /MAINTAINERS.txt /update.php /UPGRADE.txt /xmlrpc.php | /admin/ /comment/reply/ /filter/tips/ /node/add/ /search/ | /user/register/ /user/password/ /user/login/ /user/logout/ /?q=admin/ | /?q=comment/reply/ /?q=filter/tips/ /?q=node/add/ /?q=search/ |_/?q=user/password/ /?q=user/register/ /?q=user/login/ /?q=user/logout/ | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-favicon: Unknown favicon MD5: CF2445DCB53A031C02F9B57E2199BC03 |_http-server-header: Apache/2.4.10 (Debian) |_http-generator: Drupal 7 (http://drupal.org) 111/tcp open rpcbind syn-ack 2-4 (RPC #100000) | rpcinfo: | program version port/proto service | 100000 2,3,4 111/tcp rpcbind | 100000 2,3,4 111/udp rpcbind | 100000 3,4 111/tcp6 rpcbind | 100000 3,4 111/udp6 rpcbind | 100024 1 34491/udp6 status | 100024 1 35965/tcp6 status | 100024 1 52659/tcp status |_ 100024 1 56479/udp status 52659/tcp open status syn-ack 1 (RPC #100024) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel The target exposed three services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-14T00:00:00+00:00'>November 14, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Chinese - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/chinese/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Connection - Walkthrough
     </h2>
   </header>
@@ -289,22 +305,6 @@ Port Scanning RustScan rustscan -a 10.10.10.3 -b 500 -- -sC -sV -A -oN nmap/init
 
 <span title='2026-10-31T00:00:00+00:00'>October 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Lower1 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower1/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Invernadero - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux (Alpine) Attacker IP: 10.10.10.2 Target IP: 10.10.10.10 The objective was to enumerate the exposed services, identify an initial access vector, gain a foothold on the target, and escalate privileges to obtain a root shell.
-Enumeration Port Scanning RustScan rustscan -a 10.10.10.10 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.3 (protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.68 ((Unix)) |_http-title: It works! Apache httpd |_http-server-header: Apache/2.4.68 (Unix) | http-methods: | Supported Methods: GET POST OPTIONS HEAD TRACE |_ Potentially risky methods: TRACE 8080/tcp open http syn-ack Werkzeug httpd 3.1.8 (Python 3.9.25) | http-methods: |_ Supported Methods: HEAD GET OPTIONS |_http-server-header: Werkzeug/3.1.8 Python/3.9.25 |_http-title: Did not follow redirect to /login Three services were exposed: SSH (22), Apache (80), and a Flask application on port 8080.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-09-22T00:00:00+00:00'>September 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Invernadero - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/invernadero/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Observer - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.36 The objective was to enumerate the target, identify exposed services, gain initial access through the vulnerable HTTP file observer service, and escalate privileges through exposed credentials and sudo permissions.
+Port Scanning RustScan rustscan -a 10.10.10.36 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2 (protocol 2.0) 3333/tcp open http syn-ack Golang net/http server The scan revealed two exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-23T00:00:00+00:00'>July 23, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Observer - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/observer/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Baseme - Walkthrough
     </h2>
   </header>
@@ -291,22 +307,6 @@ Port Scanning RustScan rustscan -a 10.10.10.26 -- -sC -sV -A -oA nmap/rust Resul
 
 <span title='2026-07-17T00:00:00+00:00'>July 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Economists - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/economists/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Friendly - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.25 The objective was to enumerate the target, identify exposed services, gain initial access through an anonymous FTP file upload, and escalate privileges by abusing a misconfigured sudo rule that allowed execution of Vim as root.
-Port Scanning RustScan rustscan -a 10.10.10.25 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack ProFTPD | ftp-anon: Anonymous FTP login allowed (FTP code 230) |_-rw-r--r-- 1 root root 10725 Feb 23 2023 index.html 80/tcp open http syn-ack Apache httpd 2.4.54 ((Debian)) |_http-server-header: Apache/2.4.54 (Debian) | http-methods: |_ Supported Methods: GET POST OPTIONS HEAD |_http-title: Apache2 Debian Default Page: It works Only two services were exposed: FTP on port 21 and Apache HTTP on port 80. Since anonymous FTP access was enabled, it became the primary focus of enumeration.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-16T00:00:00+00:00'>July 16, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Friendly - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/friendly/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

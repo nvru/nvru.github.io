@@ -2,14 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://nvru.github.io/tags/active-directory/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/adcs/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/bloodhound/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/bloodyad/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/certipy/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://nvru.github.io/tags/ctf/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/easy/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/esc1/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/evil-winrm/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/walkthrough/hsm/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/password-spray/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/rid-brute/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/smb/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/walkthrough/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/walkthrough/hsm/welcome/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://nvru.github.io/tags/windows/</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/keepass/</loc>
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
@@ -18,9 +66,6 @@
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/walkthrough/hsm/new_hire/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/</loc>
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/oscp-like/</loc>
@@ -33,21 +78,6 @@
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/sliver/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/smb/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/walkthrough/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/walkthrough/</loc>
-    <lastmod>2026-12-06T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/windows/</loc>
     <lastmod>2026-12-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/assumed-breach/</loc>
@@ -98,28 +128,7 @@
     <loc>https://nvru.github.io/tags/web/</loc>
     <lastmod>2026-12-04T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://nvru.github.io/tags/active-directory/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/adcs/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
     <loc>https://nvru.github.io/walkthrough/hsm/arasaka/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/bloodhound/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/bloodyad/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/certipy/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/esc1/</loc>
-    <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/tags/evil-winrm/</loc>
     <lastmod>2026-12-03T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://nvru.github.io/tags/genericwrite/</loc>
@@ -820,8 +829,6 @@
   </url><url>
     <loc>https://nvru.github.io/walkthrough/hmv/darkside/</loc>
     <lastmod>2026-07-01T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://nvru.github.io/walkthrough/htb/cap/</loc>
   </url><url>
     <loc>https://nvru.github.io/categories/</loc>
   </url><url>

@@ -187,21 +187,6 @@ Port Scanning RustScan rustscan -a 10.129.50.93 -- -A -oA nmap/rust Results PORT
 <span title='2026-07-12T00:00:00+00:00'>July 12, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to CCTV - Walkthrough" href="https://nvru.github.io/walkthrough/htb/cctv/"></a>
 </article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>&#43;&#43;&#43; title = &#34;Lower2 - Walkthrough&#34; date = &#34;2026-11-01&#34; author = &#34;nvru&#34; description = &#34;Walkthrough for the Vulnyx Lower2 machine.&#34; tags = [ &#34;ctf&#34;, &#34;walkthrough&#34;, &#34;vulnyx&#34;, &#34;linux&#34;, &#34;nginx&#34;, &#34;ssh&#34;, &#34;telnet&#34;, &#34;password-bruteforce&#34;, &#34;shadow-group&#34;, &#34;privilege-escalation&#34;, &#34;easy&#34; ] draft = false &#43;&#43;&#43; ## Overview - **Attacker IP:** `10.10.10.2` - **Target Machine IP:** `10.10.10.4` The objective was to enumerate the target, identify exposed services, gain initial access through Telnet using a recovered password, and escalate privileges by abusing membership in the `shadow` group, which allowed modification of `/etc/shadow`. --- ## Port Scanning ### RustScan ```bash rustscan -a 10.10.10.4 -b 500 -- -sC -sV -A -oN nmap/init Results text
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span>4 min</span>&nbsp;·&nbsp;<span>null void root u</span></footer>
-  <a class="entry-link" aria-label="post link to " href="https://nvru.github.io/walkthrough/htb/cap/"></a>
-</article>
     </main>
     
 <footer class="footer">

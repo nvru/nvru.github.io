@@ -146,6 +146,24 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">ColddBox - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.245.58.142 Target Machine IP: 10.245.58.242 The objective was to enumerate the target, gain initial access by compromising a vulnerable WordPress installation, and escalate privileges by abusing a misconfigured SUID binary.
+Enumeration Port Scanning RustScan rustscan -a 10.245.58.242 Output:
+Open 10.245.58.242:80 Open 10.245.58.242:4512 Nmap sudo nmap -sSCV -A -p80,4512 -oN nmap/ports 10.245.58.242 Results:
+PORT STATE SERVICE VERSION 80/tcp open http Apache httpd 2.4.18 (Ubuntu) 4512/tcp open ssh OpenSSH 7.2p2 Ubuntu 4ubuntu2.10 HTTP Title: ColddBox | One more machine WordPress 4.1.31 Only two TCP ports were exposed: HTTP on port 80 and SSH on port 4512.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to ColddBox - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/colddbox/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Who Wants to Be King? 1 - Walkthrough
     </h2>
   </header>

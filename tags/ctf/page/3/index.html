@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Invernadero - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux (Alpine) Attacker IP: 10.10.10.2 Target IP: 10.10.10.10 The objective was to enumerate the exposed services, identify an initial access vector, gain a foothold on the target, and escalate privileges to obtain a root shell.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.10 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.3 (protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.68 ((Unix)) |_http-title: It works! Apache httpd |_http-server-header: Apache/2.4.68 (Unix) | http-methods: | Supported Methods: GET POST OPTIONS HEAD TRACE |_ Potentially risky methods: TRACE 8080/tcp open http syn-ack Werkzeug httpd 3.1.8 (Python 3.9.25) | http-methods: |_ Supported Methods: HEAD GET OPTIONS |_http-server-header: Werkzeug/3.1.8 Python/3.9.25 |_http-title: Did not follow redirect to /login Three services were exposed: SSH (22), Apache (80), and a Flask application on port 8080.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-09-22T00:00:00+00:00'>September 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Invernadero - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/invernadero/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Away - Walkthrough
     </h2>
   </header>
@@ -287,22 +303,6 @@ Enumeration Port Scanning RustScan rustscan -a 10.0.31.196 -- -sC -sV -A -oA nma
 
 <span title='2026-08-15T00:00:00+00:00'>August 15, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Casino - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/casino/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Rooted - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.6 The objective was to enumerate the target, identify exposed services, gain initial access using credentials disclosed by the UPnP service, and escalate privileges by abusing a SUID cpulimit binary.
-Enumeration Port Scanning RustScan rustscan -a 10.10.10.6 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.0p2 Debian 7&#43;deb13u2 (protocol 2.0) 8888/tcp open upnp syn-ack MiniUPnP 2.3.9 (UPnP 1.1) | fingerprint-strings: | FourOhFourRequest, GetRequest: | HTTP/1.0 404 Not Found | Content-Type: text/html | Connection: close | Content-Length: 134 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 | GenericLines: | 501 Not Implemented | Content-Type: text/html | Connection: close | Content-Length: 149 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 | HTTPOptions: | HTTP/1.0 501 Not Implemented | Content-Type: text/html | Connection: close | Content-Length: 149 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 | RTSPRequest: | RTSP/1.0 501 Not Implemented | Content-Type: text/html | Connection: close | Content-Length: 149 | Server: Debian/6.12.74&#43;deb13&#43;1-amd64 UPnP/1.1 MiniUPnPd/2.3.9 The scan revealed two exposed services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-12T00:00:00+00:00'>August 12, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Rooted - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/rooted/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
