@@ -146,6 +146,23 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower7 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: VulNyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.11 The objective was to enumerate the target, obtain initial access through FTP and a Node.js file upload, and escalate privileges to root using the shadow group.
+Port Scanning RustScan I started with RustScan to identify the exposed ports and running services.
+rustscan -a 10.10.10.11 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack vsftpd 2.0.8 or later 3000/tcp open http syn-ack Node.js (Express middleware) |_http-title: Site doesn&#39;t have a title (text/html; charset=utf-8). | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower7 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower7/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Lower3 - Walkthrough
     </h2>
   </header>
@@ -286,22 +303,6 @@ Port Scanning RustScan rustscan -a 10.10.10.35 -- -sC -sV -A -oA nmap/rust Resul
 
 <span title='2026-07-22T00:00:00+00:00'>July 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to System - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/system/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">IoT - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.30 The objective was to enumerate the target, identify exposed services, gain initial access through leaked MQTT credentials, and escalate privileges through Linux capabilities.
-Port Scanning RustScan rustscan -a 10.10.10.30 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.0p2 Debian 7&#43;deb13u2 (protocol 2.0) 1883/tcp open mosquitto syn-ack Mosquitto version 2.0.21 | mqtt-subscribe: | Topics and their most recent payloads: | $SYS/broker/load/bytes/received/15min: 4.57 | $SYS/broker/clients/maximum: 9 | ssh/login: redteam:Pentest123! The scan revealed two exposed services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-21T00:00:00+00:00'>July 21, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to IoT - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/iot/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

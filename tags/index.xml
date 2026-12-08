@@ -72,10 +72,38 @@
       <description></description>
     </item>
     <item>
+      <title>Feroxbuster</title>
+      <link>https://nvru.github.io/tags/feroxbuster/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/feroxbuster/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Linux</title>
+      <link>https://nvru.github.io/tags/linux/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/linux/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Password-Spray</title>
       <link>https://nvru.github.io/tags/password-spray/</link>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/password-spray/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Pivoting</title>
+      <link>https://nvru.github.io/tags/pivoting/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/pivoting/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Proxychains</title>
+      <link>https://nvru.github.io/tags/proxychains/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/proxychains/</guid>
       <description></description>
     </item>
     <item>
@@ -86,10 +114,24 @@
       <description></description>
     </item>
     <item>
+      <title>Sliver</title>
+      <link>https://nvru.github.io/tags/sliver/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/sliver/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Smb</title>
       <link>https://nvru.github.io/tags/smb/</link>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/smb/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Socks5</title>
+      <link>https://nvru.github.io/tags/socks5/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/socks5/</guid>
       <description></description>
     </item>
     <item>
@@ -100,10 +142,24 @@
       <description></description>
     </item>
     <item>
+      <title>Web</title>
+      <link>https://nvru.github.io/tags/web/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/web/</guid>
+      <description></description>
+    </item>
+    <item>
       <title>Windows</title>
       <link>https://nvru.github.io/tags/windows/</link>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/windows/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Winrm</title>
+      <link>https://nvru.github.io/tags/winrm/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://nvru.github.io/tags/winrm/</guid>
       <description></description>
     </item>
     <item>
@@ -132,20 +188,6 @@
       <link>https://nvru.github.io/tags/privilege-escalation/</link>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/privilege-escalation/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Proxychains</title>
-      <link>https://nvru.github.io/tags/proxychains/</link>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/proxychains/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Sliver</title>
-      <link>https://nvru.github.io/tags/sliver/</link>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/sliver/</guid>
       <description></description>
     </item>
     <item>
@@ -181,13 +223,6 @@
       <link>https://nvru.github.io/tags/rdp/</link>
       <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/rdp/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Winrm</title>
-      <link>https://nvru.github.io/tags/winrm/</link>
-      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/winrm/</guid>
       <description></description>
     </item>
     <item>
@@ -240,13 +275,6 @@
       <description></description>
     </item>
     <item>
-      <title>Web</title>
-      <link>https://nvru.github.io/tags/web/</link>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/web/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Genericwrite</title>
       <link>https://nvru.github.io/tags/genericwrite/</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
@@ -293,13 +321,6 @@
       <link>https://nvru.github.io/tags/hard/</link>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
       <guid>https://nvru.github.io/tags/hard/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Linux</title>
-      <link>https://nvru.github.io/tags/linux/</link>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid>https://nvru.github.io/tags/linux/</guid>
       <description></description>
     </item>
     <item>

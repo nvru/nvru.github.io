@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower1 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.3 The objective was to enumerate the target, identify exposed services, gain initial access through a virtual host discovered during enumeration and a targeted password brute-force, and escalate privileges by abusing a world-writable /etc/group file.
+Port Scanning RustScan rustscan -a 10.10.10.3 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2&#43;deb12u3 (protocol 2.0) | ssh-hostkey: | 256 a9:a8:52:f3:cd:ec:0d:5b:5f:f3:af:5b:3c:db:76:b6 (ECDSA) | ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIzUvGOaZF4gJoYBGR4NrMZOj32x98uVDUQ0dY0RENRdIyokD8RvJG8g9g71aoh/20m4mcEEdSyp&#43;eE9ABu1kwk= | 256 73:f5:8e:44:0c:b9:0a:e0:e7:31:0c:04:ac:7e:ff:fd (ED25519) |_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrNZ9AQg&#43;cgX4w0wabsDTAVeo9/VWThsF5efc2OzsFo 80/tcp open http syn-ack Apache httpd 2.4.62 ((Debian)) | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-title: Did not follow redirect to http://www.unique.nyx |_http-server-header: Apache/2.4.62 (Debian) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-10-31T00:00:00+00:00'>October 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower1 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower1/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Invernadero - Walkthrough
     </h2>
   </header>
@@ -287,22 +303,6 @@ Enumeration Port Scanning RustScan TCP rustscan -a 10.1.142.188 -- -sC -sV -A -o
 
 <span title='2026-08-16T00:00:00+00:00'>August 16, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Sysadmins - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/sysadmins/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Casino - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.81.246 Target IP: 10.0.31.196 The objective was to enumerate the target, identify the exposed attack surface, obtain initial access, and escalate privileges to root.
-Enumeration Port Scanning RustScan rustscan -a 10.0.31.196 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http Werkzeug/3.1.8 Python/3.10.18 2222/tcp open ssh OpenSSH 8.4p1 Debian The scan revealed three exposed services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-15T00:00:00+00:00'>August 15, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Casino - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/casino/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

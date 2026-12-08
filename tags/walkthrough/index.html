@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">PivotSmarter - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter OS: Windows Server / Linux Difficulty: Easy Attacker IP: 10.200.136.121 Windows Server: 10.1.117.80 Web Server: 10.1.115.112 Windows Credentials: j.smith:HackSmarter123 Web Credentials: t.ramsbey:HackSmarter123321123 Objective You are a penetration tester on the Hack Smarter Red Team. During the engagement, credentials for a web server were recovered, but the attack machine does not have direct access to port 80 on that server.
+Connect to the Windows Server. Use the Windows Server as a pivot point to access the web server. Discover the login for the web server. Log in to demonstrate impact and retrieve the flag. Enumeration Port Scanning rustscan -a 10.1.117.80 -b 500 -- -Pn -sC -sV -A -oA nmap/init PORT STATE SERVICE VERSION 135/tcp open msrpc Microsoft Windows RPC 139/tcp open netbios-ssn Microsoft Windows netbios-ssn 445/tcp open microsoft-ds? 3389/tcp open ms-wbt-server Microsoft Terminal Services 5357/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) 5985/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) 47001/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) 49664/tcp open msrpc Microsoft Windows RPC 49665/tcp open msrpc Microsoft Windows RPC 49666/tcp open msrpc Microsoft Windows RPC 49667/tcp open msrpc Microsoft Windows RPC 49668/tcp open msrpc Microsoft Windows RPC 49669/tcp open msrpc Microsoft Windows RPC 49670/tcp open msrpc Microsoft Windows RPC 49675/tcp open msrpc Microsoft Windows RPC Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows The scan identified a standard Windows Server:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-08T00:00:00+00:00'>December 8, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to PivotSmarter - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/pivotsmarter/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Welcome - Walkthrough
     </h2>
   </header>
@@ -289,23 +305,6 @@ Port Scanning Domain Controller PORT STATE SERVICE 53/tcp open domain 88/tcp ope
 
 <span title='2026-11-21T00:00:00+00:00'>November 21, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to GearVault - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/gearvault/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">ConvertMyVideo - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: TryHackMe Difficulty: Medium OS: Linux Attacker IP: 192.168.147.6 Target Machine IP: 10.130.173.90 The objective was to exploit a command injection vulnerability in the web application to gain initial access, then enumerate the system to identify privilege escalation paths and ultimately obtain root access.
-Port Scanning RustScan I started with a full port scan using RustScan and Nmap’s default scripts and version detection.
-rustscan -a 10.130.173.90 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 7.6p1 Ubuntu 4ubuntu0.3 (Ubuntu Linux; protocol 2.0) | ssh-hostkey: | 2048 65:1b:fc:74:10:39:df:dd:d0:2d:f0:53:1c:eb:6d:ec (RSA) | 256 c4:28:04:a5:c3:b9:6a:95:5a:4d:7a:6e:46:e2:14:db (ECDSA) |_ 256 ba:07:bb:cd:42:4a:f2:93:d1:05:d0:b3:4c:b1:d9:b1 (ED25519) 80/tcp open http syn-ack Apache httpd 2.4.29 ((Ubuntu)) | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-title: Site doesn&#39;t have a title (text/html; charset=UTF-8). |_http-server-header: Apache/2.4.29 (Ubuntu) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel The target exposed two services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-15T00:00:00+00:00'>November 15, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to ConvertMyVideo - Walkthrough" href="https://nvru.github.io/walkthrough/thm/convertmyvideo/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

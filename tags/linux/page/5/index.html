@@ -146,6 +146,24 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Who Wants to Be King? 1 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.245.58.142 Target Machine IP: 10.245.58.27 The objective was to enumerate the target, identify exposed services, gain initial access by recovering credentials from an exposed binary, and escalate privileges by discovering the root password through user artifacts.
+Enumeration Port Scanning RustScan rustscan -a 10.245.58.27 Output:
+Open 10.245.58.27:22 Open 10.245.58.27:80 Nmap sudo nmap -sSCV 10.245.58.27 -A -p22,80 -oN nmap/ports Results:
+PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.2p1 Ubuntu 4 80/tcp open http Apache httpd 2.4.41 http-title: Index of / http-server-header: Apache/2.4.41 (Ubuntu) Index of / 31K skeylogger Only SSH and HTTP were exposed. The web server had directory listing enabled and exposed a single file named skeylogger, making it the obvious target for further enumeration.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Who Wants to Be King? 1 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/who_wants_to_be_king1/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Chronos - Walkthrough
     </h2>
   </header>
@@ -287,24 +305,6 @@ Port Scanning RustScan rustscan -a 10.10.10.21 -- -sC -sV -A -oA nmap/rust Resul
 
 <span title='2026-07-11T00:00:00+00:00'>July 11, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Pingme - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/pingme/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Immortal - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.20 The objective was to enumerate the target, identify exposed services, gain initial access through an unrestricted file upload vulnerability, and escalate privileges by abusing writable Python code and a misconfigured systemctl sudo rule.
-Discovering the Target First, I identified the target IP address on the local network.
-sudo arp-scan --interface vboxnet0 --localnet Output:
-Interface: vboxnet0, type: EN10MB, MAC: 0a:00:27:00:00:00, IPv4: 10.10.10.2 10.10.10.20 08:00:27:13:bb:b5 PCS Systemtechnik GmbH Port Scanning RustScan rustscan -a 10.10.10.20 -- -sC -sV -A -oA nmap/rust Results 21/tcp open ftp vsftpd 3.0.3 22/tcp open ssh OpenSSH 8.4p1 80/tcp open http Apache httpd 2.4.56 The machine exposed only three services: FTP, SSH, and HTTP.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-10T00:00:00+00:00'>July 10, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Immortal - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/immortal/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

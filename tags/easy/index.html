@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">PivotSmarter - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter OS: Windows Server / Linux Difficulty: Easy Attacker IP: 10.200.136.121 Windows Server: 10.1.117.80 Web Server: 10.1.115.112 Windows Credentials: j.smith:HackSmarter123 Web Credentials: t.ramsbey:HackSmarter123321123 Objective You are a penetration tester on the Hack Smarter Red Team. During the engagement, credentials for a web server were recovered, but the attack machine does not have direct access to port 80 on that server.
+Connect to the Windows Server. Use the Windows Server as a pivot point to access the web server. Discover the login for the web server. Log in to demonstrate impact and retrieve the flag. Enumeration Port Scanning rustscan -a 10.1.117.80 -b 500 -- -Pn -sC -sV -A -oA nmap/init PORT STATE SERVICE VERSION 135/tcp open msrpc Microsoft Windows RPC 139/tcp open netbios-ssn Microsoft Windows netbios-ssn 445/tcp open microsoft-ds? 3389/tcp open ms-wbt-server Microsoft Terminal Services 5357/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) 5985/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) 47001/tcp open http Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) 49664/tcp open msrpc Microsoft Windows RPC 49665/tcp open msrpc Microsoft Windows RPC 49666/tcp open msrpc Microsoft Windows RPC 49667/tcp open msrpc Microsoft Windows RPC 49668/tcp open msrpc Microsoft Windows RPC 49669/tcp open msrpc Microsoft Windows RPC 49670/tcp open msrpc Microsoft Windows RPC 49675/tcp open msrpc Microsoft Windows RPC Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows The scan identified a standard Windows Server:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-08T00:00:00+00:00'>December 8, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to PivotSmarter - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/pivotsmarter/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Welcome - Walkthrough
     </h2>
   </header>
@@ -290,23 +306,6 @@ rustscan -a 10.10.10.10 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SE
 
 <span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Lower6 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower6/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lower7 - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: VulNyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.11 The objective was to enumerate the target, obtain initial access through FTP and a Node.js file upload, and escalate privileges to root using the shadow group.
-Port Scanning RustScan I started with RustScan to identify the exposed ports and running services.
-rustscan -a 10.10.10.11 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack vsftpd 2.0.8 or later 3000/tcp open http syn-ack Node.js (Express middleware) |_http-title: Site doesn&#39;t have a title (text/html; charset=utf-8). | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Lower7 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower7/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

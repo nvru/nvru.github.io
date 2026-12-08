@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Economists - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.26 The objective was to enumerate the target, identify exposed services, gain initial access by brute-forcing SSH credentials obtained during enumeration, and escalate privileges by abusing a misconfigured sudo rule allowing execution of systemctl.
+Port Scanning RustScan rustscan -a 10.10.10.26 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 21/tcp open ftp vsftpd 3.0.3 | ftp-anon: Anonymous FTP login allowed (FTP code 230) | -rw-rw-r-- Brochure-1.pdf | -rw-rw-r-- Brochure-2.pdf | -rw-rw-r-- Financial-infographics-poster.pdf | -rw-rw-r-- Gameboard-poster.pdf | -rw-rw-r-- Growth-timeline.pdf | -rw-rw-r-- Population-poster.pdf 22/tcp open ssh OpenSSH 8.2p1 Ubuntu 80/tcp open http Apache httpd 2.4.41 The target exposed three services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-17T00:00:00+00:00'>July 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Economists - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/economists/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Friendly - Walkthrough
     </h2>
   </header>
@@ -288,22 +304,6 @@ Port Scanning RustScan rustscan -a 10.10.10.18 -- -sC -sV -A -oA nmap/rust Resul
 
 <span title='2026-07-09T00:00:00+00:00'>July 9, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Yuan112 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/yuan112/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Yuan113 - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.10.2 Target IP: 10.10.10.17 The objective was to enumerate the target, identify exposed services, obtain initial access by enumerating SNMP credentials, and escalate privileges by exploiting an insecure use of Bash’s declare builtin in a sudo-allowed script.
-Port Scanning RustScan rustscan -a 10.10.10.17 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u3 80/tcp open http Apache httpd 2.4.62 (Debian) Only SSH and HTTP were exposed, so I began enumerating the web application.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-09T00:00:00+00:00'>July 9, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Yuan113 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/yuan113/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

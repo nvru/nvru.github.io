@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Encrypt - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.5 The objective was to enumerate the exposed services, identify a valid set of credentials, gain a foothold on the target through SSH, and exploit a misconfigured Linux capability to escalate privileges and obtain a root shell.
+Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 Port Scanning RustScan (TCP) rustscan -a 10.10.10.5 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 10.0p2 Debian 7&#43;deb13u2 443/tcp open ssl/http Apache httpd 2.4.67 (Debian) The scan identified two open services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-29T00:00:00+00:00'>August 29, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Encrypt - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/encrypt/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Exception - Walkthrough
     </h2>
   </header>
@@ -289,22 +305,6 @@ nmap -sSCV -A -oN nmap/ports 10.80.46.210 -p21,22,80 PORT STATE SERVICE VERSION 
 
 <span title='2026-07-27T00:00:00+00:00'>July 27, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Hackable II - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/hackable2/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Samurai - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.200.74.40 Target Machine IP: 10.1.22.42 The objective was to enumerate the target, identify exposed services, gain initial access by exploiting a vulnerable Joomla installation (CVE-2023-23752), and escalate privileges by abusing a vulnerable backup binary that could be executed as root.
-Port Scanning RustScan rustscan -a 10.1.22.42 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.9p1 Ubuntu 80/tcp open http Apache httpd 2.4.52 (Ubuntu) Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-26T00:00:00+00:00'>July 26, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Samurai - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/samurai/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

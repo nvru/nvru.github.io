@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Samurai - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.200.74.40 Target Machine IP: 10.1.22.42 The objective was to enumerate the target, identify exposed services, gain initial access by exploiting a vulnerable Joomla installation (CVE-2023-23752), and escalate privileges by abusing a vulnerable backup binary that could be executed as root.
+Port Scanning RustScan rustscan -a 10.1.22.42 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.9p1 Ubuntu 80/tcp open http Apache httpd 2.4.52 (Ubuntu) Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-26T00:00:00+00:00'>July 26, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Samurai - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/samurai/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Dark - Walkthrough
     </h2>
   </header>
@@ -290,24 +306,6 @@ PORT STATE SERVICE VERSION 80/tcp open http Apache httpd 2.4.18 (Ubuntu) 4512/tc
 
 <span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to ColddBox - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/colddbox/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Who Wants to Be King? 1 - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.245.58.142 Target Machine IP: 10.245.58.27 The objective was to enumerate the target, identify exposed services, gain initial access by recovering credentials from an exposed binary, and escalate privileges by discovering the root password through user artifacts.
-Enumeration Port Scanning RustScan rustscan -a 10.245.58.27 Output:
-Open 10.245.58.27:22 Open 10.245.58.27:80 Nmap sudo nmap -sSCV 10.245.58.27 -A -p22,80 -oN nmap/ports Results:
-PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.2p1 Ubuntu 4 80/tcp open http Apache httpd 2.4.41 http-title: Index of / http-server-header: Apache/2.4.41 (Ubuntu) Index of / 31K skeylogger Only SSH and HTTP were exposed. The web server had directory listing enabled and exposed a single file named skeylogger, making it the obvious target for further enumeration.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Who Wants to Be King? 1 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/who_wants_to_be_king1/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
