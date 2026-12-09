@@ -1041,7 +1041,7 @@
 </span></span><span style="display:flex;"><span>reflector --save /etc/pacman.d/mirrorlist --protocol https --latest <span style="color:#ae81ff">7</span> --sort rate
 </span></span></code></pre></div><p><strong>rate-mirrors:</strong></p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacman -Sy rate-mirrors
-</span></span><span style="display:flex;"><span>rate-mirrors arch --allow-root | tee /etc/pacman.d/mirrorlist
+</span></span><span style="display:flex;"><span>rate-mirrors --allow-root arch | tee /etc/pacman.d/mirrorlist
 </span></span></code></pre></div><p>Bootstrap the base system (<code>linux</code> and <code>linux-lts</code> provide the latest stable and LTS kernels):</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>pacstrap -K /mnt base linux-lts linux-lts-headers linux linux-headers linux-firmware cryptsetup btrfs-progs vim
 </span></span></code></pre></div><hr>
