@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">The Suidy - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.8 The objective was to enumerate the target, identify exposed services, and escalate privileges.
+Port Scanning RustScan rustscan -a 10.10.10.8 -- -oA nmap/rust Open Ports Open 10.10.10.8:22 Open 10.10.10.8:80 Nmap Scan nmap -sSCV -p22,80 10.10.10.8 -A -oA nmap/22_80 PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 7.9p1 Debian 10&#43;deb10u2 80/tcp open http nginx 1.14.2 Web Enumeration (Port 80) The web server returned a very minimal page:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-04T00:00:00+00:00'>July 4, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to The Suidy - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/suidy/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Phantom - Walkthrough
     </h2>
   </header>

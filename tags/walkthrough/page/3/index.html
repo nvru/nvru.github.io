@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Echo - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 192.168.122.1 Target Machine IP: 192.168.122.51 Difficulty: Easy The objective was to enumerate the target, identify exposed services, gain initial access through a command injection vulnerability in a ping utility, and escalate privileges by abusing sudo access to a report utility whose Python script was writable by a non-privileged group.
+Port Scanning RustScan rustscan -a 192.168.122.51 -- -sV -sC -A -oA nmap/rust-init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.2p1 Ubuntu 2ubuntu3.6 (Ubuntu Linux; protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.66 ((Ubuntu)) | http-robots.txt: 2 disallowed entries |_/backups/ /config.php |_http-title: Echo Diagnostics | Network Appliance | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-server-header: Apache/2.4.66 (Ubuntu) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-10-31T00:00:00+00:00'>October 31, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Echo - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/echo/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Lower1 - Walkthrough
     </h2>
   </header>
@@ -287,22 +303,6 @@ Enumeration Port Scanning RustScan rustscan -a 10.0.25.103 -- -sC -sV -A -oA nma
 
 <span title='2026-08-17T00:00:00+00:00'>August 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Exception - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/exception/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Sysadmins - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.82.76 Target IP: 10.1.142.188 The objective was to enumerate the target, obtain initial access, and escalate privileges to root.
-Enumeration Port Scanning RustScan TCP rustscan -a 10.1.142.188 -- -sC -sV -A -oA nmap/rust Results 21/tcp open ftp vsftpd 3.0.5 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http nginx 1.24.0 Nmap UDP nmap --top-ports 100 -sU 10.1.142.188 Result 161/udp open snmp net-snmp SNMPv3 The scan revealed the following services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-16T00:00:00+00:00'>August 16, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Sysadmins - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/sysadmins/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

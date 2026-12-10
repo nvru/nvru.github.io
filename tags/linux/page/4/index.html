@@ -146,6 +146,23 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Hackable II - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.80.46.142 Target Machine IP: 10.80.46.210 The objective was to enumerate the target, abuse anonymous FTP file uploads to gain initial access through a web-accessible upload directory, and escalate privileges by abusing a misconfigured sudo rule allowing Python execution as root.
+Port Scanning RustScan rustscan -a 10.80.46.210 -- -A -oA nmap/rust Results Open 10.80.46.210:21 Open 10.80.46.210:22 Open 10.80.46.210:80 A full Nmap scan was then performed.
+nmap -sSCV -A -oN nmap/ports 10.80.46.210 -p21,22,80 PORT STATE SERVICE VERSION 21/tcp open ftp ProFTPD | ftp-anon: Anonymous FTP login allowed |_-rw-r--r-- 1 0 0 109 Nov 26 2020 CALL.html 22/tcp open ssh OpenSSH 7.2p2 Ubuntu 80/tcp open http Apache 2.4.18 (Ubuntu) Only three services were exposed, making them the primary focus for enumeration.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-27T00:00:00+00:00'>July 27, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Hackable II - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/hackable2/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Samurai - Walkthrough
     </h2>
   </header>
@@ -288,24 +305,6 @@ Port Scanning RustScan rustscan -a 10.10.10.30 -- -sC -sV -A -oA nmap/rust Resul
 
 <span title='2026-07-21T00:00:00+00:00'>July 21, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to IoT - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/iot/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">ColddBox - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.245.58.142 Target Machine IP: 10.245.58.242 The objective was to enumerate the target, gain initial access by compromising a vulnerable WordPress installation, and escalate privileges by abusing a misconfigured SUID binary.
-Enumeration Port Scanning RustScan rustscan -a 10.245.58.242 Output:
-Open 10.245.58.242:80 Open 10.245.58.242:4512 Nmap sudo nmap -sSCV -A -p80,4512 -oN nmap/ports 10.245.58.242 Results:
-PORT STATE SERVICE VERSION 80/tcp open http Apache httpd 2.4.18 (Ubuntu) 4512/tcp open ssh OpenSSH 7.2p2 Ubuntu 4ubuntu2.10 HTTP Title: ColddBox | One more machine WordPress 4.1.31 Only two TCP ports were exposed: HTTP on port 80 and SSH on port 4512.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-20T00:00:00+00:00'>July 20, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to ColddBox - Walkthrough" href="https://nvru.github.io/walkthrough/vulnhub/colddbox/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

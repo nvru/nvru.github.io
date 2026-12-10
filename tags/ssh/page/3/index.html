@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Printer2 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.23 The objective was to enumerate the target, identify exposed services, gain initial access through a Local File Inclusion (LFI) vulnerability combined with a PHP filter chain, and escalate privileges by abusing a backdoored CUPS filter together with an insecure sudo configuration.
+Enumeration Port Scanning RustScan rustscan -a 10.10.10.23 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u1 80/tcp open http Apache httpd 2.4.56 ((Debian)) 631/tcp open ipp CUPS 2.3 Only three services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-14T00:00:00+00:00'>July 14, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Printer2 - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/printer2/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Printer - Walkthrough
     </h2>
   </header>

@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">GearVault - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 192.168.211.2 Domain Controller: 10.0.0.4 Web Server: 10.0.0.5 Difficulty: Medium OS: Windows / Active Directory Creator: Marc W. The objective was to enumerate the GearVault domain, gain initial access through a SQL injection in the shop web application, escalate to NT AUTHORITY\SYSTEM on the web server using SeImpersonatePrivilege, recover domain credentials, and pivot to the Domain Controller through Active Directory permission abuse and a backup operator account.
+Port Scanning Domain Controller PORT STATE SERVICE 53/tcp open domain 88/tcp open kerberos-sec 135/tcp open msrpc 139/tcp open netbios-ssn 389/tcp open ldap 445/tcp open microsoft-ds 464/tcp open kpasswd5 593/tcp open ncacn_http 636/tcp open tcpwrapped 3268/tcp open ldap 3269/tcp open tcpwrapped 3389/tcp open ms-wbt-server 5985/tcp open http 9389/tcp open mc-nmf 49664/tcp open msrpc 49666/tcp open msrpc 49671/tcp open msrpc 49674/tcp open msrpc 49675/tcp open msrpc 49676/tcp open ncacn_http 49699/tcp open msrpc 49711/tcp open msrpc 49714/tcp open msrpc The Domain Controller exposed the expected Active Directory services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-21T00:00:00+00:00'>November 21, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to GearVault - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/gearvault/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">ConvertMyVideo - Walkthrough
     </h2>
   </header>
@@ -290,22 +306,6 @@ Port Scanning RustScan rustscan -a 10.10.10.4 -b 500 -- -sC -sV -A -oN nmap/init
 
 <span title='2026-11-01T00:00:00+00:00'>November 1, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Lower2 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower2/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Echo - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 192.168.122.1 Target Machine IP: 192.168.122.51 Difficulty: Easy The objective was to enumerate the target, identify exposed services, gain initial access through a command injection vulnerability in a ping utility, and escalate privileges by abusing sudo access to a report utility whose Python script was writable by a non-privileged group.
-Port Scanning RustScan rustscan -a 192.168.122.51 -- -sV -sC -A -oA nmap/rust-init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.2p1 Ubuntu 2ubuntu3.6 (Ubuntu Linux; protocol 2.0) 80/tcp open http syn-ack Apache httpd 2.4.66 ((Ubuntu)) | http-robots.txt: 2 disallowed entries |_/backups/ /config.php |_http-title: Echo Diagnostics | Network Appliance | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-server-header: Apache/2.4.66 (Ubuntu) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-10-31T00:00:00+00:00'>October 31, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Echo - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/echo/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

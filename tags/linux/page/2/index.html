@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower3 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.6 The objective was to enumerate the target, discover an exposed NFS share, gain initial access by uploading a PHP reverse shell through the mounted web directory, and escalate privileges by abusing the no_root_squash NFS misconfiguration.
+Port Scanning RustScan rustscan -a 10.10.10.6 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 8.4p1 Debian 5&#43;deb11u1 80/tcp open http syn-ack Apache httpd 2.4.56 (Debian) 111/tcp open rpcbind syn-ack 2-4 (RPC #100000) 2049/tcp open nfs syn-ack 3-4 (RPC #100003) 36691/tcp open mountd syn-ack 1-3 (RPC #100005) 38605/tcp open nlockmgr syn-ack 1-4 (RPC #100021) 42855/tcp open mountd syn-ack 1-3 (RPC #100005) 47283/tcp open mountd syn-ack 1-3 (RPC #100005) Several services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-02T00:00:00+00:00'>November 2, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower3 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower3/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Lower4 - Walkthrough
     </h2>
   </header>
@@ -289,22 +305,6 @@ Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS Setup ec
 
 <span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Fianso - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/fianso/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Banner - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackMyVM Difficulty: Easy OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.4 The objective was to enumerate the target, identify the exposed services, obtain initial access through FTP and SSH, and ultimately escalate privileges to root.
-Enumeration Port Scanning RustScan rustscan -a 10.10.10.4 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 21/tcp open ftp vsftpd 2.0.8 or later 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u3 8080/tcp open http Werkzeug httpd 3.1.6 (Python 3.9.2) The scan identified three exposed services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-29T00:00:00+00:00'>August 29, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Banner - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/banner/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

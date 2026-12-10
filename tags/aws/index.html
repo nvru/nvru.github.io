@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Queued - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter OS: Linux Difficulty: Medium Target IP: 98.91.188.215 A small software development company hired you to test their web and cloud security posture. The goal was to obtain an initial foothold and escalate privileges within the EC2 instance running the application. Flags were planted within the EC2 instance and had to be retrieved to demonstrate impact.
+Enumeration Port Scanning I checked the common ports first.
+nmap -p 22,80,8080 -sC -sV 98.91.188.215 -Pn PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0) | ssh-hostkey: | 256 42:90:b2:fc:b8:b0:10:56:ae:dd:88:a7:98:8c:8d:12 (ECDSA) |_ 256 32:3f:e6:3f:85:27:e3:3a:c5:c5:ee:fb:d2:ec:92:35 (ED25519) 80/tcp filtered http 8080/tcp open http Werkzeug httpd 3.0.1 (Python 3.12.3) |_http-title: Nyan CMS \xE2\x99\xA5 Home |_http-server-header: Werkzeug/3.0.1 Python/3.12.3 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-10T00:00:00+00:00'>December 10, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Queued - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/queued/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Incognito - Walkthrough
     </h2>
   </header>
