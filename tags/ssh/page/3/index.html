@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Economists - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.26 The objective was to enumerate the target, identify exposed services, gain initial access by brute-forcing SSH credentials obtained during enumeration, and escalate privileges by abusing a misconfigured sudo rule allowing execution of systemctl.
+Port Scanning RustScan rustscan -a 10.10.10.26 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 21/tcp open ftp vsftpd 3.0.3 | ftp-anon: Anonymous FTP login allowed (FTP code 230) | -rw-rw-r-- Brochure-1.pdf | -rw-rw-r-- Brochure-2.pdf | -rw-rw-r-- Financial-infographics-poster.pdf | -rw-rw-r-- Gameboard-poster.pdf | -rw-rw-r-- Growth-timeline.pdf | -rw-rw-r-- Population-poster.pdf 22/tcp open ssh OpenSSH 8.2p1 Ubuntu 80/tcp open http Apache httpd 2.4.41 The target exposed three services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-17T00:00:00+00:00'>July 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Economists - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/economists/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Printer2 - Walkthrough
     </h2>
   </header>
@@ -286,26 +302,12 @@ Port Scanning RustScan rustscan -a 10.10.10.15 -- -A -oA nmap/rust Results Open 
 <span title='2026-07-06T00:00:00+00:00'>July 6, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Find - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/find/"></a>
 </article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Helix - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.162.21.142 Target Machine IP: 10.162.21.133 The objective was to enumerate the target, identify exposed services, gain initial access, and escalate privileges.
-Port Scanning RustScan rustscan -a 10.162.21.133 -- -A Results Open 10.162.21.133:22 [~] Starting Script(s) [&gt;] Running script &#34;nmap -vvv -p {{port}} -{{ipversion}} {{ip}} -A&#34; on ip 10.162.21.133 PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.0p2 Debian 7&#43;deb13u2 (protocol 2.0) Service Info: OS: Linux CPE: cpe:/o:linux:linux_kernel Notes RustScan insisted SSH was the only TCP service. I reran it several times with the same result, so either RustScan was having a bad day, there really weren’t any other TCP ports, or the machine was trolling me.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-05T00:00:00+00:00'>July 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Helix - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/helix/"></a>
-</article>
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="https://nvru.github.io/tags/ssh/page/2/">
       «&nbsp;Prev&nbsp;
+    </a>
+    <a class="next" href="https://nvru.github.io/tags/ssh/page/4/">Next&nbsp;&nbsp;»
     </a>
   </nav>
 </footer>

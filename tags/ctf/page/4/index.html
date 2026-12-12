@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Exception - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.82.89 Target IP: 10.0.25.103 The objective was to enumerate the target, identify the exposed attack surface, obtain initial access, and escalate privileges to root.
+Enumeration Port Scanning RustScan rustscan -a 10.0.25.103 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http Apache httpd 2.4.58 3000/tcp open http Rocket.Chat The scan revealed three exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-08-17T00:00:00+00:00'>August 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Exception - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/exception/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Sysadmins - Walkthrough
     </h2>
   </header>
@@ -288,23 +304,6 @@ rustscan -a 10.1.113.43 -- -A -oN nmap/rust Results 22/tcp open ssh OpenSSH 8.9p
 
 <span title='2026-07-25T00:00:00+00:00'>July 25, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Dark - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/dark/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Hunter - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.200.74.40 Target Machine IP: 10.1.36.72 The objective was to enumerate the exposed services, identify a valid username through the password reset functionality, and use the discovered account for the next stage of the attack.
-Port Scanning RustScan The first step was identifying the services exposed by the target.
-rustscan -a 10.1.36.72 -- -sC -sV -A -oN nmap/rust Results 22/tcp open ssh OpenSSH 8.9p1 Ubuntu 80/tcp open http Werkzeug 3.1.4 (Python 3.10.12) Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-25T00:00:00+00:00'>July 25, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Hunter - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/hunter/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

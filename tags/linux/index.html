@@ -146,6 +146,24 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Walnut - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter OS: Linux (Ubuntu) Difficulty: Medium Attacker IP: 10.200.89.39 Target IP: 10.1.114.35 Hostname: walnut.local Initial Credentials: larryburns:IloveMontgommery! You have been assigned a penetration test on a critical Linux server in the client’s environment. The objective is to gain root-level access and demonstrate maximum impact.
+The client provided credentials for an Assumed Breach scenario.
+The credentials are not wrong. The box is working as intended… Try Harder ;)
+Enumeration Port Scanning rustscan -a 10.1.114.35 -b 500 -- -Pn -sC -sV -A -oN nmap/init PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.18 (Ubuntu Linux; protocol 2.0) 111/tcp open rpcbind 2-4 (RPC #100000) 139/tcp open netbios-ssn Samba smbd 4 389/tcp open ldap OpenLDAP 2.2.X - 2.3.X 445/tcp open netbios-ssn Samba smbd 4 2049/tcp open nfs_acl 3 (RPC #100227) 39329/tcp open mountd 1-3 (RPC #100005) 46117/tcp open nlockmgr 1-4 (RPC #100021) 52695/tcp open mountd 1-3 (RPC #100005) 53077/tcp open mountd 1-3 (RPC #100005) 57691/tcp open status 1 (RPC #100024) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel The scan exposed a Linux host running SMB, LDAP, and NFS:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-12T00:00:00+00:00'>December 12, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Walnut - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/walnut/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Queued - Walkthrough
     </h2>
   </header>
@@ -295,23 +313,6 @@ rustscan -a 10.10.10.10 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SE
 
 <span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Lower6 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower6/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lower7 - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: VulNyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.11 The objective was to enumerate the target, obtain initial access through FTP and a Node.js file upload, and escalate privileges to root using the shadow group.
-Port Scanning RustScan I started with RustScan to identify the exposed ports and running services.
-rustscan -a 10.10.10.11 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack vsftpd 2.0.8 or later 3000/tcp open http syn-ack Node.js (Express middleware) |_http-title: Site doesn&#39;t have a title (text/html; charset=utf-8). | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS Only two services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Lower7 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower7/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

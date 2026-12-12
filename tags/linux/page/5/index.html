@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">IoT - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.30 The objective was to enumerate the target, identify exposed services, gain initial access through leaked MQTT credentials, and escalate privileges through Linux capabilities.
+Port Scanning RustScan rustscan -a 10.10.10.30 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.0p2 Debian 7&#43;deb13u2 (protocol 2.0) 1883/tcp open mosquitto syn-ack Mosquitto version 2.0.21 | mqtt-subscribe: | Topics and their most recent payloads: | $SYS/broker/load/bytes/received/15min: 4.57 | $SYS/broker/clients/maximum: 9 | ssh/login: redteam:Pentest123! The scan revealed two exposed services:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-21T00:00:00+00:00'>July 21, 2026</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to IoT - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/iot/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">ColddBox - Walkthrough
     </h2>
   </header>
@@ -291,22 +307,6 @@ Enumeration Port Scanning RustScan rustscan -a 10.10.10.22 -- -sC -sV -A -oA nma
 
 <span title='2026-07-13T00:00:00+00:00'>July 13, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Printer - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/printer/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CCTV - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.10.14.24 Target Machine IP: 10.129.50.93 The objective was to enumerate the target, identify exposed services, gain initial access through a SQL injection vulnerability in ZoneMinder, and escalate privileges by exploiting a vulnerable MotionEye instance.
-Port Scanning RustScan rustscan -a 10.129.50.93 -- -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0) 80/tcp open http Apache httpd 2.4.58 |_http-title: Did not follow redirect to http://cctv.htb/ Only a few services were exposed externally, making web enumeration the next logical step.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-12T00:00:00+00:00'>July 12, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to CCTV - Walkthrough" href="https://nvru.github.io/walkthrough/htb/cctv/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

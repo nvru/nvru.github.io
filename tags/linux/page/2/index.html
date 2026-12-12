@@ -146,6 +146,23 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower7 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: VulNyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.11 The objective was to enumerate the target, obtain initial access through FTP and a Node.js file upload, and escalate privileges to root using the shadow group.
+Port Scanning RustScan I started with RustScan to identify the exposed ports and running services.
+rustscan -a 10.10.10.11 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 21/tcp open ftp syn-ack vsftpd 2.0.8 or later 3000/tcp open http syn-ack Node.js (Express middleware) |_http-title: Site doesn&#39;t have a title (text/html; charset=utf-8). | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-03T00:00:00+00:00'>November 3, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower7 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower7/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Lower3 - Walkthrough
     </h2>
   </header>
@@ -289,22 +306,6 @@ Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS echo &#3
 
 <span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Away - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/away/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Fianso - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackMyVM Difficulty: Hard OS: Linux Attacker IP: 10.10.10.2 Target IP: 10.10.10.9 The objective was to enumerate the exposed services, exploit a Server-Side Template Injection (SSTI) vulnerability to gain remote code execution, obtain an initial shell as the application user, and abuse a misconfigured sudo configuration to escalate privileges to root.
-Enumeration Host Discovery netdiscover -i vboxnet0 -r 10.10.10.0/24 DNS Setup echo &#34;10.10.10.9 fianso.hmv&#34; | sudo tee -a /etc/hosts Port Scanning RustScan rustscan -a 10.10.10.9 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 8.4p1 Debian 5&#43;deb11u1 8000/tcp open http WEBrick 1.6.1 (Ruby 2.7.4) The scan identified two open services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-31T00:00:00+00:00'>August 31, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Fianso - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/fianso/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

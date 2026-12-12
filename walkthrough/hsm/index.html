@@ -174,6 +174,24 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Walnut - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackSmarter OS: Linux (Ubuntu) Difficulty: Medium Attacker IP: 10.200.89.39 Target IP: 10.1.114.35 Hostname: walnut.local Initial Credentials: larryburns:IloveMontgommery! You have been assigned a penetration test on a critical Linux server in the client’s environment. The objective is to gain root-level access and demonstrate maximum impact.
+The client provided credentials for an Assumed Breach scenario.
+The credentials are not wrong. The box is working as intended… Try Harder ;)
+Enumeration Port Scanning rustscan -a 10.1.114.35 -b 500 -- -Pn -sC -sV -A -oN nmap/init PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.18 (Ubuntu Linux; protocol 2.0) 111/tcp open rpcbind 2-4 (RPC #100000) 139/tcp open netbios-ssn Samba smbd 4 389/tcp open ldap OpenLDAP 2.2.X - 2.3.X 445/tcp open netbios-ssn Samba smbd 4 2049/tcp open nfs_acl 3 (RPC #100227) 39329/tcp open mountd 1-3 (RPC #100005) 46117/tcp open nlockmgr 1-4 (RPC #100021) 52695/tcp open mountd 1-3 (RPC #100005) 53077/tcp open mountd 1-3 (RPC #100005) 57691/tcp open status 1 (RPC #100024) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel The scan exposed a Linux host running SMB, LDAP, and NFS:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-12T00:00:00+00:00'>December 12, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Walnut - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/walnut/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Queued - Walkthrough
     </h2>
   </header>
@@ -316,22 +334,6 @@ Port Scanning Domain Controller PORT STATE SERVICE 53/tcp open domain 88/tcp ope
 
 <span title='2026-11-21T00:00:00+00:00'>November 21, 2026</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to GearVault - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/gearvault/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Kiosk - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Windows Attacker IP: 10.200.84.107 Target IP: 10.0.23.202 The objective was to assess DarkHaven’s Virtual Desktop Infrastructure (VDI), escape the restricted kiosk environment, obtain additional credentials, and escalate privileges to Administrator.
-Enumeration Port Scanning RustScan rustscan -a 10.0.23.202 -- -sC -sV -A -oN nmap/rust Results PORT STATE SERVICE REASON VERSION 80/tcp open http syn-ack Microsoft IIS httpd 10.0 | http-methods: | Supported Methods: OPTIONS TRACE GET HEAD POST |_ Potentially risky methods: TRACE |_http-server-header: Microsoft-IIS/10.0 |_http-title: IIS Windows Server 445/tcp open microsoft-ds? syn-ack 3389/tcp open ms-wbt-server syn-ack Microsoft Terminal Services | rdp-ntlm-info: | Target_Name: EC2AMAZ-0536LUM | NetBIOS_Domain_Name: EC2AMAZ-0536LUM | NetBIOS_Computer_Name: EC2AMAZ-0536LUM | DNS_Domain_Name: EC2AMAZ-0536LUM | DNS_Computer_Name: EC2AMAZ-0536LUM | Product_Version: 10.0.17763 |_ System_Time: 2026-08-23T02:31:43&#43;00:00 |_ssl-date: 2026-08-23T02:32:03&#43;00:00; -8s from scanner time. | ssl-cert: Subject: commonName=EC2AMAZ-0536LUM | Issuer: commonName=EC2AMAZ-0536LUM 5985/tcp open http syn-ack Microsoft HTTPAPI httpd 2.0 (SSDP/UPnP) |_http-server-header: Microsoft-HTTPAPI/2.0 |_http-title: Not Found Service Info: OS: Windows; CPE: cpe:/o:microsoft:windows The port scan revealed the following services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-26T00:00:00+00:00'>August 26, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Kiosk - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/kiosk/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

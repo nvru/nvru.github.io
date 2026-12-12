@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">CCTV - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Attacker IP: 10.10.14.24 Target Machine IP: 10.129.50.93 The objective was to enumerate the target, identify exposed services, gain initial access through a SQL injection vulnerability in ZoneMinder, and escalate privileges by exploiting a vulnerable MotionEye instance.
+Port Scanning RustScan rustscan -a 10.129.50.93 -- -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.14 (Ubuntu Linux; protocol 2.0) 80/tcp open http Apache httpd 2.4.58 |_http-title: Did not follow redirect to http://cctv.htb/ Only a few services were exposed externally, making web enumeration the next logical step.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-07-12T00:00:00+00:00'>July 12, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to CCTV - Walkthrough" href="https://nvru.github.io/walkthrough/htb/cctv/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Pingme - Walkthrough
     </h2>
   </header>
@@ -287,22 +303,6 @@ Target Information Role IP Address Attacker 10.10.10.2 Machine 10.10.10.13 Port 
 
 <span title='2026-07-06T00:00:00+00:00'>July 6, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Translator - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/translator/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Helix - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Attacker IP: 10.162.21.142 Target Machine IP: 10.162.21.133 The objective was to enumerate the target, identify exposed services, gain initial access, and escalate privileges.
-Port Scanning RustScan rustscan -a 10.162.21.133 -- -A Results Open 10.162.21.133:22 [~] Starting Script(s) [&gt;] Running script &#34;nmap -vvv -p {{port}} -{{ipversion}} {{ip}} -A&#34; on ip 10.162.21.133 PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 10.0p2 Debian 7&#43;deb13u2 (protocol 2.0) Service Info: OS: Linux CPE: cpe:/o:linux:linux_kernel Notes RustScan insisted SSH was the only TCP service. I reran it several times with the same result, so either RustScan was having a bad day, there really weren’t any other TCP ports, or the machine was trolling me.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-07-05T00:00:00+00:00'>July 5, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Helix - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/helix/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

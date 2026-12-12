@@ -146,6 +146,22 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Lower2 - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.4 The objective was to enumerate the target, discover exposed services, gain initial access through Telnet using a recovered password, and escalate privileges by abusing membership in the shadow group, which allowed modification of /etc/shadow.
+Port Scanning RustScan rustscan -a 10.10.10.4 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2&#43;deb12u4 (protocol 2.0) | ssh-hostkey: | 256 a9:a8:52:f3:cd:ec:0d:5b:5f:f3:af:5b:3c:db:76:b6 (ECDSA) | ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTI1NgAAAAEAAABBBIzUvGOaZF4gJoYBGR4NrMZOj32x98uVDUQ0dY0RENRdIyokD8RvJG8g9g71aoh/20m4mcEEdSyp&#43;eE9ABu1kwk= | 256 73:f5:8e:44:0c:b9:0a:e0:e7:31:0c:04:ac:7e:ff:fd (ED25519) |_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrNZ9AQg&#43;cgX4w0wabsDTAVeo9/VWThsF5efc2OzsFo 23/tcp open telnet syn-ack Netkit telnet-ssl telnetd 80/tcp open http syn-ack nginx 1.22.1 | http-methods: |_ Supported Methods: GET HEAD |_http-server-header: nginx/1.22.1 |_http-title: Site doesn&#39;t have a title (text/html). Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Three services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-01T00:00:00+00:00'>November 1, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Lower2 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower2/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Echo - Walkthrough
     </h2>
   </header>
@@ -287,22 +303,6 @@ Enumeration Port Scanning The initial scan revealed a typical Active Directory D
 
 <span title='2026-08-22T00:00:00+00:00'>August 22, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to MartiniAD - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/martiniad/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Exception - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: HackSmarter Difficulty: Medium OS: Linux Attacker IP: 10.200.82.89 Target IP: 10.0.25.103 The objective was to enumerate the target, identify the exposed attack surface, obtain initial access, and escalate privileges to root.
-Enumeration Port Scanning RustScan rustscan -a 10.0.25.103 -- -sC -sV -A -oA nmap/rust Results PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.6p1 Ubuntu 80/tcp open http Apache httpd 2.4.58 3000/tcp open http Rocket.Chat The scan revealed three exposed services:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-08-17T00:00:00+00:00'>August 17, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Exception - Walkthrough" href="https://nvru.github.io/walkthrough/hsm/exception/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

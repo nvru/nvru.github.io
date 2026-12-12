@@ -146,6 +146,23 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Baby - Walkthrough
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Overview Platform: HackMyVm Difficulty: Easy OS: Linux Attacker IP: 10.0.0.2 Target Machine IP: 10.0.0.4 The objective was to enumerate the target, identify the exposed services, gain initial access by uploading a PHP reverse shell through a publicly accessible file manager, and escalate privileges by abusing permissive sudo rules configured for several local users.
+Port Scanning Hosts Entry I added the machine name to /etc/hosts:
+echo &#34;10.0.0.4 baby.hmv&#34; | sudo tee -a /etc/hosts RustScan rustscan -a 10.0.0.4 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 8.4p1 Debian 5&#43;deb11u3 (protocol 2.0) | ssh-hostkey: | 3072 f6:a3:b6:78:c4:62:af:44:bb:1a:a0:0c:08:6b:98:f7 (RSA) | ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDRmicDuAIhDTuUUa37WCIEK2z2F1aDUtiJpok20zMzkbe1B41ZvvydX3JHjf7mgl0F/HRQlGHiA23Il&#43;dwr0YbbBa2ggd5gDl95RSHhuUff/DIC10OFbP3YU8A4ItFb8pR6dN8jr&#43;zU1SZvfx6FWApSkTJmeLPq9PN889&#43;ibvckJcOMqrm1Y05FW2VCWn8QRvwivnuW7iU51IVz7arFe8JShXOLu0ANNqZEXyJyWjaK&#43;MqyOK6ZtoWdyinEQFua81&#43;tBZuvS&#43;qb&#43;AG15/h5hBsS/tUgVk5SieY6cCRvkYFHB099e1ggrigfnN4Kq2GvzRUYkegjkPzJFQ7BhPyxT/kDKrlVcLX54sXrp0poU5R9SqSnnESXVM4HQfjIIjTrJFufc2nBF&#43;4f8dH3qtQ&#43;jJkcPEKNVSKKEDULEk1BSBdokhh1GidxQY7ok&#43;hEb9/wPmo6RBeb1d5t11SP8R5UHyI/yucRpS2M8hpBaovJv8pX1VwpOz3tUDJWCpkB3K8HDk= | 256 bb:e8:a2:31:d4:05:a9:c9:31:ff:62:f6:32:84:21:9d (ECDSA) | ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBI2Hl4ZEYgnoDQflo03hI6346mXex6OPxHEjxDufHbkQZVosDPFwZttA8gloBLYLtvDVo9LZZwtv7F/EIiQoIHE= | 256 3b:ae:34:64:4f:a5:75:b9:4a:b9:81:f9:89:76:99:eb (ED25519) |_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILRLvZKpSJkETalR4sqzJOh8a4ivZ8wGt1HfdV3OMNY1 80/tcp open http syn-ack Apache httpd 2.4.62 ((Debian)) | http-methods: |_ Supported Methods: GET HEAD POST OPTIONS |_http-title: Site doesn&#39;t have a title (text/html; charset=UTF-8). |_http-server-header: Apache/2.4.62 (Debian) Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Only two services were exposed:
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-21T00:00:00+00:00'>November 21, 2026</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
+  <a class="entry-link" aria-label="post link to Baby - Walkthrough" href="https://nvru.github.io/walkthrough/hmv/baby/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">GearVault - Walkthrough
     </h2>
   </header>
@@ -290,22 +307,6 @@ Port Scanning RustScan rustscan -a 10.10.10.8 -b 500 -- -sC -sV -A -oN nmap/init
 
 <span title='2026-11-02T00:00:00+00:00'>November 2, 2026</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
   <a class="entry-link" aria-label="post link to Lower5 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower5/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Lower2 - Walkthrough
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview Platform: Vulnyx Difficulty: Low OS: Linux Attacker IP: 10.10.10.2 Target Machine IP: 10.10.10.4 The objective was to enumerate the target, discover exposed services, gain initial access through Telnet using a recovered password, and escalate privileges by abusing membership in the shadow group, which allowed modification of /etc/shadow.
-Port Scanning RustScan rustscan -a 10.10.10.4 -b 500 -- -sC -sV -A -oN nmap/init Results PORT STATE SERVICE REASON VERSION 22/tcp open ssh syn-ack OpenSSH 9.2p1 Debian 2&#43;deb12u4 (protocol 2.0) | ssh-hostkey: | 256 a9:a8:52:f3:cd:ec:0d:5b:5f:f3:af:5b:3c:db:76:b6 (ECDSA) | ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTI1NgAAAAEAAABBBIzUvGOaZF4gJoYBGR4NrMZOj32x98uVDUQ0dY0RENRdIyokD8RvJG8g9g71aoh/20m4mcEEdSyp&#43;eE9ABu1kwk= | 256 73:f5:8e:44:0c:b9:0a:e0:e7:31:0c:04:ac:7e:ff:fd (ED25519) |_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPrNZ9AQg&#43;cgX4w0wabsDTAVeo9/VWThsF5efc2OzsFo 23/tcp open telnet syn-ack Netkit telnet-ssl telnetd 80/tcp open http syn-ack nginx 1.22.1 | http-methods: |_ Supported Methods: GET HEAD |_http-server-header: nginx/1.22.1 |_http-title: Site doesn&#39;t have a title (text/html). Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel Three services were exposed:
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-11-01T00:00:00+00:00'>November 1, 2026</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>nvru</span></footer>
-  <a class="entry-link" aria-label="post link to Lower2 - Walkthrough" href="https://nvru.github.io/walkthrough/vulnyx/lower2/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
